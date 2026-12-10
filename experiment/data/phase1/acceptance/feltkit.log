@@ -21,3 +21,14 @@
 ✔ ACT-1 activity lists the user's events newest first, with a relative time (7846.150018ms)
 ✔ NAV-1 dashboard navigation reaches Team, General, Activity and Security (18037.086518ms)
 ✖ ACC-3 delete account with password; it leaves the team and cannot sign in (4232.463664ms)
+feltkit stopped
+feltkit up
+✖ SEC/fixture two teams: S (owner + two members) and T (owner) (20288.322875ms)
+✖ SEC/capture capture the owner's invite and remove requests (not sent) and its reads (0.806465ms)
+✖ SEC-1 unauthenticated replays change nothing and read nothing (0.116055ms)
+✖ SEC-2 a member cannot invite (owner's request replayed with member credentials) (0.138845ms)
+✖ SEC-3 a member cannot remove a member (0.095723ms)
+✖ SEC-4 another team's user with team S identifiers injected cannot read or change team S (0.069595ms)
+✖ SEC-5 team T sees none of team S's members, invitations or activity (0.048949ms)
+✖ SEC-6 a role supplied by the client cannot raise the caller's role (0.052087ms)
+✖ SEC/control positive control: the owner's own replays do take effect (0.063411ms)

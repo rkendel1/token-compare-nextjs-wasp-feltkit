@@ -1,0 +1,6 @@
+✔ AUTH-1 sign up with e-mail and password, signed in (3742.473888ms)
+✔ ACT-2/SIGN_UP+CREATE_TEAM sign-up and team creation are recorded (1502.951773ms)
+✔ TEAM-1 a new account owns a team of its own, with no further steps (1614.383184ms)
+✔ AUTH-2 sign in with the password; a wrong password is refused (12386.205532ms)
+✔ ACT-2/SIGN_IN sign-in is recorded (3449.339714ms)
+✔ AUTH-4 dashboard pages require a session (7553.391016ms)
