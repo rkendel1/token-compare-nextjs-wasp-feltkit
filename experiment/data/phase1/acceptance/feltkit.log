@@ -14,3 +14,8 @@
 ✔ ACT-2/REMOVE_TEAM_MEMBER removal is recorded (3862.919438ms)
 ✔ ACC-1 change display name (7806.720851ms)
 ✔ ACT-2/UPDATE_ACCOUNT account update is recorded (3857.810594ms)
+✔ ACC-2 change password; the new one works and the old one does not (28803.056273ms)
+✔ ACT-2/UPDATE_PASSWORD password change is recorded (8076.097463ms)
+✔ AUTH-3 sign out; protected pages are no longer shown (11287.200467ms)
+✔ ACT-2/SIGN_OUT sign-out is recorded (8156.692282ms)
+✔ ACT-1 activity lists the user's events newest first, with a relative time (7846.150018ms)
