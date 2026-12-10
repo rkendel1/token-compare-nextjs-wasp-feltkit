@@ -249,3 +249,55 @@ replicate 1 (27 remaining), or treat it as a pilot only (30 remaining, ≈ $28 e
 7. **Arm B Next.js aids**: decide whether the official Next.js Skills join `AGENTS.md`/`.next-docs`.
 8. **Go / no-go**: complete all trials, reduce, adjust, or stop. Also decide whether the pilot counts as replicate 1,
    and the spending ceiling.
+
+---
+
+## Addendum (2026-12-10, after review): decisions and runner remediation
+
+The report above is unchanged. The pilot evidence was not rewritten.
+
+**Decisions recorded**
+
+1. No further trials are authorized. The experiment is paused after three trials.
+2. Runner fix plus one smoke test: done (below). Key rotation is pending; it is the owner's action (below).
+3. The pilot counts as Arm A replicate 1, provisionally. The condition is that the runner security fix is the only
+   methodology change. **Conflict:** decision 5 (history-free workspaces) is a second change. It affects what the agent
+   can see, not credentials. Whether the pilot still counts is open for the owner.
+4. The `lucide-react` asymmetry is kept and documented (BASELINE_FREEZE).
+5. Future trial workspaces have no git history (BASELINE_FREEZE). Pilot evidence is untouched. The FeltKit agent's
+   reading of baseline history is a disclosed pilot limitation (§9, §10.7).
+6. Next.js Skills are included in Arm B, pinned to vercel/next.js `0abe585e` (AGENT_AIDS). Three of them state they
+   require Next.js 16.3+, against a 15.6 canary baseline; this is a recorded confound.
+
+**Credential isolation (fixes §10.5)**
+
+- The agent now holds only a placeholder `ANTHROPIC_API_KEY`.
+- A root-owned proxy (`scripts/trials/cred_proxy.py`) is the agent's `HTTPS_PROXY`. For `api.anthropic.com` it
+  replaces the key header with the real key. The API endpoint is unchanged.
+- Only `api.anthropic.com` was removed from the trial's `NO_PROXY`. All other traffic is routed as in the pilot.
+- While a trial runs, a root sampler (`key_sampler.py`) scans every agent-user process's environ and cmdline.
+- After a trial, `check_isolation.py` searches all outputs and the trial HOME for the key.
+- The result is written to `run.json` (`credential_isolation`). Any hit fails the run.
+
+**Tests (`data/runner-fix/`)**
+
+| Test | Result |
+|---|---|
+| Probe running as the agent user, no model calls: env, `ps`, every readable `/proc/*/{environ,cmdline}` | key absent everywhere; sampler 0 hits |
+| `GET /v1/models` through the proxy, placeholder key | 200 (the real key was injected) |
+| Same request sent directly, placeholder key | 401 (the placeholder is useless on its own) |
+| Other host (npm registry) | 200; routing unchanged |
+| Positive control: sampler with the key placed in an agent-user process's environment | detected (6/6 scans) |
+| Positive control: file check with the key planted in a file | detected; check fails (exit 1) |
+| History-free prepare, all three frameworks (no model calls) | 1 commit each; tree equal to the frozen tree; deterministic (repeat gave the same hash); finalize diff empty |
+| Full verify of the history-free Next.js workspace | build pass; suite 33/33; feature 1 pass / 5 fail / 11 not established; untouched. Identical to the frozen-baseline validation |
+| smoke-005: same prompt and settings as smoke-004 | `OK`; **$0.0312258**, identical to smoke-004; identical token counts (cache read 11,989, cache write 5,748); `init` event identical except paths and timestamps (24 tools, `apiKeySource` unchanged); 12 API requests authenticated by the proxy; isolation ok |
+
+Cumulative spend: **$2.8564** (pilot $2.8251 + smoke-005 $0.0313). Authorized: $2.86.
+
+**Still required before any further trial**
+
+- The owner rotates `BENCH_API_KEY`. The exposed key is still in this session. After rotation, the new key can be
+  checked with the free `GET /v1/models`; no model spend is needed.
+- The owner makes all four GitHub repositories private.
+- A new explicit authorization of trials and budget.
