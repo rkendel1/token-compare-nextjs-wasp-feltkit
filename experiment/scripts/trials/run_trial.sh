@@ -44,7 +44,7 @@ chmod 711 /opt/bench/run
 # Isolation assertions.
 OTHER_TRIALS=$(find /opt/bench/run -mindepth 1 -maxdepth 1 -type d ! -name "$TRIAL_ID")
 for forbidden in /home/user /root /opt/bench/apps /opt/bench/pgdata /opt/bench/scratch /opt/bench/aids /opt/bench/scaffold \
-                 /opt/bench/logs /opt/bench/smoke.env /opt/bench/smoke-opus.env $OTHER_TRIALS; do
+                 /opt/bench/logs /opt/bench/pilot-data /opt/bench/smoke.env /opt/bench/smoke-opus.env $OTHER_TRIALS; do
   if [ -e "$forbidden" ] && sudo -u bench test -r "$forbidden" -a -x "$forbidden"; then
     echo "ISOLATION FAILURE: bench can read $forbidden" >&2; exit 3
   fi

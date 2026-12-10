@@ -1,0 +1,1 @@
+{"trial_id": "smoke-004", "framework": null, "cost_usd": 0.0312258, "cost_source": "claude_code_result", "cap_usd": 0.5, "budget_limited": false, "result_subtype": "success", "exit": 0, "note": "pre-pilot runner smoke test (trivial prompt, no app); counted toward the $60 pilot ceiling"}

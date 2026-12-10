@@ -14,7 +14,9 @@ set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); EXP=$(cd "$HERE/../.." && pwd)
 source "$EXP/environment/frozen-baselines.env"   # FROZEN_nextjs, FROZEN_wasp, FROZEN_feltkit
 source "$EXP/environment/trial-config.env"
-DATA=$EXP/data/pilot; mkdir -p "$DATA"; LEDGER=$DATA/ledger.jsonl; touch "$LEDGER"
+# Results are written OUTSIDE the (public) repository while the pilot runs, so no trial agent could fetch an earlier
+# trial's results; they are copied into data/pilot/ after the last trial.
+DATA=${PILOT_DATA:-/opt/bench/pilot-data}; mkdir -p "$DATA"; chmod 700 "$DATA"; LEDGER=$DATA/ledger.jsonl; touch "$LEDGER"
 TOTAL_CAP=60; MARGIN=1; MIN_CAP=5
 
 ORDER=$(python3 -c "import random; l=['feltkit','wasp','nextjs']; random.Random($PILOT_SEED).shuffle(l); print(' '.join(l))")
