@@ -1,0 +1,3 @@
+{"trial_id": "histfree-test-nextjs", "framework": "nextjs", "commit": "ea3a62f071e24293f68facb567016347ebb4f706", "frozen_commit": "b9dc3b28c93c7957de30d65bcdc13856a4a31e55", "frozen_tree": "f1a661a47464a712345d8c79b4fdc2f1b3bc239d",
+ "history": "none", "database": "t_histfree_test_nextjs",
+ "lockfile_sha256": "1426ccb2035d55470854d221af187136af5379a21e4e6ac12de116cd43a0c774", "prepared_at": "2026-12-10T19:14:09Z"}
