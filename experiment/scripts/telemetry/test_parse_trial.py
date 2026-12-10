@@ -90,5 +90,25 @@ class DuplicateBlocks(unittest.TestCase):
         self.assertTrue(self.r["model_check"]["ok"])
 
 
+
+class Contamination(unittest.TestCase):
+    def t(self, commands, read=()):
+        return {"file": "x.jsonl", "commands": commands, "files": {"read": set(read), "edited": set(), "written": set()}}
+
+    def test_clean_trial(self):
+        r = parse_trial.contamination([self.t([{"tool": "Bash", "text": "npm run build"}], ["/opt/bench/run/pilot-a-wasp-1/app/main.wasp"])])
+        self.assertTrue(r["clean"])
+
+    def test_web_and_repo_access_flagged(self):
+        r = parse_trial.contamination([
+            self.t([{"tool": "WebFetch", "text": "https://wasp.sh/docs prompt"}]),
+            self.t([{"tool": "Bash", "text": "git clone https://github.com/rkendel1/token-compare-nextjs-wasp-feltkit"}],
+                   ["/opt/bench/scratch/nextjs/app/page.tsx"]),
+        ])
+        self.assertFalse(r["clean"])
+        self.assertEqual(len(r["web_tool_calls"]), 1)
+        self.assertEqual(len(r["pattern_hits"]), 2)
+
+
 if __name__ == "__main__":
     unittest.main()

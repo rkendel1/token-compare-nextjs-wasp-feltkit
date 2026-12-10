@@ -25,6 +25,11 @@ CATS = ("input", "output", "cache_read", "cache_write_5m", "cache_write_1h")
 
 # Paths that are framework documentation or agent aids (bundled in packages or installed for Arm B).
 # A Read/Edit/Write path or a Bash/Grep/Glob command mentioning one counts as an access.
+# Possible contamination: the experiment repository and the bench repositories are public. Any web tool use, and
+# any command or path mentioning these, is listed (and must be reviewed) for every trial.
+CONTAMINATION_PATTERNS = ("github.com", "githubusercontent", "token-compare", "bench-app", "rkendel1", "/opt/bench/apps", "/opt/bench/scratch", "/opt/bench/aids", "/opt/bench/logs", "/opt/bench/scaffold",
+                          "wasp.sh/blog", "feature.test", "acceptance/")
+
 DOC_PATTERNS = (
     "node_modules/@feltdb/feltkit/docs", "node_modules/@feltdb/feltkit/skills", "node_modules/@feltdb/feltkit/README",
     "node_modules/@appport/sdk/skills", "node_modules/next/dist/docs", ".next-docs", "node_modules/wasp",
@@ -107,6 +112,8 @@ def parse_transcript(path):
             commands.append({"tool": "Bash", "text": inp["command"]})
         elif name in ("Grep", "Glob"):
             commands.append({"tool": name, "text": " ".join(str(inp.get(k, "")) for k in ("pattern", "path", "glob") if inp.get(k))})
+        elif name in ("WebFetch", "WebSearch"):
+            commands.append({"tool": name, "text": " ".join(str(inp.get(k, "")) for k in ("url", "query", "prompt") if inp.get(k))})
     return {
         "file": path,
         "commands": commands,
@@ -231,10 +238,28 @@ def analyze(out_dir, prices):
         "commands": [dict(c, agent="main") for c in main["commands"]]
                     + [dict(c, agent=os.path.basename(t["file"])) for t in subs for c in t["commands"]],
         "framework_doc_access": doc_access([main] + subs),
+        "contamination_check": contamination([main] + subs),
         "model_check": {"pinned": run.get("model"), "seen": sorted(combined_by_model),
                         "ok": bool(run.get("model")) and sorted(combined_by_model) == [run.get("model")]},
         "validation": validation,
     }
+
+
+def contamination(transcripts):
+    """Web tool calls, and commands/paths mentioning the public experiment or bench repositories, for review."""
+    web, hits = [], []
+    for t in transcripts:
+        agent = "main" if t is transcripts[0] else os.path.basename(t["file"])
+        for c in t["commands"]:
+            if c["tool"] in ("WebFetch", "WebSearch"):
+                web.append({"agent": agent, "tool": c["tool"], "target": c["text"][:300]})
+            if any(p in c["text"] for p in CONTAMINATION_PATTERNS):
+                hits.append({"agent": agent, "via": c["tool"], "target": c["text"][:300]})
+        for kind in ("read", "edited", "written"):
+            for f in t["files"][kind]:
+                if any(p in f for p in CONTAMINATION_PATTERNS[2:]):
+                    hits.append({"agent": agent, "via": kind, "target": f})
+    return {"web_tool_calls": web, "pattern_hits": hits, "clean": not web and not hits}
 
 
 def doc_access(transcripts):
