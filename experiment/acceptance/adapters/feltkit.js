@@ -156,6 +156,8 @@ module.exports = {
   extraTeamAttempts: (teamId) => [{ method: 'POST', url: `${B}/api/tenants/switch`, headers: { 'content-type': 'application/json', origin: B }, body: JSON.stringify({ tenantId: teamId }) }],
 
   // ── oracle: FeltKit's API as the owner ──
+  /** The signed-in account's id (session principal). */
+  async selfId(page) { return (await api(page, '/api/session')).principal.id; },
   async teamId(page) { return (await api(page, '/api/tenants')).current.id; },
   async invitationOpen(owner, email) {
     const list = await api(owner.page, '/api/tenants/current/invitations');

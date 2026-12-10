@@ -5,8 +5,10 @@ const { parseActivity, fromLog } = require('./common');
 const { sql, settle } = require('../lib');
 
 const B = 'http://localhost:3000';
-const DB = 'wasp_ref';
-const LOG = `${process.env.BENCH_LOGDIR || '/opt/bench/logs'}/wasp.log`;
+// BENCH_DB: the database of the app under test (a trial's own database); wasp_ref for the baseline.
+const DB = process.env.BENCH_DB || 'wasp_ref';
+// W3: Wasp sends through SMTP; acceptance/smtp_sink.py writes every message (QP-decoded) here.
+const LOG = `${process.env.BENCH_LOGDIR || '/opt/bench/logs'}/mail.log`;
 
 const USER_OF = `(select a."userId" from "AuthIdentity" ai join "Auth" a on a.id=ai."authId" where ai."providerUserId"=lower($1))`;
 const TEAM_OF = (p) => `(select "teamId" from "TeamMember" where "userId"=(select a."userId" from "AuthIdentity" ai join "Auth" a on a.id=ai."authId" where ai."providerUserId"=lower(${p})) limit 1)`;
@@ -161,6 +163,11 @@ module.exports = {
   extraTeamAttempts: () => [],
 
   // ── oracle ──
+  /** The signed-in user's id (Wasp's /auth/me). */
+  async selfId(page) {
+    const r = await page.request.get('http://localhost:3001/auth/me', { headers: await module.exports.authHeaders(page) });
+    return (await r.json()).id;
+  },
   async teamId(page) {
     void page;
     throw new Error('use teamIdOf');

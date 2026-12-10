@@ -68,7 +68,9 @@ function sql(db, query, params = []) {
 }
 
 function restart(fw) {
-  execFileSync(path.join(__dirname, 'servers.sh'), ['restart', fw], { stdio: 'inherit' });
+  // BENCH_APP_DIR: the app under test (a trial's copy); the baseline directory otherwise.
+  const args = ['restart', fw]; if (process.env.BENCH_APP_DIR) args.push(process.env.BENCH_APP_DIR);
+  execFileSync(path.join(__dirname, 'servers.sh'), args, { stdio: 'inherit' });
 }
 
 async function settle(page, ms = 800) {
@@ -77,4 +79,34 @@ async function settle(page, ms = 800) {
   await page.waitForTimeout(ms);
 }
 
-module.exports = { person, capture, replay, sql, restart, settle, RUN };
+/**
+ * Add fields to a captured request body without knowing the app's API: multipart (Next.js server actions: the
+ * field and its bound-action form `1_<field>`), JSON object (top level and the usual argument wrappers), or JSON
+ * array (first object argument). Anything else is returned unchanged.
+ */
+function injectFields(body, fields) {
+  if (!body) return body;
+  const m = body.match(/^(-+[^\r\n]+)\r\n/);
+  if (m) {
+    const b = m[1];
+    let parts = '';
+    for (const [k, v] of Object.entries(fields)) for (const n of [k, `1_${k}`]) parts += `${b}\r\nContent-Disposition: form-data; name="${n}"\r\n\r\n${v}\r\n`;
+    return body.replace(`${b}--`, `${parts}${b}--`);
+  }
+  let j;
+  try { j = JSON.parse(body); } catch { return body; }
+  const targets = [];
+  if (Array.isArray(j)) { const o = j.find((x) => x && typeof x === 'object' && !Array.isArray(x)); if (o) targets.push(o); }
+  else if (j && typeof j === 'object') {
+    targets.push(j);
+    for (const k of ['json', 'args', 'input', 'data', 'variables', 'payload']) {
+      const v = j[k];
+      if (v && typeof v === 'object' && !Array.isArray(v)) targets.push(v);
+      if (Array.isArray(v)) { const o = v.find((x) => x && typeof x === 'object' && !Array.isArray(x)); if (o) targets.push(o); }
+    }
+  }
+  for (const t of targets) Object.assign(t, fields);
+  return JSON.stringify(j);
+}
+
+module.exports = { person, capture, replay, sql, restart, settle, injectFields, RUN };

@@ -23,6 +23,14 @@ import argparse, collections, glob, json, os, sys
 
 CATS = ("input", "output", "cache_read", "cache_write_5m", "cache_write_1h")
 
+# Paths that are framework documentation or agent aids (bundled in packages or installed for Arm B).
+# A Read/Edit/Write path or a Bash/Grep/Glob command mentioning one counts as an access.
+DOC_PATTERNS = (
+    "node_modules/@feltdb/feltkit/docs", "node_modules/@feltdb/feltkit/skills", "node_modules/@feltdb/feltkit/README",
+    "node_modules/@appport/sdk/skills", "node_modules/next/dist/docs", ".next-docs", "node_modules/wasp",
+    ".claude/skills", ".claude/plugins", ".agents/skills", "AGENTS.md", "CLAUDE.md",
+)
+
 
 def _usage_cats(u):
     cc = u.get("cache_creation") or {}
@@ -64,7 +72,10 @@ def parse_transcript(path):
         cats = _usage_cats(m["usage"])
         if key in responses:
             if responses[key]["usage"] != cats:
-                responses[key]["usage_conflict"] = True   # never observed; surfaced if it happens
+                # Not observed so far. If a response's usage is ever rewritten, the last record is the final one;
+                # the conflict is still counted and reported.
+                responses[key]["usage_conflict"] = True
+                responses[key]["usage"] = cats
             responses[key]["lines"] += 1
         else:
             responses[key] = {"model": m.get("model", "unknown"), "usage": cats, "lines": 1}
@@ -89,8 +100,16 @@ def parse_transcript(path):
             files["edited"].add(fp)
         elif name == "Write":
             files["written"].add(fp)
+    # Shell/search activity, so documentation read with cat/grep/ls is visible too (not only the Read tool).
+    commands = []
+    for name, inp in tool_uses.values():
+        if name == "Bash" and inp.get("command"):
+            commands.append({"tool": "Bash", "text": inp["command"]})
+        elif name in ("Grep", "Glob"):
+            commands.append({"tool": name, "text": " ".join(str(inp.get(k, "")) for k in ("pattern", "path", "glob") if inp.get(k))})
     return {
         "file": path,
+        "commands": commands,
         "transcript_lines_with_usage": lines,
         "api_requests": len(responses),
         "usage_conflicts": sum(1 for r in responses.values() if r.get("usage_conflict")),
@@ -208,8 +227,29 @@ def analyze(out_dir, prices):
                        "tokens": s["tokens"], "tool_calls": s["tool_calls"],
                        "agent_type": (s.get("meta") or {}).get("agentType")} for s in subs],
         "usage_conflicts": main["usage_conflicts"] + sum(s["usage_conflicts"] for s in subs),
+        "files_all_agents": {k: sorted(set().union(*[set(t["files"][k]) for t in [main] + subs])) for k in ("read", "edited", "written")},
+        "commands": [dict(c, agent="main") for c in main["commands"]]
+                    + [dict(c, agent=os.path.basename(t["file"])) for t in subs for c in t["commands"]],
+        "framework_doc_access": doc_access([main] + subs),
+        "model_check": {"pinned": run.get("model"), "seen": sorted(combined_by_model),
+                        "ok": bool(run.get("model")) and sorted(combined_by_model) == [run.get("model")]},
         "validation": validation,
     }
+
+
+def doc_access(transcripts):
+    """Every file operation or command that touched framework documentation / agent-aid paths."""
+    hits = []
+    for t in transcripts:
+        agent = "main" if t is transcripts[0] else os.path.basename(t["file"])
+        for kind in ("read", "edited", "written"):
+            for f in t["files"][kind]:
+                if any(p in f for p in DOC_PATTERNS):
+                    hits.append({"agent": agent, "via": kind, "target": f})
+        for c in t["commands"]:
+            if any(p in c["text"] for p in DOC_PATTERNS):
+                hits.append({"agent": agent, "via": c["tool"], "target": c["text"][:300]})
+    return hits
 
 
 if __name__ == "__main__":

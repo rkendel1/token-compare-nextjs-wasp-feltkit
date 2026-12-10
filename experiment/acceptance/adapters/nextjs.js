@@ -4,7 +4,8 @@ const { parseActivity } = require('./common');
 const { sql, settle } = require('../lib');
 
 const B = 'http://localhost:3100';
-const DB = 'next_ref';
+// BENCH_DB: the database of the app under test (a trial's own database); next_ref for the baseline.
+const DB = process.env.BENCH_DB || 'next_ref';
 
 async function onDashboard(page) {
   await page.waitForURL(/\/dashboard/, { timeout: 20000 });
@@ -135,6 +136,11 @@ module.exports = {
   extraTeamAttempts: () => [],
 
   // ── oracle (authoritative store) ──
+  /** The signed-in user's id (from the app's own /api/user). */
+  async selfId(page) {
+    const r = await page.request.get(`${B}/api/user`);
+    return (await r.json()).id;
+  },
   async teamId(page) {
     const r = await page.request.get(`${B}/api/team`);
     return (await r.json()).id;

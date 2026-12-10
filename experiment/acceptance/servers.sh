@@ -2,7 +2,7 @@
 # Start/stop/restart one framework's app server for the acceptance suite.
 #   servers.sh start|stop|restart|status <nextjs|wasp|feltkit> [app_dir]
 # Modes (recorded in ACCEPTANCE_CRITERIA.md): nextjs = production build (`next start`);
-# wasp = `wasp start` (the reference's documented run mode; Wasp's production build needs a container toolchain);
+# wasp = `wasp start` with SMTP (W3) delivering to acceptance/smtp_sink.py ($LOGDIR/mail.log);
 # feltkit = `feltkit dev` (development mailbox needed for invitation e-mail verification).
 set -euo pipefail
 cmd=$1; fw=$2
@@ -10,6 +10,7 @@ APP=${3:-/opt/bench/apps/$fw}
 LOGDIR=${BENCH_LOGDIR:-/opt/bench/logs}; mkdir -p "$LOGDIR"
 LOG=$LOGDIR/$fw.log; PIDF=$LOGDIR/$fw.pid
 NODE=/opt/bench/node26/bin
+HERE=$(cd "$(dirname "$0")" && pwd)
 # The container defines FELTDB_* (remote FeltDB); never let them reach an app under test.
 CLEAN=(env -u FELTDB_APPLICATION_ID -u FELTDB_MODE -u FELTDB_URL -u FELTDB_NAMESPACE -u FELTDB_ENVIRONMENT -u FELTDB_TOKEN)
 
@@ -24,7 +25,12 @@ start() {
   cd "$APP"
   case $fw in
     nextjs)  setsid "${CLEAN[@]}" PATH=$NODE:$PATH npx next start -p 3100 >>"$LOG" 2>&1 & ;;
-    wasp)    setsid "${CLEAN[@]}" PATH=$NODE:/opt/bench/wasp-0.21.1/node_modules/.bin:$PATH wasp start >>"$LOG" 2>&1 & ;;
+    wasp)    # W3: SMTP e-mail provider; mail goes to the local sink (experiment infrastructure), read by the adapter.
+             if ! (exec 3<>/dev/tcp/127.0.0.1/2525) 2>/dev/null; then
+               setsid python3 "$HERE/smtp_sink.py" "$LOGDIR/mail.log" 2525 >>"$LOGDIR/smtp_sink.log" 2>&1 &
+               sleep 1; fi
+             setsid "${CLEAN[@]}" PATH=$NODE:/opt/bench/wasp-0.21.1/node_modules/.bin:$PATH \
+               SMTP_HOST=127.0.0.1 SMTP_PORT=2525 SMTP_USERNAME=bench SMTP_PASSWORD=bench wasp start >>"$LOG" 2>&1 & ;;
     feltkit) setsid "${CLEAN[@]}" PATH=$NODE:$PATH npx feltkit dev --port 3200 >>"$LOG" 2>&1 & ;;
   esac
   echo $! >"$PIDF"
