@@ -21,7 +21,15 @@ case $fw in
   *) echo "unknown framework $fw" >&2; exit 2 ;;
 esac
 
+ensure_postgres() { # the benchmark cluster does not start on container boot
+  if ! (exec 3<>/dev/tcp/127.0.0.1/5432) 2>/dev/null; then
+    sudo -u postgres /usr/lib/postgresql/16/bin/pg_ctl -D /opt/bench/pgdata -l /opt/bench/pgdata/server.log start >/dev/null
+    echo "postgres started"
+  fi
+}
+
 start() {
+  ensure_postgres
   cd "$APP"
   case $fw in
     nextjs)  setsid "${CLEAN[@]}" PATH=$NODE:$PATH npx next start -p 3100 >>"$LOG" 2>&1 & ;;

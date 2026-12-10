@@ -8,3 +8,4 @@ postgres_cluster: /opt/bench/pgdata port 5432 auth trust (local only), user post
 claude_code: 2.1.341 (Claude Code) (npm @anthropic-ai/claude-code@2.1.341, exact)
 python: Python 3.13.18
 tiktoken: 0.14.0
+postgres_restart: the cluster does not start on container boot; acceptance/servers.sh starts it (pg_ctl, log in /opt/bench/pgdata/server.log). Container restarted at ~17:00Z on 2026-12-10 during baseline validation; Postgres recovered cleanly (end-of-recovery checkpoint), databases intact; the run was discarded and repeated.
