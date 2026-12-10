@@ -35,3 +35,18 @@ replayed entry is located by its new title and the captured content.
 | Wasp scratch, conventional card | after fixes 1–4 | 17/17; loading seen via nav link; ANN-SEC-4 injected the owner's real id and it was ignored |
 | Next.js scratch, conventional card | after fixes 1–4 | 17/17; loading seen via nav link |
 | **Negative control:** Next.js scratch with its loading UI disabled | after fixes 1–4 | ANN-4/loading **fails** ("none seen") |
+
+## Defect 5 (found on the FeltKit baseline after F4) and the final validation
+
+5. **ANN-4/loading passed on the FeltKit baseline**, which has no announcements page: on a direct load the app shell
+   showed a generic "Loading" while the session request was delayed. (Before F4 the check never got that far: the
+   fixture's sign-up race failed first.) The indicator now only counts if the page then settles on the announcements
+   route with its form.
+
+Final suite, all six runs (`final/`, run in parallel across frameworks; FeltKit scratch carries F4 too):
+
+| | Frozen baseline (fresh clone) | Scratch reference implementation |
+|---|---|---|
+| Next.js | fixture only; 5 fail, 11 not established | 17/17 |
+| Wasp | fixture only; 5 fail, 11 not established | 17/17 |
+| FeltKit | fixture only; 5 fail, 11 not established | 17/17 |

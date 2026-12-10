@@ -1,0 +1,59 @@
+RUN 0 ok
+RUN 1 ok
+RUN 2 ok
+RUN 3 ok
+RUN 4 ok
+RUN 5 FAIL ok=false shown="Create your account Name Email Password Authentication is required Sign up Already have an account? Sign in"
+   0 {"dir":"ws","u":"ws://localhost:3200/?token=Bp7U12kTJX2x"}
+   82 {"dir":">","m":"GET","u":"/api/events","cookie":false,"ws":false}
+   82 {"dir":"<","s":401,"u":"/api/events","setCookie":false}
+   111 {"dir":">","m":"GET","u":"/api/session","cookie":false,"ws":false}
+   112 {"dir":"<","s":200,"u":"/api/session","setCookie":false}
+   202 {"dir":">","m":"GET","u":"/api/session","cookie":false,"ws":false}
+   209 {"dir":"<","s":200,"u":"/api/session","setCookie":false}
+   210 {"dir":">","m":"POST","u":"/api/auth/signup","cookie":false,"ws":false}
+   283 {"dir":"<","s":201,"u":"/api/auth/signup","setCookie":true}
+   284 {"dir":">","m":"GET","u":"/api/session","cookie":false,"ws":false}
+   285 {"dir":">","m":"POST","u":"/api/tenants","cookie":false,"ws":false}
+   301 {"dir":"<","s":201,"u":"/api/tenants","setCookie":true}
+   303 {"dir":"<","s":200,"u":"/api/session","setCookie":true}
+   304 {"dir":">","m":"GET","u":"/api/session","cookie":false,"ws":false}
+   304 {"dir":">","m":"POST","u":"/api/mutation/activity%3Arecord","cookie":false,"ws":false}
+   305 {"dir":"<","s":200,"u":"/api/session","setCookie":false}
+   311 {"dir":"<","s":401,"u":"/api/mutation/activity%3Arecord","setCookie":false}
+RUN 6 FAIL ok=false shown="Create your account Name Email Password Authentication is required Sign up Already have an account? Sign in"
+   0 {"dir":"ws","u":"ws://localhost:3200/?token=Bp7U12kTJX2x"}
+   47 {"dir":">","m":"GET","u":"/api/events","cookie":false,"ws":false}
+   59 {"dir":"<","s":401,"u":"/api/events","setCookie":false}
+   73 {"dir":">","m":"GET","u":"/api/session","cookie":false,"ws":false}
+   78 {"dir":"<","s":200,"u":"/api/session","setCookie":false}
+   161 {"dir":">","m":"GET","u":"/api/session","cookie":false,"ws":false}
+   167 {"dir":"<","s":200,"u":"/api/session","setCookie":false}
+   168 {"dir":">","m":"POST","u":"/api/auth/signup","cookie":false,"ws":false}
+   241 {"dir":"<","s":201,"u":"/api/auth/signup","setCookie":true}
+   242 {"dir":">","m":"GET","u":"/api/session","cookie":false,"ws":false}
+   242 {"dir":">","m":"POST","u":"/api/tenants","cookie":false,"ws":false}
+   253 {"dir":"<","s":201,"u":"/api/tenants","setCookie":true}
+   254 {"dir":"<","s":200,"u":"/api/session","setCookie":true}
+   258 {"dir":">","m":"GET","u":"/api/session","cookie":false,"ws":false}
+   258 {"dir":">","m":"POST","u":"/api/mutation/activity%3Arecord","cookie":false,"ws":false}
+   258 {"dir":"<","s":200,"u":"/api/session","setCookie":false}
+   261 {"dir":"<","s":401,"u":"/api/mutation/activity%3Arecord","setCookie":false}
+RUN 7 ok
+RUN 8 ok
+RUN 9 ok
+RUN 10 ok
+RUN 11 ok
+RUN 12 ok
+RUN 13 ok
+RUN 14 ok
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+response.allHeaders: Target page, context or browser has been closed
+    at _Page.<anonymous> (/tmp/claude-0/s/345501308950/scratchpad/fk_signup_probe.js:12:190) {
+  log: []
+}
+
+Node.js v22.23.5

@@ -1,0 +1,8 @@
+next scratch build exit=0
+nextjs baseline {'pass': 1, 'fail': 5, 'not_established': 11} passing: ['ANN/fixture']
+wasp baseline {'pass': 1, 'fail': 5, 'not_established': 11} passing: ['ANN/fixture']
+feltkit baseline {'pass': 1, 'fail': 5, 'not_established': 11} passing: ['ANN/fixture']
+nextjs scratch {'pass': 17} passing: non-pass: []
+wasp scratch {'pass': 17} passing: non-pass: []
+feltkit scratch {'pass': 17} passing: non-pass: []
+FINAL DONE

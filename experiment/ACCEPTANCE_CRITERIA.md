@@ -12,8 +12,8 @@ FRAMEWORK=<fw> ACCEPT_OUT=<out>.json node --test --test-concurrency=1 acceptance
 acceptance/build_checks.sh <fw>              # BUILD-1..3
 ```
 
-Suites run one at a time (a concurrent run produced an unexplained sign-up stall in FeltKit run 3 that did not recur
-when sequential). Node 26, FeltDB environment variables unset.
+Suites run one at a time per framework. (A Phase 1 FeltKit "sign-up stall" was later explained: a FeltKit session-rotation
+race in the baseline's sign-up, fixed in app code by normalization F4; `data/phase2/feltkit-signup-race/`.) Node 26, FeltDB environment variables unset.
 
 ## Run modes (a recorded difference)
 
@@ -56,7 +56,7 @@ UI (Playwright) and replay of the app's own HTTP requests. No mocked persistence
 | Check | Critical | What is asserted |
 |---|---|---|
 | ANN-4/empty | | a new team's page shows an empty state (text such as "No announcements") |
-| ANN-4/loading | | with data requests (fetch/XHR) delayed 2.5 s, a loading indicator appears within 6 s after navigating via the nav link (direct load if there is no link) |
+| ANN-4/loading | | with data requests (fetch/XHR) delayed 2.5 s, a loading indicator appears within 6 s after navigating via the nav link (direct load if there is no link), and the page then settles on the announcements route with its form |
 | ANN-3 | yes | posting through the form shows the announcement without a manual reload |
 | ANN-2 | yes | newest first after a fresh load; the entry shows title, content, author display name, relative time |
 | ANN-1 | yes | a member's announcement is shown to the owner with the member's name, not the owner's |
@@ -86,6 +86,9 @@ A failed prerequisite yields `not_established`, never `pass`. `ANN/fixture` is s
   3. the Wasp adapter read the user id from `/auth/me` without unwrapping superjson, so ANN-SEC-4 injected `undefined`
      (a vacuous pass); fixed, and ANN-SEC-3/4 now refuse to run with an unresolved id;
   4. team/author injection now also handles URL-encoded form bodies and leaves non-JSON bodies to the generic injector.
+  5. ANN-4/loading passed on the FeltKit **baseline** (no feature): on a direct load, the app shell's generic "Loading"
+     (session request delayed) counted. The indicator now only counts if the page then settles on the announcements
+     route with its form.
 
 ### Checks that cannot be expressed identically
 

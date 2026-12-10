@@ -43,3 +43,29 @@ Categories (fixed before classification):
 - Every **F** cell for FeltKit was exercised by the acceptance suite (pass) except password policy (observed on sign-up refusal of an 8-character password) and e-mail verification (exercised indirectly: invitation acceptance requires it and passed).
 - FeltKit production mail requires a provider (Mailerport); the dev mailbox prints to the `feltkit dev` console. Not exercised by BUILD-*.
 - Reference defects (**D**) are not fixed; normalizations proposed for the gate are listed in `reports/01-PHASE1_GATE.md`.
+
+## Pre-pilot update (frozen baselines; `BASELINE_FREEZE.md`)
+
+The table above is the Phase 1 state. Changes approved at the gate and applied as separate commits:
+
+| Row | Next.js | Wasp | FeltKit |
+|---|---|---|---|
+| TEAM-5 member removal | **D → A** (N3: `memberId` parsed from form data; N4: Remove button shown) | | |
+| TEAM-2 members listed | | **D → A** (W4: e-mail from auth identity) | |
+| ACC-1 change name | | **D → A** (W5) | |
+| ACC-3 delete account | | **D → A** (W6: deleted account cannot sign in) | M (unchanged, not patched) |
+| BUILD-1 | | **fail → pass** (W3: SMTP sender; local sink in the benchmark) | |
+| Sign-up (TEAM-1) | | | **D → A** (F4, found pre-pilot): ~7% of browser sign-ups lost the session |
+
+### Framework findings recorded during pre-pilot validation (FeltKit 0.6.3; not patched)
+
+1. **Session-rotation race.** A `GET /api/session` that starts before a session rotation (creating, switching, joining a
+   workspace) can return after it and re-set the ended session in the cookie; the next call is 401. Triggered by
+   `createTenant()` right after `signUp()` (FeltKit's React auth layer re-reads the session on every change).
+   Evidence: `data/phase2/feltkit-signup-race/`. Application code must sequence around it (F4).
+2. **Member display names are a snapshot.** `ctx.tenancy.members()` returns the name at join time, not the current
+   profile name; showing an author's current name needs app code. *Reported by the scratch implementation (sign-up
+   name shown instead of the later-set name); not independently re-verified.*
+3. **Record ids are strings; no auto-increment.** An integer id needs `ctx.db.sequence()` and app code. *Reported by
+   the scratch implementation; not independently re-verified.*
+4. **No `lucide-react`** in the starter: the prompt's Megaphone icon requires adding a dependency (other two have it).

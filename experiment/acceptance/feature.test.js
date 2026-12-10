@@ -161,8 +161,13 @@ check('ANN-4/loading', 'a loading state is shown while announcements load', asyn
   } finally {
     await page.unroute('**/*', delay);
   }
-  rec.detail = `via ${viaLink ? 'nav link' : 'direct load'}${before ? ` (dashboard already showed '${before}')` : ''}; loading indicator: ${seen || 'none seen'}`;
+  // The indicator only counts if the page it belongs to is the announcements page: a generic app-shell
+  // "Loading" (e.g. while the session loads) on an app without the feature must not pass.
+  await settle(page, 1500);
+  const onPage = new URL(page.url()).pathname.replace(/\/$/, '') === ROUTE && !!(await firstVisible([page.locator('textarea')]));
+  rec.detail = `via ${viaLink ? 'nav link' : 'direct load'}${before ? ` (dashboard already showed '${before}')` : ''}; loading indicator: ${seen || 'none seen'}; settled on the announcements page with its form: ${onPage}`;
   assert.ok(seen, 'no loading state observed while data requests were delayed');
+  assert.ok(onPage, 'the page that showed a loading state is not the announcements page (no announcement form at the route)');
 });
 
 check('ANN-3', 'the form creates an announcement that appears without a manual reload', async (rec) => {
