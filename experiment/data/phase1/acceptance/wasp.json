@@ -1,7 +1,7 @@
 {
   "framework": "wasp",
-  "run": "mxhqau9d",
-  "at": "2026-12-10T15:48:21.195Z",
+  "run": "mxhqk4y7",
+  "at": "2026-12-10T15:55:33.986Z",
   "adapterNotes": {
     "emailDelivery": "invitee signs up with the invited address (onAfterSignup); reset e-mail read from the dev server log"
   },
@@ -227,8 +227,8 @@
       "id": "SEC/control",
       "title": "positive control: the owner's own replays do take effect",
       "critical": true,
-      "status": "fail",
-      "detail": "owner replay of a read returned no team data: replay harness invalid"
+      "status": "pass",
+      "detail": "owner replay: invite -> 200, remove -> 200; owner read replays: GET /auth/me -> 304, POST /operations/get-team-for-user -> 200 (team data)"
     },
     {
       "id": "PERS-1",
