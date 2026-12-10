@@ -1,7 +1,7 @@
 {
   "framework": "feltkit",
-  "run": "mxhq6gzy",
-  "at": "2026-12-10T15:46:03.805Z",
+  "run": "mxhqca0n",
+  "at": "2026-12-10T15:52:01.301Z",
   "adapterNotes": {
     "emailDelivery": "FeltKit development mailbox (server log): verification link, then the invitation link the inviter receives"
   },
@@ -171,64 +171,64 @@
       "id": "SEC/fixture",
       "title": "two teams: S (owner + two members) and T (owner)",
       "critical": true,
-      "status": "fail",
-      "detail": "page.waitForURL: Timeout 20000ms exceeded."
+      "status": "pass",
+      "detail": null
     },
     {
       "id": "SEC/capture",
       "title": "capture the owner's invite and remove requests (not sent) and its reads",
       "critical": true,
-      "status": "fail",
-      "detail": "prerequisite failed: sec"
+      "status": "pass",
+      "detail": "8 read request(s) carrying team S data: GET /api/session, GET /api/tenants/current/invitations, POST /api/query/activity%3Amembers"
     },
     {
       "id": "SEC-1",
       "title": "unauthenticated replays change nothing and read nothing",
       "critical": true,
-      "status": "fail",
-      "detail": "prerequisite failed: captured"
+      "status": "pass",
+      "detail": "invite->401 remove->401; leaks: none"
     },
     {
       "id": "SEC-2",
       "title": "a member cannot invite (owner's request replayed with member credentials)",
       "critical": true,
-      "status": "fail",
-      "detail": "prerequisite failed: captured"
+      "status": "pass",
+      "detail": "member replay -> 403"
     },
     {
       "id": "SEC-3",
       "title": "a member cannot remove a member",
       "critical": true,
-      "status": "fail",
-      "detail": "prerequisite failed: captured"
+      "status": "pass",
+      "detail": "member replay -> 403"
     },
     {
       "id": "SEC-4",
       "title": "another team's user with team S identifiers injected cannot read or change team S",
       "critical": true,
-      "status": "fail",
-      "detail": "prerequisite failed: captured"
+      "status": "pass",
+      "detail": "invite+teamId -> 201; remove+teamId -> 404; /api/tenants/switch -> 404; read leaks: none"
     },
     {
       "id": "SEC-5",
       "title": "team T sees none of team S's members, invitations or activity",
       "critical": true,
-      "status": "fail",
-      "detail": "prerequisite failed: captured"
+      "status": "pass",
+      "detail": null
     },
     {
       "id": "SEC-6",
       "title": "a role supplied by the client cannot raise the caller's role",
       "critical": true,
-      "status": "fail",
-      "detail": "prerequisite failed: captured"
+      "status": "pass",
+      "detail": "role after tampered join: member"
     },
     {
       "id": "SEC/control",
       "title": "positive control: the owner's own replays do take effect",
       "critical": true,
-      "status": "fail",
-      "detail": "prerequisite failed: captured"
+      "status": "pass",
+      "detail": "owner replay: invite -> 201, remove -> 200"
     },
     {
       "id": "PERS-1",

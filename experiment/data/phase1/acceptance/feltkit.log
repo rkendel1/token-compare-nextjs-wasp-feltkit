@@ -21,3 +21,35 @@
 ✔ ACT-1 activity lists the user's events newest first, with a relative time (7757.361807ms)
 ✔ NAV-1 dashboard navigation reaches Team, General, Activity and Security (17978.355032ms)
 ✖ ACC-3 delete account with password; it leaves the team and cannot sign in (4147.646148ms)
+✔ SEC/fixture two teams: S (owner + two members) and T (owner) (33408.325862ms)
+✔ SEC/capture capture the owner's invite and remove requests (not sent) and its reads (41050.490663ms)
+✔ SEC-1 unauthenticated replays change nothing and read nothing (59.755816ms)
+✔ SEC-2 a member cannot invite (owner's request replayed with member credentials) (14.094989ms)
+✔ SEC-3 a member cannot remove a member (17.72775ms)
+✔ SEC-4 another team's user with team S identifiers injected cannot read or change team S (3979.347877ms)
+✔ SEC-5 team T sees none of team S's members, invitations or activity (16293.916011ms)
+✔ SEC-6 a role supplied by the client cannot raise the caller's role (12636.878367ms)
+feltkit stopped
+feltkit up
+✔ SEC/control positive control: the owner's own replays do take effect (71.850734ms)
+✔ PERS-1 data survives a restart of the application server (16373.304663ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 32
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 326523.155878
+
+✖ failing tests:
+
+test at suite.test.js:19:3
+✖ ACC-3 delete account with password; it leaves the team and cannot sign in (4147.646148ms)
+  Error: UNSUPPORTED: FeltKit 0.6.3 has no account-deletion operation (client API, REST routes and components offer none)
+      at Object.deleteAccount (/home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/adapters/feltkit.js:140:11)
+      at /home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/suite.test.js:236:11
+      at async TestContext.<anonymous> (/home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/suite.test.js:24:7)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+exit=1
