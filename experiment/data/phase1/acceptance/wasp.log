@@ -20,3 +20,4 @@
 ✖ ACT-2/SIGN_OUT sign-out is recorded (3428.323711ms)
 ✔ ACT-1 activity lists the user's events newest first, with a relative time (3072.838658ms)
 ✔ NAV-1 dashboard navigation reaches Team, General, Activity and Security (3720.196535ms)
+✖ ACC-3 delete account with password; it leaves the team and cannot sign in (7334.488032ms)
