@@ -1,6 +1,6 @@
 # Baseline validation (Phase 2, pre-pilot), 2026-12-10
 
-Each baseline: the app at its normalized HEAD (Next.js b9dc3b2, Wasp docs(R) after dd0fb33, FeltKit 171f334),
+Each baseline: the app at its normalized HEAD (Next.js b9dc3b2, Wasp a217968, FeltKit 171f334),
 production server (`acceptance/servers.sh`), then `suite.test.js` and `feature.test.js`.
 An earlier attempt was discarded because Postgres was down after a container restart (`environment/infra.txt`).
 
