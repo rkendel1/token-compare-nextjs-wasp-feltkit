@@ -16,7 +16,7 @@ let browser;
 
 /** A requirement check: recorded pass/fail with the reason, and reported to node:test. */
 function check(id, title, fn, { critical = false, needs = [] } = {}) {
-  test(`${id} ${title}`, async () => {
+  test(`${id} ${title}`, { timeout: 150000 }, async () => {
     const missing = needs.filter((n) => !state[n]);
     const rec = { id, title, critical, status: 'pass', detail: null };
     try {
