@@ -1,0 +1,6 @@
+{"trial_id": "isolation-probe-3", "start": "2026-12-10T19:12:29.371Z", "end": "2026-12-10T19:12:33.269Z", "exit_status": 0,
+ "model": "claude-opus-5-5", "subagent_model": "claude-opus-5-5", "effort": "high",
+ "claude_code": "probe", "aid_dir": "",
+ "app_dir": "/opt/bench/run/isolation-probe-3/app", "max_budget_usd": 20, "timeout_s": 14400, "timed_out": false,
+ "prompt_sha256": "ab67471b220610809c418a5815411f5814fc0452b2efcdf361aa6f951fe71cf8",
+ "credential_isolation": {"method": "root credential proxy; agent holds a placeholder key", "proxy_api_requests": 1, "proxy_tunnels": 0, "proxy_errors": 0, "sampler": {"scans": 6, "processes_checked": 6, "hits": 0, "hit_examples": []}, "key_in_files": 0, "key_in_files_paths": [], "ok": true}}

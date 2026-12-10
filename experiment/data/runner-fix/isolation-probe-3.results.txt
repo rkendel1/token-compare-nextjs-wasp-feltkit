@@ -1,0 +1,4 @@
+== whoami: bench  placeholder_prefix: sk-ant-api03-bench-placeholder-not-a-rea
+== via_cred_proxy_models_http: 200
+== bypass_direct_models_http: 401
+== other_host_tunnel_http: 200

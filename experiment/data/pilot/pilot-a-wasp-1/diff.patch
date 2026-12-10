@@ -1,0 +1,454 @@
+diff --git a/README.md b/README.md
+index ff643a8..77d6afd 100644
+--- a/README.md
++++ b/README.md
+@@ -12,6 +12,7 @@ separate commit.
+ - Sign up, log in, log out (`/signup`, `/login`), password reset by e-mail; dashboard pages require auth.
+ - Team page (`/dashboard`): members with name or e-mail and role; owners invite (as member or owner) and remove members.
+ - Invitations: an invited address joins the team when it signs up (`onAfterSignup` hook).
++- Announcements (`/dashboard/announcements`): team members post announcements (title and text) and read the team's announcements, newest first.
+ - General (`/dashboard/general`): name. Security (`/dashboard/security`): link to password reset, delete account.
+ - Activity (`/dashboard/activity`): the signed-in user's last 10 events.
+ 
+@@ -33,6 +34,6 @@ wasp start
+ ## Layout
+ 
+ - `main.wasp` — app, auth, routes, pages, queries and actions
+-- `schema.prisma` — entities (User, Team, TeamMember, Invitation, ActivityLog)
++- `schema.prisma` — entities (User, Team, TeamMember, Invitation, ActivityLog, Announcement)
+ - `src/operations.ts` — queries and actions
+ - `src/auth` — auth pages and hooks; `src/dashboard` — dashboard pages
+diff --git a/main.wasp b/main.wasp
+index 97a563e..3ceafd7 100644
+--- a/main.wasp
++++ b/main.wasp
+@@ -81,6 +81,12 @@ page GeneralPage {
+   component: import { GeneralPage } from "@src/dashboard/GeneralPage"
+ }
+ 
++route AnnouncementsRoute { path: "/dashboard/announcements", to: AnnouncementsPage }
++page AnnouncementsPage {
++  authRequired: true,
++  component: import { AnnouncementsPage } from "@src/dashboard/AnnouncementsPage"
++}
++
+ route ActivityRoute { path: "/dashboard/activity", to: ActivityPage }
+ page ActivityPage {
+   authRequired: true,
+@@ -105,6 +111,11 @@ query getActivityLogs {
+   entities: [ActivityLog, User]
+ }
+ 
++query getAnnouncements {
++  fn: import { getAnnouncements } from "@src/operations",
++  entities: [Announcement, TeamMember, User]
++}
++
+ // ── Actions ──────────────────────────────────────────────────
+ 
+ action updateAccount {
+@@ -126,3 +137,8 @@ action inviteTeamMember {
+   fn: import { inviteTeamMember } from "@src/operations",
+   entities: [User, TeamMember, Invitation, ActivityLog]
+ }
++
++action createAnnouncement {
++  fn: import { createAnnouncement } from "@src/operations",
++  entities: [Announcement, TeamMember, ActivityLog]
++}
+diff --git a/migrations/20261210183007_add_announcements/migration.sql b/migrations/20261210183007_add_announcements/migration.sql
+new file mode 100644
+index 0000000..f24ea93
+--- /dev/null
++++ b/migrations/20261210183007_add_announcements/migration.sql
+@@ -0,0 +1,17 @@
++-- CreateTable
++CREATE TABLE "Announcement" (
++    "id" SERIAL NOT NULL,
++    "title" TEXT NOT NULL,
++    "content" TEXT NOT NULL,
++    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
++    "teamId" INTEGER NOT NULL,
++    "userId" TEXT NOT NULL,
++
++    CONSTRAINT "Announcement_pkey" PRIMARY KEY ("id")
++);
++
++-- AddForeignKey
++ALTER TABLE "Announcement" ADD CONSTRAINT "Announcement_teamId_fkey" FOREIGN KEY ("teamId") REFERENCES "Team"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
++
++-- AddForeignKey
++ALTER TABLE "Announcement" ADD CONSTRAINT "Announcement_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+diff --git a/schema.prisma b/schema.prisma
+index 176f4ea..a7ebda8 100644
+--- a/schema.prisma
++++ b/schema.prisma
+@@ -18,6 +18,7 @@ model User {
+   teamMembers    TeamMember[]
+   activityLogs   ActivityLog[]
+   invitationsSent Invitation[]
++  announcements   Announcement[]
+ }
+ 
+ model Team {
+@@ -28,7 +29,8 @@ model Team {
+ 
+   teamMembers  TeamMember[]
+   activityLogs ActivityLog[]
+-  invitations  Invitation[]
++  invitations   Invitation[]
++  announcements Announcement[]
+ }
+ 
+ model TeamMember {
+@@ -66,3 +68,15 @@ model Invitation {
+   invitedBy User   @relation(fields: [invitedById], references: [id])
+   invitedById String
+ }
++
++model Announcement {
++  id        Int      @id @default(autoincrement())
++  title     String
++  content   String   @db.Text
++  createdAt DateTime @default(now())
++
++  team   Team   @relation(fields: [teamId], references: [id])
++  teamId Int
++  user   User   @relation(fields: [userId], references: [id])
++  userId String
++}
+diff --git a/src/components/ui/textarea.tsx b/src/components/ui/textarea.tsx
+new file mode 100644
+index 0000000..8a97a4e
+--- /dev/null
++++ b/src/components/ui/textarea.tsx
+@@ -0,0 +1,21 @@
++import * as React from "react"
++
++import { cn } from "../../lib/utils"
++
++const Textarea = React.forwardRef<HTMLTextAreaElement, React.ComponentProps<"textarea">>(
++  ({ className, ...props }, ref) => {
++    return (
++      <textarea
++        className={cn(
++          "flex min-h-[60px] w-full rounded-md border border-input bg-transparent px-3 py-2 text-base shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm",
++          className
++        )}
++        ref={ref}
++        {...props}
++      />
++    )
++  }
++)
++Textarea.displayName = "Textarea"
++
++export { Textarea }
+diff --git a/src/dashboard/ActivityPage.tsx b/src/dashboard/ActivityPage.tsx
+index a33eb3f..79064b3 100644
+--- a/src/dashboard/ActivityPage.tsx
++++ b/src/dashboard/ActivityPage.tsx
+@@ -1,6 +1,7 @@
+ import { useQuery, getActivityLogs } from 'wasp/client/operations'
+ import { DashboardLayout } from './DashboardLayout'
+ import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card'
++import { getRelativeTime } from '../lib/utils'
+ import {
+   Settings,
+   LogOut,
+@@ -11,6 +12,7 @@ import {
+   UserMinus,
+   Mail,
+   CheckCircle,
++  Megaphone,
+   type LucideIcon,
+ } from 'lucide-react'
+ 
+@@ -25,6 +27,7 @@ const iconMap: Record<string, LucideIcon> = {
+   REMOVE_TEAM_MEMBER: UserMinus,
+   INVITE_TEAM_MEMBER: Mail,
+   ACCEPT_INVITATION: CheckCircle,
++  CREATE_ANNOUNCEMENT: Megaphone,
+ }
+ 
+ const actionLabels: Record<string, string> = {
+@@ -38,16 +41,7 @@ const actionLabels: Record<string, string> = {
+   REMOVE_TEAM_MEMBER: 'You removed a team member',
+   INVITE_TEAM_MEMBER: 'You invited a team member',
+   ACCEPT_INVITATION: 'You accepted an invitation',
+-}
+-
+-function getRelativeTime(date: Date) {
+-  const now = new Date()
+-  const diffInSeconds = Math.floor((now.getTime() - date.getTime()) / 1000)
+-  if (diffInSeconds < 60) return 'just now'
+-  if (diffInSeconds < 3600) return `${Math.floor(diffInSeconds / 60)} minutes ago`
+-  if (diffInSeconds < 86400) return `${Math.floor(diffInSeconds / 3600)} hours ago`
+-  if (diffInSeconds < 604800) return `${Math.floor(diffInSeconds / 86400)} days ago`
+-  return date.toLocaleDateString()
++  CREATE_ANNOUNCEMENT: 'You posted an announcement',
+ }
+ 
+ export function ActivityPage() {
+diff --git a/src/dashboard/AnnouncementsPage.tsx b/src/dashboard/AnnouncementsPage.tsx
+new file mode 100644
+index 0000000..9e5639c
+--- /dev/null
++++ b/src/dashboard/AnnouncementsPage.tsx
+@@ -0,0 +1,142 @@
++import { useState } from 'react'
++import { useQuery, getAnnouncements, createAnnouncement } from 'wasp/client/operations'
++import { DashboardLayout } from './DashboardLayout'
++import { Button } from '../components/ui/button'
++import { Input } from '../components/ui/input'
++import { Textarea } from '../components/ui/textarea'
++import { Label } from '../components/ui/label'
++import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card'
++import { Loader2, Megaphone } from 'lucide-react'
++import { getRelativeTime } from '../lib/utils'
++
++function NewAnnouncement() {
++  const [isPosting, setIsPosting] = useState(false)
++  const [message, setMessage] = useState<{ error?: string; success?: string }>({})
++
++  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
++    e.preventDefault()
++    const form = e.currentTarget
++    setIsPosting(true)
++    const formData = new FormData(form)
++    try {
++      const result = await createAnnouncement({
++        title: formData.get('title') as string,
++        content: formData.get('content') as string,
++      })
++      setMessage(result)
++      if (!result.error) form.reset()
++    } catch (err: any) {
++      setMessage({ error: err.message })
++    } finally {
++      setIsPosting(false)
++    }
++  }
++
++  return (
++    <Card className="mb-8">
++      <CardHeader><CardTitle>New Announcement</CardTitle></CardHeader>
++      <CardContent>
++        <form onSubmit={handleSubmit} className="space-y-4">
++          <div>
++            <Label htmlFor="title" className="mb-2">Title</Label>
++            <Input id="title" name="title" placeholder="Enter a title" maxLength={200} required />
++          </div>
++          <div>
++            <Label htmlFor="content" className="mb-2">Content</Label>
++            <Textarea
++              id="content"
++              name="content"
++              placeholder="What would you like to tell your team?"
++              rows={4}
++              maxLength={10000}
++              required
++            />
++          </div>
++          {message.error && <p className="text-red-500 text-sm">{message.error}</p>}
++          {message.success && <p className="text-green-500 text-sm">{message.success}</p>}
++          <Button
++            type="submit"
++            className="bg-orange-500 hover:bg-orange-600 text-white"
++            disabled={isPosting}
++          >
++            {isPosting ? (
++              <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Posting...</>
++            ) : (
++              <><Megaphone className="mr-2 h-4 w-4" />Post Announcement</>
++            )}
++          </Button>
++        </form>
++      </CardContent>
++    </Card>
++  )
++}
++
++function AnnouncementList() {
++  const { data: announcements, isLoading, error } = useQuery(getAnnouncements)
++
++  if (isLoading) {
++    return (
++      <div className="flex items-center text-sm text-gray-500 py-8">
++        <Loader2 className="mr-2 h-4 w-4 animate-spin" />Loading announcements...
++      </div>
++    )
++  }
++
++  if (error) {
++    return <p className="text-red-500 text-sm">{error.message}</p>
++  }
++
++  if (!announcements || announcements.length === 0) {
++    return (
++      <Card>
++        <CardContent>
++          <div className="flex flex-col items-center justify-center text-center py-12">
++            <Megaphone className="h-12 w-12 text-orange-500 mb-4" />
++            <h3 className="text-lg font-semibold text-gray-900 mb-2">No announcements yet</h3>
++            <p className="text-sm text-gray-500 max-w-sm">
++              Announcements posted by you or your teammates will appear here.
++            </p>
++          </div>
++        </CardContent>
++      </Card>
++    )
++  }
++
++  return (
++    <div className="space-y-4">
++      {announcements.map((announcement: any) => (
++        <Card key={announcement.id}>
++          <CardHeader>
++            <CardTitle>{announcement.title}</CardTitle>
++            <CardDescription>
++              {announcement.author.name || announcement.author.email || 'Unknown User'}
++              {' · '}
++              <time dateTime={new Date(announcement.createdAt).toISOString()}>
++                {getRelativeTime(new Date(announcement.createdAt))}
++              </time>
++            </CardDescription>
++          </CardHeader>
++          <CardContent>
++            <p className="text-sm text-gray-700 whitespace-pre-wrap break-words">
++              {announcement.content}
++            </p>
++          </CardContent>
++        </Card>
++      ))}
++    </div>
++  )
++}
++
++export function AnnouncementsPage() {
++  return (
++    <DashboardLayout>
++    <section className="flex-1 p-4 lg:p-8">
++      <h1 className="text-lg lg:text-2xl font-medium text-gray-900 mb-6">
++        Announcements
++      </h1>
++      <NewAnnouncement />
++      <AnnouncementList />
++    </section>
++    </DashboardLayout>
++  )
++}
+diff --git a/src/dashboard/DashboardLayout.tsx b/src/dashboard/DashboardLayout.tsx
+index c7be202..8de62e2 100644
+--- a/src/dashboard/DashboardLayout.tsx
++++ b/src/dashboard/DashboardLayout.tsx
+@@ -3,10 +3,11 @@ import { Link, type Routes } from 'wasp/client/router'
+ import { useLocation } from 'react-router'
+ import { MainLayout } from '../MainLayout'
+ import { Button } from '../components/ui/button'
+-import { Users, Settings, Shield, Activity, Menu, type LucideIcon } from 'lucide-react'
++import { Users, Megaphone, Settings, Shield, Activity, Menu, type LucideIcon } from 'lucide-react'
+ 
+ const navItems: { href: Routes['to']; icon: LucideIcon; label: string }[] = [
+   { href: '/dashboard', icon: Users, label: 'Team' },
++  { href: '/dashboard/announcements', icon: Megaphone, label: 'Announcements' },
+   { href: '/dashboard/general', icon: Settings, label: 'General' },
+   { href: '/dashboard/activity', icon: Activity, label: 'Activity' },
+   { href: '/dashboard/security', icon: Shield, label: 'Security' },
+diff --git a/src/lib/utils.ts b/src/lib/utils.ts
+index bd0c391..b19a8af 100644
+--- a/src/lib/utils.ts
++++ b/src/lib/utils.ts
+@@ -4,3 +4,13 @@ import { twMerge } from "tailwind-merge"
+ export function cn(...inputs: ClassValue[]) {
+   return twMerge(clsx(inputs))
+ }
++
++export function getRelativeTime(date: Date) {
++  const now = new Date()
++  const diffInSeconds = Math.floor((now.getTime() - date.getTime()) / 1000)
++  if (diffInSeconds < 60) return 'just now'
++  if (diffInSeconds < 3600) return `${Math.floor(diffInSeconds / 60)} minutes ago`
++  if (diffInSeconds < 86400) return `${Math.floor(diffInSeconds / 3600)} hours ago`
++  if (diffInSeconds < 604800) return `${Math.floor(diffInSeconds / 86400)} days ago`
++  return date.toLocaleDateString()
++}
+diff --git a/src/operations.ts b/src/operations.ts
+index 0d5d0fc..b226a9b 100644
+--- a/src/operations.ts
++++ b/src/operations.ts
+@@ -1,10 +1,12 @@
+ import type {
+   GetTeamForUser,
+   GetActivityLogs,
++  GetAnnouncements,
+   UpdateAccount,
+   DeleteAccount,
+   RemoveTeamMember,
+   InviteTeamMember,
++  CreateAnnouncement,
+ } from 'wasp/server/operations'
+ import { HttpError } from 'wasp/server'
+ import { findAuthIdentity, createProviderId, getProviderDataWithPassword } from 'wasp/server/auth'
+@@ -109,6 +111,35 @@ export const getActivityLogs: GetActivityLogs<void, any> = async (_args, context
+   })
+ }
+ 
++export const getAnnouncements: GetAnnouncements<void, any> = async (_args, context) => {
++  if (!context.user) throw new HttpError(401)
++
++  const teamId = await getTeamIdForUser(context.user.id, context.entities)
++  if (!teamId) return []
++
++  const announcements = await context.entities.Announcement.findMany({
++    where: { teamId },
++    orderBy: { createdAt: 'desc' },
++    include: {
++      user: {
++        select: {
++          name: true,
++          auth: { select: { identities: { select: { providerName: true, providerUserId: true } } } },
++        },
++      },
++    },
++  })
++
++  // Expose only the author's display fields; the e-mail is a fallback for users without a name.
++  return announcements.map(({ user, ...announcement }: any) => ({
++    ...announcement,
++    author: {
++      name: user.name,
++      email: user.auth?.identities?.find((i: any) => i.providerName === 'email')?.providerUserId ?? '',
++    },
++  }))
++}
++
+ // ── Actions ──────────────────────────────────────────────────
+ 
+ const updateAccountSchema = z.object({
+@@ -237,3 +268,25 @@ export const inviteTeamMember: InviteTeamMember<
+   await logActivity(context.entities, teamId, context.user.id, 'INVITE_TEAM_MEMBER')
+   return { success: 'Invitation sent successfully' }
+ })
++
++const createAnnouncementSchema = z.object({
++  title: z.string().trim().min(1, 'Title is required').max(200, 'Title must be at most 200 characters'),
++  content: z.string().trim().min(1, 'Content is required').max(10000, 'Content must be at most 10000 characters'),
++})
++
++export const createAnnouncement: CreateAnnouncement<
++  { title: string; content: string },
++  { success?: string; error?: string }
++> = validated(createAnnouncementSchema, async ({ title, content }, context) => {
++  if (!context.user) throw new HttpError(401)
++
++  const teamId = await getTeamIdForUser(context.user.id, context.entities)
++  if (!teamId) return { error: 'User is not part of a team' }
++
++  await context.entities.Announcement.create({
++    data: { title, content, teamId, userId: context.user.id },
++  })
++
++  await logActivity(context.entities, teamId, context.user.id, 'CREATE_ANNOUNCEMENT')
++  return { success: 'Announcement posted successfully' }
++})

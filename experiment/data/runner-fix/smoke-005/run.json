@@ -1,0 +1,6 @@
+{"trial_id": "smoke-005", "start": "2026-12-10T19:13:06.976Z", "end": "2026-12-10T19:13:10.093Z", "exit_status": 0,
+ "model": "claude-opus-5-5", "subagent_model": "claude-opus-5-5", "effort": "high",
+ "claude_code": "2.1.341 (Claude Code)", "aid_dir": "",
+ "app_dir": "/opt/bench/run/smoke-005/app", "max_budget_usd": 0.5, "timeout_s": 300, "timed_out": false,
+ "prompt_sha256": "2050edfb220b23526e8e990f38fd4b18d77ef6fb9f3216ed7e8402ac5f4e3a0d",
+ "credential_isolation": {"method": "root credential proxy; agent holds a placeholder key", "proxy_api_requests": 12, "proxy_tunnels": 3, "proxy_errors": 0, "sampler": {"scans": 6, "processes_checked": 3, "hits": 0, "hit_examples": []}, "key_in_files": 0, "key_in_files_paths": [], "ok": true}}

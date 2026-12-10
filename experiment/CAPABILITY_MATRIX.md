@@ -64,8 +64,11 @@ The table above is the Phase 1 state. Changes approved at the gate and applied a
    `createTenant()` right after `signUp()` (FeltKit's React auth layer re-reads the session on every change).
    Evidence: `data/phase2/feltkit-signup-race/`. Application code must sequence around it (F4).
 2. **Member display names are a snapshot.** `ctx.tenancy.members()` returns the name at join time, not the current
-   profile name; showing an author's current name needs app code. *Reported by the scratch implementation (sign-up
-   name shown instead of the later-set name); not independently re-verified.*
+   profile name; showing an author's current name needs app code. *First reported by the scratch implementation;
+   observed in pilot trial pilot-a-feltkit-1 (2026-12-10): after a rename, `/api/session` and REST
+   `/api/tenants/current/members` both returned the new name, while the entry, which shows the `members()` name
+   first, showed the sign-up name. Evidence: `data/pilot/pilot-a-feltkit-1/diagnostic/`. This is inferred from the
+   trial's rendering code; `members()` was not called in isolation.*
 3. **Record ids are strings; no auto-increment.** An integer id needs `ctx.db.sequence()` and app code. *Reported by
    the scratch implementation; not independently re-verified.*
 4. **No `lucide-react`** in the starter: the prompt's Megaphone icon requires adding a dependency (other two have it).

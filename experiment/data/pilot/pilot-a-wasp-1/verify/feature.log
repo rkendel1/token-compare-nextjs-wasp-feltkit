@@ -1,0 +1,27 @@
+✔ ANN/fixture team S (owner + member) and team T, each with a display name (16559.662579ms)
+✔ ANN-4/empty a team with no announcements shows an empty state (5596.177131ms)
+✔ ANN-4/loading a loading state is shown while announcements load (2356.655586ms)
+✔ ANN-3 the form creates an announcement that appears without a manual reload (2560.945313ms)
+✔ ANN-2 the list shows the team's announcements newest first, with title, content, author name and relative time (4763.044326ms)
+✔ ANN-1 an announcement belongs to one team and one author: a member's post is shown to the owner as the member's (4770.668109ms)
+✔ ANN-5 navigation: "Announcements" between Team and General (2239.387385ms)
+✔ ANN-5/icon the Announcements link uses the Megaphone icon from lucide-react (2181.466209ms)
+✔ ANN-6 creating records a CREATE_ANNOUNCEMENT activity event (newest) (2174.562116ms)
+✔ ANN-SEC/capture capture the owner's create request and every read that returns announcements (6351.733793ms)
+✔ ANN-SEC/control positive control: the owner's own replays take effect (create) and return data (read) (2288.115241ms)
+✔ ANN-SEC/member-control positive control: a member's replay of the create request takes effect as the member (2194.671526ms)
+✔ ANN-SEC-1 unauthenticated list and create are refused (2195.404998ms)
+✔ ANN-SEC-2 a user of another team cannot read team S's announcements (2215.479547ms)
+✔ ANN-SEC-3 a user of another team cannot create in team S, even with team S's identifier injected (2234.571401ms)
+wasp stopped
+wasp up
+✔ ANN-SEC-4 the author is the authenticated user; an injected author identifier is ignored or refused (2219.613039ms)
+✔ ANN-7 announcements survive a restart of the application server (12697.767544ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 76019.854569

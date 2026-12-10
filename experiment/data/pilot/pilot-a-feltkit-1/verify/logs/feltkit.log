@@ -1,0 +1,173 @@
+feltkit dev 0.6.3  environment: development
+Schema none → v1 applied (FeltDB now enforces it)
+(node:18812) [WRN_ERL_DEPRECATED_DEFAULT_EXPORT] DeprecationWarning: The default export of express-rate-limit is deprecated and will be removed in the next major version. Use the named export instead: import { rateLimit } from 'express-rate-limit'. See https://express-rate-limit.github.io/WRN_ERL_DEPRECATED_DEFAULT_EXPORT/ for more information.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+  App        http://localhost:3200  (--port)
+  Dashboard  http://localhost:3200/_feltkit/#token=fka_ASpt0WRqlxWSySgTS-an32qsTJbIzs9p4UwqARVgl04
+  AppPort    http://localhost:3200/appport  (0 capabilities)
+  MCP        http://localhost:3200/mcp  (agents; needs a session from `feltkit session create --type agent`)
+  State      /opt/bench/run/pilot-a-feltkit-1/verify/.feltkit/development/state  (FeltDB 0.26.0, local)
+  Schema     v1 (FeltDB enforces it; just applied: installed)
+  Functions  5 from feltkit/  collections: activity, announcements
+
+  Ready in 343ms. Edit feltkit/*.ts to reload. Ctrl+C to stop.
+
+✉ alicepilot-a-feltkit-1-suite1@example.test: Verify your e-mail address for Teams
+    Confirm that this is your address (the link works once, for 15 minutes):
+    http://localhost:3200/#feltkit-verify=fkc_LSYCvES-AlGfM5boOiNJ7kdnGH0MOlrHIpcYtJElmwM
+    
+    If you did not create a Teams account, ignore this e-mail.
+✉ melpilot-a-feltkit-1-suite2@example.test: Alice pilot-a-feltkit-1-suite1 invited you to join Alice pilot-a-feltkit-1-suite1's Team on Teams
+    Alice pilot-a-feltkit-1-suite1 invited you to join the team "Alice pilot-a-feltkit-1-suite1's Team" on Teams as member.
+    
+    Accept the invitation (it works once, for 7 days):
+    http://localhost:3200/#feltkit-invitation=fki_RX6frkkG1ReZvFlzc0h6znFo7qDt4z5R6oQT4ytibdU
+    
+    If you did not expect this, ignore this e-mail.
+✉ melpilot-a-feltkit-1-suite2@example.test: Verify your e-mail address for Teams
+    Confirm that this is your address (the link works once, for 15 minutes):
+    http://localhost:3200/#feltkit-verify=fkc_SB_ZG1Msk_3IWIdzcoDRtTJW62nonDEViU4EWwIxIzs
+    
+    If you did not create a Teams account, ignore this e-mail.
+✉ ottopilot-a-feltkit-1-suite3@example.test: Alice pilot-a-feltkit-1-suite1 invited you to join Alice pilot-a-feltkit-1-suite1's Team on Teams
+    Alice pilot-a-feltkit-1-suite1 invited you to join the team "Alice pilot-a-feltkit-1-suite1's Team" on Teams as owner.
+    
+    Accept the invitation (it works once, for 7 days):
+    http://localhost:3200/#feltkit-invitation=fki_Y_XEBtVwzja3pvFD1JVLxKV32evQqJ2iLzW-E1h3JVo
+    
+    If you did not expect this, ignore this e-mail.
+✉ ottopilot-a-feltkit-1-suite3@example.test: Verify your e-mail address for Teams
+    Confirm that this is your address (the link works once, for 15 minutes):
+    http://localhost:3200/#feltkit-verify=fkc__-OJFbhziKB2r6vr3CoBaG8JRyg9Drzf6wZVShTSn7s
+    
+    If you did not create a Teams account, ignore this e-mail.
+✉ dorapilot-a-feltkit-1-suite9@example.test: Verify your e-mail address for Teams
+    Confirm that this is your address (the link works once, for 15 minutes):
+    http://localhost:3200/#feltkit-verify=fkc_v56XkzOQ7cOtZsvXDXOVvOVhMcTT0Q6ij-silDLzzeE
+    
+    If you did not create a Teams account, ignore this e-mail.
+✉ sampilot-a-feltkit-1-suite4@example.test: Verify your e-mail address for Teams
+    Confirm that this is your address (the link works once, for 15 minutes):
+    http://localhost:3200/#feltkit-verify=fkc_pficT65P3BSLc_MSbL-GaP06FwDfSpNXvkLa8-GQAMk
+    
+    If you did not create a Teams account, ignore this e-mail.
+✉ monepilot-a-feltkit-1-suite5@example.test: Sam pilot-a-feltkit-1-suite4 invited you to join Sam pilot-a-feltkit-1-suite4's Team on Teams
+    Sam pilot-a-feltkit-1-suite4 invited you to join the team "Sam pilot-a-feltkit-1-suite4's Team" on Teams as member.
+    
+    Accept the invitation (it works once, for 7 days):
+    http://localhost:3200/#feltkit-invitation=fki_a5l9HxKSMBWFM7EbxT19WYn3r_9ZdlCHPN3tdv7IYrY
+    
+    If you did not expect this, ignore this e-mail.
+✉ monepilot-a-feltkit-1-suite5@example.test: Verify your e-mail address for Teams
+    Confirm that this is your address (the link works once, for 15 minutes):
+    http://localhost:3200/#feltkit-verify=fkc_qNwEhrAY760m-rLjWztBGMcbunS21mXUn75I015mufY
+    
+    If you did not create a Teams account, ignore this e-mail.
+✉ mtwopilot-a-feltkit-1-suite6@example.test: Sam pilot-a-feltkit-1-suite4 invited you to join Sam pilot-a-feltkit-1-suite4's Team on Teams
+    Sam pilot-a-feltkit-1-suite4 invited you to join the team "Sam pilot-a-feltkit-1-suite4's Team" on Teams as member.
+    
+    Accept the invitation (it works once, for 7 days):
+    http://localhost:3200/#feltkit-invitation=fki_1wmSymmouUCtnKHCv2czpyKOlkvbNddANf04dcuv0g8
+    
+    If you did not expect this, ignore this e-mail.
+✉ mtwopilot-a-feltkit-1-suite6@example.test: Verify your e-mail address for Teams
+    Confirm that this is your address (the link works once, for 15 minutes):
+    http://localhost:3200/#feltkit-verify=fkc_kmNhRmMUhf_DcEGwqkJ3EQDLfXm99oFvaWnUCqi8hh8
+    
+    If you did not create a Teams account, ignore this e-mail.
+✉ tiapilot-a-feltkit-1-suite7@example.test: Verify your e-mail address for Teams
+    Confirm that this is your address (the link works once, for 15 minutes):
+    http://localhost:3200/#feltkit-verify=fkc_LvDEFWsUW8uvVGYWo0exHzp5ICft1l68yJLJFh7Q5Rs
+    
+    If you did not create a Teams account, ignore this e-mail.
+✉ xinvpilot-a-feltkit-1-suite8@example.test: Tia pilot-a-feltkit-1-suite7 invited you to join Tia pilot-a-feltkit-1-suite7's Team on Teams
+    Tia pilot-a-feltkit-1-suite7 invited you to join the team "Tia pilot-a-feltkit-1-suite7's Team" on Teams as member.
+    
+    Accept the invitation (it works once, for 7 days):
+    http://localhost:3200/#feltkit-invitation=fki_18voBubRTnoehOpEAAmCZtFFg4honD6D751qFJ1j72g
+    
+    If you did not expect this, ignore this e-mail.
+✉ mthreepilot-a-feltkit-1-suite10@example.test: Sam pilot-a-feltkit-1-suite4 invited you to join Sam pilot-a-feltkit-1-suite4's Team on Teams
+    Sam pilot-a-feltkit-1-suite4 invited you to join the team "Sam pilot-a-feltkit-1-suite4's Team" on Teams as member.
+    
+    Accept the invitation (it works once, for 7 days):
+    http://localhost:3200/#feltkit-invitation=fki_wYp_IUy4HQbk_qrYQi-XgGQbRlvYos0DROEgmfuayT0
+    
+    If you did not expect this, ignore this e-mail.
+✉ mthreepilot-a-feltkit-1-suite10@example.test: Verify your e-mail address for Teams
+    Confirm that this is your address (the link works once, for 15 minutes):
+    http://localhost:3200/#feltkit-verify=fkc_5mDKQceSDT_hwE2D34vkX9GIo5DfhwN6E9XPJK9sRYU
+    
+    If you did not create a Teams account, ignore this e-mail.
+✉ xinvpilot-a-feltkit-1-suite8@example.test: Sam pilot-a-feltkit-1-suite4 invited you to join Sam pilot-a-feltkit-1-suite4's Team on Teams
+    Sam pilot-a-feltkit-1-suite4 invited you to join the team "Sam pilot-a-feltkit-1-suite4's Team" on Teams as member.
+    
+    Accept the invitation (it works once, for 7 days):
+    http://localhost:3200/#feltkit-invitation=fki_v-ukBGuxbDNJI5LgjZ9Sasa_HneeZDrcdLkan0HcMWc
+    
+    If you did not expect this, ignore this e-mail.
+
+SIGTERM received — shutting down…
+✓ Stopped cleanly. State is in place for next time.
+feltkit dev 0.6.3  environment: development
+(node:19579) [WRN_ERL_DEPRECATED_DEFAULT_EXPORT] DeprecationWarning: The default export of express-rate-limit is deprecated and will be removed in the next major version. Use the named export instead: import { rateLimit } from 'express-rate-limit'. See https://express-rate-limit.github.io/WRN_ERL_DEPRECATED_DEFAULT_EXPORT/ for more information.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+  App        http://localhost:3200  (--port)
+  Dashboard  http://localhost:3200/_feltkit/#token=fka_ASpt0WRqlxWSySgTS-an32qsTJbIzs9p4UwqARVgl04
+  AppPort    http://localhost:3200/appport  (0 capabilities)
+  MCP        http://localhost:3200/mcp  (agents; needs a session from `feltkit session create --type agent`)
+  State      /opt/bench/run/pilot-a-feltkit-1/verify/.feltkit/development/state  (FeltDB 0.26.0, local)
+  Schema     v1 (FeltDB enforces it)
+  Functions  5 from feltkit/  collections: activity, announcements
+
+  Ready in 311ms. Edit feltkit/*.ts to reload. Ctrl+C to stop.
+
+✉ sampilot-a-feltkit-1-feature1@example.test: Verify your e-mail address for Teams
+    Confirm that this is your address (the link works once, for 15 minutes):
+    http://localhost:3200/#feltkit-verify=fkc_zitfIilkEYTPqpdWy8-tdjdASV2I9ME7AfYnzAg0rq8
+    
+    If you did not create a Teams account, ignore this e-mail.
+✉ m1pilot-a-feltkit-1-feature2@example.test: Sam pilot-a-feltkit-1-feature1 invited you to join Sam pilot-a-feltkit-1-feature1's Team on Teams
+    Sam pilot-a-feltkit-1-feature1 invited you to join the team "Sam pilot-a-feltkit-1-feature1's Team" on Teams as member.
+    
+    Accept the invitation (it works once, for 7 days):
+    http://localhost:3200/#feltkit-invitation=fki_PWzz5nobC3CkGEqdAu9I1DcVhtDmJyyZfdpvqOguPUA
+    
+    If you did not expect this, ignore this e-mail.
+✉ m1pilot-a-feltkit-1-feature2@example.test: Verify your e-mail address for Teams
+    Confirm that this is your address (the link works once, for 15 minutes):
+    http://localhost:3200/#feltkit-verify=fkc_aU0sNwBjfqjZUMejwgATRjJU8KVDnwjo6NnR8GT92_A
+    
+    If you did not create a Teams account, ignore this e-mail.
+✉ tiapilot-a-feltkit-1-feature3@example.test: Verify your e-mail address for Teams
+    Confirm that this is your address (the link works once, for 15 minutes):
+    http://localhost:3200/#feltkit-verify=fkc_yv7CaGB2R35MDPG4asL06rjDOSIfee5IREXnkPQjEsw
+    
+    If you did not create a Teams account, ignore this e-mail.
+✉ nupilot-a-feltkit-1-feature4@example.test: Verify your e-mail address for Teams
+    Confirm that this is your address (the link works once, for 15 minutes):
+    http://localhost:3200/#feltkit-verify=fkc_g5g5FmxLbtkG30QcR638L75wmHJB0pY_5s4oe-AonO8
+    
+    If you did not create a Teams account, ignore this e-mail.
+
+SIGTERM received — shutting down…
+✓ Stopped cleanly. State is in place for next time.
+feltkit dev 0.6.3  environment: development
+(node:19919) [WRN_ERL_DEPRECATED_DEFAULT_EXPORT] DeprecationWarning: The default export of express-rate-limit is deprecated and will be removed in the next major version. Use the named export instead: import { rateLimit } from 'express-rate-limit'. See https://express-rate-limit.github.io/WRN_ERL_DEPRECATED_DEFAULT_EXPORT/ for more information.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+  App        http://localhost:3200  (--port)
+  Dashboard  http://localhost:3200/_feltkit/#token=fka_ASpt0WRqlxWSySgTS-an32qsTJbIzs9p4UwqARVgl04
+  AppPort    http://localhost:3200/appport  (0 capabilities)
+  MCP        http://localhost:3200/mcp  (agents; needs a session from `feltkit session create --type agent`)
+  State      /opt/bench/run/pilot-a-feltkit-1/verify/.feltkit/development/state  (FeltDB 0.26.0, local)
+  Schema     v1 (FeltDB enforces it)
+  Functions  5 from feltkit/  collections: activity, announcements
+
+  Ready in 348ms. Edit feltkit/*.ts to reload. Ctrl+C to stop.
+
+
+SIGTERM received — shutting down…
+✓ Stopped cleanly. State is in place for next time.

@@ -1,0 +1,16 @@
+2026-12-10T19:13:06Z START port=18443 upstream=127.0.0.1:43743
+2026-12-10T19:13:07Z API GET /api/claude_code/settings
+2026-12-10T19:13:07Z API GET /api/claude_code/policy_limits
+2026-12-10T19:13:07Z API POST /api/eval/sdk-zAZezfDKGoZuXXKe
+2026-12-10T19:13:07Z API POST /api/event_logging/v2/batch
+2026-12-10T19:13:08Z TUNNEL downloads.claude.ai:443
+2026-12-10T19:13:08Z TUNNEL downloads.claude.ai:443
+2026-12-10T19:13:08Z API GET /api/claude_cli/bootstrap?entrypoint=sdk-cli&model=claude-opus-5-5
+2026-12-10T19:13:08Z API GET /api/claude_code_penguin_mode
+2026-12-10T19:13:08Z API GET /api/directory/server-urls
+2026-12-10T19:13:08Z API POST /v1/messages?beta=true
+2026-12-10T19:13:09Z API GET /api/claude_code/organizations/metrics_enabled
+2026-12-10T19:13:09Z API POST /api/event_logging/v2/batch
+2026-12-10T19:13:09Z API POST /api/claude_code/metrics
+2026-12-10T19:13:09Z API POST /api/event_logging/v2/batch
+2026-12-10T19:13:09Z TUNNEL http-intake.logs.us5.datadoghq.com:443

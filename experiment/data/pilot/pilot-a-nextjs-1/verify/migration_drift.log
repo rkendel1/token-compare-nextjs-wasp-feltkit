@@ -1,0 +1,12 @@
+No config path provided, using default 'drizzle.config.ts'
+Reading config file '/opt/bench/run/pilot-a-nextjs-1/verify/drizzle.config.ts'
+6 tables
+activity_logs 6 columns 0 indexes 2 fks
+announcements 6 columns 0 indexes 2 fks
+invitations 7 columns 0 indexes 2 fks
+team_members 5 columns 0 indexes 2 fks
+teams 4 columns 0 indexes 0 fks
+users 8 columns 0 indexes 0 fks
+
+No schema changes, nothing to migrate 😴
+--- files generated:

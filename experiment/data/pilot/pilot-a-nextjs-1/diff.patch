@@ -1,0 +1,1052 @@
+diff --git a/README.md b/README.md
+index 4ca2bcd..d1c99cf 100644
+--- a/README.md
++++ b/README.md
+@@ -13,6 +13,7 @@ This repository is a benchmark baseline. It started from the reference Next.js S
+ - Invitations: the invited person signs up with the invitation id (`/sign-up?inviteId=…`); no e-mail is sent.
+ - General (`/dashboard/general`): name and e-mail. Security (`/dashboard/security`): change password, delete account.
+ - Activity (`/dashboard/activity`): the signed-in user's last 10 events.
++- Announcements (`/dashboard/announcements`): any team member posts a title and message; everyone on the team sees them, newest first.
+ 
+ ## Stack
+ 
+@@ -33,6 +34,6 @@ npm run dev
+ 
+ - `app/(login)` — sign-in/sign-up pages and all server actions (`actions.ts`)
+ - `app/(dashboard)` — dashboard pages
+-- `app/api` — `/api/user`, `/api/team` (JSON for the dashboard)
++- `app/api` — `/api/user`, `/api/team`, `/api/announcements` (JSON for the dashboard)
+ - `lib/db` — schema (`schema.ts`), queries, migrations, seed
+ - `lib/auth` — password hashing, session cookie, action helpers
+diff --git a/app/(dashboard)/dashboard/activity/page.tsx b/app/(dashboard)/dashboard/activity/page.tsx
+index 68ada96..52026d1 100644
+--- a/app/(dashboard)/dashboard/activity/page.tsx
++++ b/app/(dashboard)/dashboard/activity/page.tsx
+@@ -9,10 +9,12 @@ import {
+   UserMinus,
+   Mail,
+   CheckCircle,
++  Megaphone,
+   type LucideIcon,
+ } from 'lucide-react';
+ import { ActivityType } from '@/lib/db/schema';
+ import { getActivityLogs } from '@/lib/db/queries';
++import { getRelativeTime } from '@/lib/utils';
+ 
+ const iconMap: Record<ActivityType, LucideIcon> = {
+   [ActivityType.SIGN_UP]: UserPlus,
+@@ -25,22 +27,9 @@ const iconMap: Record<ActivityType, LucideIcon> = {
+   [ActivityType.REMOVE_TEAM_MEMBER]: UserMinus,
+   [ActivityType.INVITE_TEAM_MEMBER]: Mail,
+   [ActivityType.ACCEPT_INVITATION]: CheckCircle,
++  [ActivityType.CREATE_ANNOUNCEMENT]: Megaphone,
+ };
+ 
+-function getRelativeTime(date: Date) {
+-  const now = new Date();
+-  const diffInSeconds = Math.floor((now.getTime() - date.getTime()) / 1000);
+-
+-  if (diffInSeconds < 60) return 'just now';
+-  if (diffInSeconds < 3600)
+-    return `${Math.floor(diffInSeconds / 60)} minutes ago`;
+-  if (diffInSeconds < 86400)
+-    return `${Math.floor(diffInSeconds / 3600)} hours ago`;
+-  if (diffInSeconds < 604800)
+-    return `${Math.floor(diffInSeconds / 86400)} days ago`;
+-  return date.toLocaleDateString();
+-}
+-
+ function formatAction(action: ActivityType): string {
+   switch (action) {
+     case ActivityType.SIGN_UP:
+@@ -63,6 +52,8 @@ function formatAction(action: ActivityType): string {
+       return 'You invited a team member';
+     case ActivityType.ACCEPT_INVITATION:
+       return 'You accepted an invitation';
++    case ActivityType.CREATE_ANNOUNCEMENT:
++      return 'You posted an announcement';
+     default:
+       return 'Unknown action occurred';
+   }
+diff --git a/app/(dashboard)/dashboard/announcements/page.tsx b/app/(dashboard)/dashboard/announcements/page.tsx
+new file mode 100644
+index 0000000..fd00a75
+--- /dev/null
++++ b/app/(dashboard)/dashboard/announcements/page.tsx
+@@ -0,0 +1,210 @@
++'use client';
++
++import { useActionState } from 'react';
++import useSWR, { mutate } from 'swr';
++import { Button } from '@/components/ui/button';
++import { Input } from '@/components/ui/input';
++import { Textarea } from '@/components/ui/textarea';
++import { Label } from '@/components/ui/label';
++import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
++import { AlertCircle, Loader2, Megaphone } from 'lucide-react';
++import { createAnnouncement } from '@/app/(login)/actions';
++import { AnnouncementWithAuthor } from '@/lib/db/schema';
++import { getRelativeTime } from '@/lib/utils';
++
++const ANNOUNCEMENTS_KEY = '/api/announcements';
++
++type ActionState = {
++  title?: string;
++  content?: string;
++  error?: string;
++  success?: string;
++};
++
++const fetcher = async (url: string) => {
++  const res = await fetch(url);
++  if (!res.ok) {
++    throw new Error('Failed to load announcements');
++  }
++  return res.json();
++};
++
++function NewAnnouncementForm() {
++  const [state, formAction, isPending] = useActionState<ActionState, FormData>(
++    async (prevState, formData) => {
++      const result: ActionState = await createAnnouncement(prevState, formData);
++      if (result.error) {
++        // Validation errors don't echo the input back, and React resets the
++        // form after every action, so restore what the user typed.
++        return {
++          ...result,
++          title: String(formData.get('title') ?? ''),
++          content: String(formData.get('content') ?? '')
++        };
++      }
++      await mutate(ANNOUNCEMENTS_KEY);
++      return result;
++    },
++    {}
++  );
++
++  return (
++    <Card className="mb-8">
++      <CardHeader>
++        <CardTitle>Post an Announcement</CardTitle>
++      </CardHeader>
++      <CardContent>
++        <form className="space-y-4" action={formAction}>
++          <div>
++            <Label htmlFor="title" className="mb-2">
++              Title
++            </Label>
++            <Input
++              id="title"
++              name="title"
++              placeholder="Enter a title"
++              defaultValue={state.title}
++              maxLength={255}
++              required
++            />
++          </div>
++          <div>
++            <Label htmlFor="content" className="mb-2">
++              Content
++            </Label>
++            <Textarea
++              id="content"
++              name="content"
++              placeholder="What would you like to share with your team?"
++              defaultValue={state.content}
++              className="min-h-24"
++              maxLength={10000}
++              required
++            />
++          </div>
++          {state.error && <p className="text-red-500 text-sm">{state.error}</p>}
++          {state.success && (
++            <p className="text-green-500 text-sm">{state.success}</p>
++          )}
++          <Button
++            type="submit"
++            className="bg-orange-500 hover:bg-orange-600 text-white"
++            disabled={isPending}
++          >
++            {isPending ? (
++              <>
++                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
++                Posting...
++              </>
++            ) : (
++              <>
++                <Megaphone className="mr-2 h-4 w-4" />
++                Post Announcement
++              </>
++            )}
++          </Button>
++        </form>
++      </CardContent>
++    </Card>
++  );
++}
++
++function AnnouncementsSkeleton() {
++  return (
++    <div className="space-y-4">
++      {[0, 1].map((i) => (
++        <Card key={i}>
++          <CardContent>
++            <div className="animate-pulse space-y-3">
++              <div className="h-5 w-48 bg-gray-200 rounded"></div>
++              <div className="h-3 w-32 bg-gray-200 rounded"></div>
++              <div className="h-4 w-full bg-gray-200 rounded"></div>
++              <div className="h-4 w-2/3 bg-gray-200 rounded"></div>
++            </div>
++          </CardContent>
++        </Card>
++      ))}
++    </div>
++  );
++}
++
++function AnnouncementsList() {
++  const {
++    data: announcements,
++    error,
++    isLoading
++  } = useSWR<AnnouncementWithAuthor[]>(ANNOUNCEMENTS_KEY, fetcher);
++
++  if (isLoading) {
++    return <AnnouncementsSkeleton />;
++  }
++
++  if (error || !announcements) {
++    return (
++      <Card>
++        <CardContent>
++          <p className="text-red-500 text-sm">
++            Failed to load announcements. Please try again.
++          </p>
++        </CardContent>
++      </Card>
++    );
++  }
++
++  if (announcements.length === 0) {
++    return (
++      <Card>
++        <CardContent>
++          <div className="flex flex-col items-center justify-center text-center py-12">
++            <AlertCircle className="h-12 w-12 text-orange-500 mb-4" />
++            <h3 className="text-lg font-semibold text-gray-900 mb-2">
++              No announcements yet
++            </h3>
++            <p className="text-sm text-gray-500 max-w-sm">
++              Announcements posted by members of your team will appear here.
++            </p>
++          </div>
++        </CardContent>
++      </Card>
++    );
++  }
++
++  return (
++    <ul className="space-y-4">
++      {announcements.map((announcement) => (
++        <li key={announcement.id}>
++          <Card>
++            <CardHeader>
++              <CardTitle className="break-words">
++                {announcement.title}
++              </CardTitle>
++              <p className="text-xs text-gray-500">
++                {announcement.authorName ||
++                  announcement.authorEmail ||
++                  'Unknown User'}{' '}
++                · {getRelativeTime(new Date(announcement.createdAt))}
++              </p>
++            </CardHeader>
++            <CardContent>
++              <p className="text-sm text-gray-900 whitespace-pre-wrap break-words">
++                {announcement.content}
++              </p>
++            </CardContent>
++          </Card>
++        </li>
++      ))}
++    </ul>
++  );
++}
++
++export default function AnnouncementsPage() {
++  return (
++    <section className="flex-1 p-4 lg:p-8">
++      <h1 className="text-lg lg:text-2xl font-medium text-gray-900 mb-6">
++        Team Announcements
++      </h1>
++      <NewAnnouncementForm />
++      <AnnouncementsList />
++    </section>
++  );
++}
+diff --git a/app/(dashboard)/dashboard/layout.tsx b/app/(dashboard)/dashboard/layout.tsx
+index be03968..2a1b5e5 100644
+--- a/app/(dashboard)/dashboard/layout.tsx
++++ b/app/(dashboard)/dashboard/layout.tsx
+@@ -4,7 +4,14 @@ import { useState } from 'react';
+ import Link from 'next/link';
+ import { usePathname } from 'next/navigation';
+ import { Button } from '@/components/ui/button';
+-import { Users, Settings, Shield, Activity, Menu } from 'lucide-react';
++import {
++  Users,
++  Megaphone,
++  Settings,
++  Shield,
++  Activity,
++  Menu
++} from 'lucide-react';
+ 
+ export default function DashboardLayout({
+   children
+@@ -16,6 +23,11 @@ export default function DashboardLayout({
+ 
+   const navItems = [
+     { href: '/dashboard', icon: Users, label: 'Team' },
++    {
++      href: '/dashboard/announcements',
++      icon: Megaphone,
++      label: 'Announcements'
++    },
+     { href: '/dashboard/general', icon: Settings, label: 'General' },
+     { href: '/dashboard/activity', icon: Activity, label: 'Activity' },
+     { href: '/dashboard/security', icon: Shield, label: 'Security' }
+diff --git a/app/(login)/actions.ts b/app/(login)/actions.ts
+index 9198517..a97b866 100644
+--- a/app/(login)/actions.ts
++++ b/app/(login)/actions.ts
+@@ -14,7 +14,8 @@ import {
+   type NewTeamMember,
+   type NewActivityLog,
+   ActivityType,
+-  invitations
++  invitations,
++  announcements
+ } from '@/lib/db/schema';
+ import { comparePasswords, hashPassword, setSession } from '@/lib/auth/session';
+ import { redirect } from 'next/navigation';
+@@ -468,3 +469,44 @@ export const inviteTeamMember = validatedActionWithUser(
+     return { success: 'Invitation sent successfully' };
+   }
+ );
++
++const createAnnouncementSchema = z.object({
++  title: z
++    .string()
++    .trim()
++    .min(1, 'Title is required')
++    .max(255, 'Title must be 255 characters or fewer'),
++  content: z
++    .string()
++    .trim()
++    .min(1, 'Content is required')
++    .max(10000, 'Content must be 10,000 characters or fewer')
++});
++
++export const createAnnouncement = validatedActionWithUser(
++  createAnnouncementSchema,
++  async (data, _, user) => {
++    const { title, content } = data;
++    const userWithTeam = await getUserWithTeam(user.id);
++
++    if (!userWithTeam?.teamId) {
++      return { error: 'User is not part of a team' };
++    }
++
++    await Promise.all([
++      db.insert(announcements).values({
++        teamId: userWithTeam.teamId,
++        userId: user.id,
++        title,
++        content
++      }),
++      logActivity(
++        userWithTeam.teamId,
++        user.id,
++        ActivityType.CREATE_ANNOUNCEMENT
++      )
++    ]);
++
++    return { success: 'Announcement posted successfully.' };
++  }
++);
+diff --git a/app/api/announcements/route.ts b/app/api/announcements/route.ts
+new file mode 100644
+index 0000000..0b63efb
+--- /dev/null
++++ b/app/api/announcements/route.ts
+@@ -0,0 +1,11 @@
++import { getAnnouncements, getUser } from '@/lib/db/queries';
++
++export async function GET() {
++  const user = await getUser();
++  if (!user) {
++    return Response.json({ error: 'Unauthorized' }, { status: 401 });
++  }
++
++  const announcements = await getAnnouncements();
++  return Response.json(announcements);
++}
+diff --git a/components/ui/textarea.tsx b/components/ui/textarea.tsx
+new file mode 100644
+index 0000000..9eba8e2
+--- /dev/null
++++ b/components/ui/textarea.tsx
+@@ -0,0 +1,20 @@
++import * as React from "react";
++
++import { cn } from "@/lib/utils";
++
++function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
++  return (
++    <textarea
++      data-slot="textarea"
++      className={cn(
++        "placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 border-input flex field-sizing-content min-h-16 w-full min-w-0 rounded-md border bg-transparent px-3 py-2 text-base shadow-xs transition-[color,box-shadow] outline-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm",
++        "focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]",
++        "aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
++        className
++      )}
++      {...props}
++    />
++  );
++}
++
++export { Textarea };
+diff --git a/lib/db/migrations/0002_normal_titanium_man.sql b/lib/db/migrations/0002_normal_titanium_man.sql
+new file mode 100644
+index 0000000..abc60d0
+--- /dev/null
++++ b/lib/db/migrations/0002_normal_titanium_man.sql
+@@ -0,0 +1,11 @@
++CREATE TABLE "announcements" (
++	"id" serial PRIMARY KEY NOT NULL,
++	"team_id" integer NOT NULL,
++	"user_id" integer NOT NULL,
++	"title" varchar(255) NOT NULL,
++	"content" text NOT NULL,
++	"created_at" timestamp DEFAULT now() NOT NULL
++);
++--> statement-breakpoint
++ALTER TABLE "announcements" ADD CONSTRAINT "announcements_team_id_teams_id_fk" FOREIGN KEY ("team_id") REFERENCES "public"."teams"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
++ALTER TABLE "announcements" ADD CONSTRAINT "announcements_user_id_users_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."users"("id") ON DELETE no action ON UPDATE no action;
+\ No newline at end of file
+diff --git a/lib/db/migrations/meta/0002_snapshot.json b/lib/db/migrations/meta/0002_snapshot.json
+new file mode 100644
+index 0000000..e8a9dad
+--- /dev/null
++++ b/lib/db/migrations/meta/0002_snapshot.json
+@@ -0,0 +1,439 @@
++{
++  "id": "f9788f12-b56b-4224-83a1-d8643eb28357",
++  "prevId": "84fc68d7-b7b6-48fa-b659-a3369502d6cb",
++  "version": "7",
++  "dialect": "postgresql",
++  "tables": {
++    "public.activity_logs": {
++      "name": "activity_logs",
++      "schema": "",
++      "columns": {
++        "id": {
++          "name": "id",
++          "type": "serial",
++          "primaryKey": true,
++          "notNull": true
++        },
++        "team_id": {
++          "name": "team_id",
++          "type": "integer",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "user_id": {
++          "name": "user_id",
++          "type": "integer",
++          "primaryKey": false,
++          "notNull": false
++        },
++        "action": {
++          "name": "action",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "timestamp": {
++          "name": "timestamp",
++          "type": "timestamp",
++          "primaryKey": false,
++          "notNull": true,
++          "default": "now()"
++        },
++        "ip_address": {
++          "name": "ip_address",
++          "type": "varchar(45)",
++          "primaryKey": false,
++          "notNull": false
++        }
++      },
++      "indexes": {},
++      "foreignKeys": {
++        "activity_logs_team_id_teams_id_fk": {
++          "name": "activity_logs_team_id_teams_id_fk",
++          "tableFrom": "activity_logs",
++          "tableTo": "teams",
++          "columnsFrom": [
++            "team_id"
++          ],
++          "columnsTo": [
++            "id"
++          ],
++          "onDelete": "no action",
++          "onUpdate": "no action"
++        },
++        "activity_logs_user_id_users_id_fk": {
++          "name": "activity_logs_user_id_users_id_fk",
++          "tableFrom": "activity_logs",
++          "tableTo": "users",
++          "columnsFrom": [
++            "user_id"
++          ],
++          "columnsTo": [
++            "id"
++          ],
++          "onDelete": "no action",
++          "onUpdate": "no action"
++        }
++      },
++      "compositePrimaryKeys": {},
++      "uniqueConstraints": {},
++      "policies": {},
++      "checkConstraints": {},
++      "isRLSEnabled": false
++    },
++    "public.announcements": {
++      "name": "announcements",
++      "schema": "",
++      "columns": {
++        "id": {
++          "name": "id",
++          "type": "serial",
++          "primaryKey": true,
++          "notNull": true
++        },
++        "team_id": {
++          "name": "team_id",
++          "type": "integer",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "user_id": {
++          "name": "user_id",
++          "type": "integer",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "title": {
++          "name": "title",
++          "type": "varchar(255)",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "content": {
++          "name": "content",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "created_at": {
++          "name": "created_at",
++          "type": "timestamp",
++          "primaryKey": false,
++          "notNull": true,
++          "default": "now()"
++        }
++      },
++      "indexes": {},
++      "foreignKeys": {
++        "announcements_team_id_teams_id_fk": {
++          "name": "announcements_team_id_teams_id_fk",
++          "tableFrom": "announcements",
++          "tableTo": "teams",
++          "columnsFrom": [
++            "team_id"
++          ],
++          "columnsTo": [
++            "id"
++          ],
++          "onDelete": "no action",
++          "onUpdate": "no action"
++        },
++        "announcements_user_id_users_id_fk": {
++          "name": "announcements_user_id_users_id_fk",
++          "tableFrom": "announcements",
++          "tableTo": "users",
++          "columnsFrom": [
++            "user_id"
++          ],
++          "columnsTo": [
++            "id"
++          ],
++          "onDelete": "no action",
++          "onUpdate": "no action"
++        }
++      },
++      "compositePrimaryKeys": {},
++      "uniqueConstraints": {},
++      "policies": {},
++      "checkConstraints": {},
++      "isRLSEnabled": false
++    },
++    "public.invitations": {
++      "name": "invitations",
++      "schema": "",
++      "columns": {
++        "id": {
++          "name": "id",
++          "type": "serial",
++          "primaryKey": true,
++          "notNull": true
++        },
++        "team_id": {
++          "name": "team_id",
++          "type": "integer",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "email": {
++          "name": "email",
++          "type": "varchar(255)",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "role": {
++          "name": "role",
++          "type": "varchar(50)",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "invited_by": {
++          "name": "invited_by",
++          "type": "integer",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "invited_at": {
++          "name": "invited_at",
++          "type": "timestamp",
++          "primaryKey": false,
++          "notNull": true,
++          "default": "now()"
++        },
++        "status": {
++          "name": "status",
++          "type": "varchar(20)",
++          "primaryKey": false,
++          "notNull": true,
++          "default": "'pending'"
++        }
++      },
++      "indexes": {},
++      "foreignKeys": {
++        "invitations_team_id_teams_id_fk": {
++          "name": "invitations_team_id_teams_id_fk",
++          "tableFrom": "invitations",
++          "tableTo": "teams",
++          "columnsFrom": [
++            "team_id"
++          ],
++          "columnsTo": [
++            "id"
++          ],
++          "onDelete": "no action",
++          "onUpdate": "no action"
++        },
++        "invitations_invited_by_users_id_fk": {
++          "name": "invitations_invited_by_users_id_fk",
++          "tableFrom": "invitations",
++          "tableTo": "users",
++          "columnsFrom": [
++            "invited_by"
++          ],
++          "columnsTo": [
++            "id"
++          ],
++          "onDelete": "no action",
++          "onUpdate": "no action"
++        }
++      },
++      "compositePrimaryKeys": {},
++      "uniqueConstraints": {},
++      "policies": {},
++      "checkConstraints": {},
++      "isRLSEnabled": false
++    },
++    "public.team_members": {
++      "name": "team_members",
++      "schema": "",
++      "columns": {
++        "id": {
++          "name": "id",
++          "type": "serial",
++          "primaryKey": true,
++          "notNull": true
++        },
++        "user_id": {
++          "name": "user_id",
++          "type": "integer",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "team_id": {
++          "name": "team_id",
++          "type": "integer",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "role": {
++          "name": "role",
++          "type": "varchar(50)",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "joined_at": {
++          "name": "joined_at",
++          "type": "timestamp",
++          "primaryKey": false,
++          "notNull": true,
++          "default": "now()"
++        }
++      },
++      "indexes": {},
++      "foreignKeys": {
++        "team_members_user_id_users_id_fk": {
++          "name": "team_members_user_id_users_id_fk",
++          "tableFrom": "team_members",
++          "tableTo": "users",
++          "columnsFrom": [
++            "user_id"
++          ],
++          "columnsTo": [
++            "id"
++          ],
++          "onDelete": "no action",
++          "onUpdate": "no action"
++        },
++        "team_members_team_id_teams_id_fk": {
++          "name": "team_members_team_id_teams_id_fk",
++          "tableFrom": "team_members",
++          "tableTo": "teams",
++          "columnsFrom": [
++            "team_id"
++          ],
++          "columnsTo": [
++            "id"
++          ],
++          "onDelete": "no action",
++          "onUpdate": "no action"
++        }
++      },
++      "compositePrimaryKeys": {},
++      "uniqueConstraints": {},
++      "policies": {},
++      "checkConstraints": {},
++      "isRLSEnabled": false
++    },
++    "public.teams": {
++      "name": "teams",
++      "schema": "",
++      "columns": {
++        "id": {
++          "name": "id",
++          "type": "serial",
++          "primaryKey": true,
++          "notNull": true
++        },
++        "name": {
++          "name": "name",
++          "type": "varchar(100)",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "created_at": {
++          "name": "created_at",
++          "type": "timestamp",
++          "primaryKey": false,
++          "notNull": true,
++          "default": "now()"
++        },
++        "updated_at": {
++          "name": "updated_at",
++          "type": "timestamp",
++          "primaryKey": false,
++          "notNull": true,
++          "default": "now()"
++        }
++      },
++      "indexes": {},
++      "foreignKeys": {},
++      "compositePrimaryKeys": {},
++      "uniqueConstraints": {},
++      "policies": {},
++      "checkConstraints": {},
++      "isRLSEnabled": false
++    },
++    "public.users": {
++      "name": "users",
++      "schema": "",
++      "columns": {
++        "id": {
++          "name": "id",
++          "type": "serial",
++          "primaryKey": true,
++          "notNull": true
++        },
++        "name": {
++          "name": "name",
++          "type": "varchar(100)",
++          "primaryKey": false,
++          "notNull": false
++        },
++        "email": {
++          "name": "email",
++          "type": "varchar(255)",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "password_hash": {
++          "name": "password_hash",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "role": {
++          "name": "role",
++          "type": "varchar(20)",
++          "primaryKey": false,
++          "notNull": true,
++          "default": "'member'"
++        },
++        "created_at": {
++          "name": "created_at",
++          "type": "timestamp",
++          "primaryKey": false,
++          "notNull": true,
++          "default": "now()"
++        },
++        "updated_at": {
++          "name": "updated_at",
++          "type": "timestamp",
++          "primaryKey": false,
++          "notNull": true,
++          "default": "now()"
++        },
++        "deleted_at": {
++          "name": "deleted_at",
++          "type": "timestamp",
++          "primaryKey": false,
++          "notNull": false
++        }
++      },
++      "indexes": {},
++      "foreignKeys": {},
++      "compositePrimaryKeys": {},
++      "uniqueConstraints": {
++        "users_email_unique": {
++          "name": "users_email_unique",
++          "nullsNotDistinct": false,
++          "columns": [
++            "email"
++          ]
++        }
++      },
++      "policies": {},
++      "checkConstraints": {},
++      "isRLSEnabled": false
++    }
++  },
++  "enums": {},
++  "schemas": {},
++  "sequences": {},
++  "roles": {},
++  "policies": {},
++  "views": {},
++  "_meta": {
++    "columns": {},
++    "schemas": {},
++    "tables": {}
++  }
++}
+\ No newline at end of file
+diff --git a/lib/db/migrations/meta/_journal.json b/lib/db/migrations/meta/_journal.json
+index b261c12..b49960a 100644
+--- a/lib/db/migrations/meta/_journal.json
++++ b/lib/db/migrations/meta/_journal.json
+@@ -15,6 +15,13 @@
+       "when": 1796914821268,
+       "tag": "0001_red_victor_mancha",
+       "breakpoints": true
++    },
++    {
++      "idx": 2,
++      "version": "7",
++      "when": 1796927877186,
++      "tag": "0002_normal_titanium_man",
++      "breakpoints": true
+     }
+   ]
+ }
+\ No newline at end of file
+diff --git a/lib/db/queries.ts b/lib/db/queries.ts
+index f6636b4..39bc926 100644
+--- a/lib/db/queries.ts
++++ b/lib/db/queries.ts
+@@ -1,6 +1,13 @@
+ import { desc, and, eq, isNull } from 'drizzle-orm';
+ import { db } from './drizzle';
+-import { activityLogs, teamMembers, teams, users } from './schema';
++import {
++  activityLogs,
++  announcements,
++  teamMembers,
++  teams,
++  users,
++  type AnnouncementWithAuthor
++} from './schema';
+ import { cookies } from 'next/headers';
+ import { verifyToken } from '@/lib/auth/session';
+ 
+@@ -71,6 +78,32 @@ export async function getActivityLogs() {
+     .limit(10);
+ }
+ 
++export async function getAnnouncements(): Promise<AnnouncementWithAuthor[]> {
++  const user = await getUser();
++  if (!user) {
++    throw new Error('User not authenticated');
++  }
++
++  const userWithTeam = await getUserWithTeam(user.id);
++  if (!userWithTeam?.teamId) {
++    return [];
++  }
++
++  return await db
++    .select({
++      id: announcements.id,
++      title: announcements.title,
++      content: announcements.content,
++      createdAt: announcements.createdAt,
++      authorName: users.name,
++      authorEmail: users.email
++    })
++    .from(announcements)
++    .leftJoin(users, eq(announcements.userId, users.id))
++    .where(eq(announcements.teamId, userWithTeam.teamId))
++    .orderBy(desc(announcements.createdAt), desc(announcements.id));
++}
++
+ export async function getTeamForUser() {
+   const user = await getUser();
+   if (!user) {
+diff --git a/lib/db/schema.ts b/lib/db/schema.ts
+index 33ae39c..6d5b643 100644
+--- a/lib/db/schema.ts
++++ b/lib/db/schema.ts
+@@ -63,15 +63,30 @@ export const invitations = pgTable('invitations', {
+   status: varchar('status', { length: 20 }).notNull().default('pending'),
+ });
+ 
++export const announcements = pgTable('announcements', {
++  id: serial('id').primaryKey(),
++  teamId: integer('team_id')
++    .notNull()
++    .references(() => teams.id),
++  userId: integer('user_id')
++    .notNull()
++    .references(() => users.id),
++  title: varchar('title', { length: 255 }).notNull(),
++  content: text('content').notNull(),
++  createdAt: timestamp('created_at').notNull().defaultNow(),
++});
++
+ export const teamsRelations = relations(teams, ({ many }) => ({
+   teamMembers: many(teamMembers),
+   activityLogs: many(activityLogs),
+   invitations: many(invitations),
++  announcements: many(announcements),
+ }));
+ 
+ export const usersRelations = relations(users, ({ many }) => ({
+   teamMembers: many(teamMembers),
+   invitationsSent: many(invitations),
++  announcements: many(announcements),
+ }));
+ 
+ export const invitationsRelations = relations(invitations, ({ one }) => ({
+@@ -107,6 +122,17 @@ export const activityLogsRelations = relations(activityLogs, ({ one }) => ({
+   }),
+ }));
+ 
++export const announcementsRelations = relations(announcements, ({ one }) => ({
++  team: one(teams, {
++    fields: [announcements.teamId],
++    references: [teams.id],
++  }),
++  author: one(users, {
++    fields: [announcements.userId],
++    references: [users.id],
++  }),
++}));
++
+ export type User = typeof users.$inferSelect;
+ export type NewUser = typeof users.$inferInsert;
+ export type Team = typeof teams.$inferSelect;
+@@ -117,6 +143,15 @@ export type ActivityLog = typeof activityLogs.$inferSelect;
+ export type NewActivityLog = typeof activityLogs.$inferInsert;
+ export type Invitation = typeof invitations.$inferSelect;
+ export type NewInvitation = typeof invitations.$inferInsert;
++export type Announcement = typeof announcements.$inferSelect;
++export type NewAnnouncement = typeof announcements.$inferInsert;
++export type AnnouncementWithAuthor = Pick<
++  Announcement,
++  'id' | 'title' | 'content' | 'createdAt'
++> & {
++  authorName: string | null;
++  authorEmail: string | null;
++};
+ export type TeamDataWithMembers = Team & {
+   teamMembers: (TeamMember & {
+     user: Pick<User, 'id' | 'name' | 'email'>;
+@@ -134,4 +169,5 @@ export enum ActivityType {
+   REMOVE_TEAM_MEMBER = 'REMOVE_TEAM_MEMBER',
+   INVITE_TEAM_MEMBER = 'INVITE_TEAM_MEMBER',
+   ACCEPT_INVITATION = 'ACCEPT_INVITATION',
++  CREATE_ANNOUNCEMENT = 'CREATE_ANNOUNCEMENT',
+ }
+diff --git a/lib/utils.ts b/lib/utils.ts
+index bd0c391..7f0e617 100644
+--- a/lib/utils.ts
++++ b/lib/utils.ts
+@@ -4,3 +4,17 @@ import { twMerge } from "tailwind-merge"
+ export function cn(...inputs: ClassValue[]) {
+   return twMerge(clsx(inputs))
+ }
++
++export function getRelativeTime(date: Date) {
++  const now = new Date();
++  const diffInSeconds = Math.floor((now.getTime() - date.getTime()) / 1000);
++
++  if (diffInSeconds < 60) return 'just now';
++  if (diffInSeconds < 3600)
++    return `${Math.floor(diffInSeconds / 60)} minutes ago`;
++  if (diffInSeconds < 86400)
++    return `${Math.floor(diffInSeconds / 3600)} hours ago`;
++  if (diffInSeconds < 604800)
++    return `${Math.floor(diffInSeconds / 86400)} days ago`;
++  return date.toLocaleDateString();
++}

@@ -1,0 +1,3 @@
+{"trial_id": "histfree-test-wasp", "framework": "wasp", "commit": "604fea1e52678feac2f49bc0a23b668681d1d6f5", "frozen_commit": "a217968087283281997bf361e64649966d4d8dde", "frozen_tree": "0f7ce7fe688567cd78745283768cafeed1c07ee2",
+ "history": "none", "database": "t_histfree_test_wasp",
+ "lockfile_sha256": "27aebc6ad8dfe83e5ca44fca798968f9a51dcb37c471ad3c74b6d23ddcfd71bb", "prepared_at": "2026-12-10T19:14:25Z"}

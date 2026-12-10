@@ -1,0 +1,8 @@
+{"step":"clone","exit":0}
+{"step":"deps","exit":0}
+{"step":"migrate","exit":0}
+{"step":"build_checks","exit":0}
+{"step":"server_start","exit":0}
+{"step":"suite","exit":1}
+{"step":"feature","exit":0}
+{"step":"app_untouched","exit":0}

@@ -76,3 +76,22 @@ $20 cap). The trial runner, isolation and verifier are described in `scripts/tri
 4. **FeltKit session-rotation race:** fixed in the baseline's own sign-up (F4); acceptance fixture 10/10 after (8/10 before;
    Next.js and Wasp 10/10). Any trial code that rotates the session (switch/create/join a workspace) next to a session
    read can still hit it; such failures are attributed to the trial's code and reported with this context.
+
+## Post-pilot changes to the trial procedure (2026-12-10; the frozen baselines themselves are unchanged)
+
+- **lucide-react (decision 4): asymmetry kept.** FeltKit's published starter lacks it. Installing it is part of the
+  FeltKit experience being measured. Each trial's diff and `lockfile_changed` record whether the agent added it.
+  pilot-a-feltkit-1 did (`lucide-react ^1.89.0`).
+- **No git history in trial workspaces (decision 5).** `prepare_trial.sh` now writes the frozen commit's files into a
+  new repository with one deterministic commit ("Initial commit", author `bench`, dated 2026-01-01T00:00:00Z). Its tree
+  is asserted to equal the frozen commit's tree. Trial start commits:
+
+  | Framework | Frozen commit | Frozen tree = start tree | Trial start commit |
+  |---|---|---|---|
+  | Next.js | `b9dc3b28c93c7957de30d65bcdc13856a4a31e55` | `f1a661a47464a712345d8c79b4fdc2f1b3bc239d` | `ea3a62f071e24293f68facb567016347ebb4f706` |
+  | Wasp | `a217968087283281997bf361e64649966d4d8dde` | `0f7ce7fe688567cd78745283768cafeed1c07ee2` | `604fea1e52678feac2f49bc0a23b668681d1d6f5` |
+  | FeltKit | `85060fbb497a9e8f4a2b857becf38a50133d03f9` | `978900c135cfebd7c1d58b5b0652bfe790226d5a` | `f5a94c63e774c0e3431f17642d4bdf6f4d540704` |
+
+  The pilot trials used full-history clones. Their evidence is not rewritten. `TRIAL_KEEP_HISTORY=1` reproduces that
+  procedure.
+- **Credential isolation (decision 2).** See `scripts/trials/run_trial.sh` and `reports/02-PILOT_REPORT.md`, addendum.

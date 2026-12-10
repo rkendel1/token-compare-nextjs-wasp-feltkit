@@ -67,9 +67,34 @@ auto-detected values).
 | AGENTS.md (7.4 KB docs index) | 2e8e5d8ef22c8a10e70aca9a56ca5fe7af363a5f84e6b58b566a9dd0fa341989 |
 | .next-docs/ | 374 files, 3.2 MB, Next.js 15.6.0-canary.59 docs; added to `.gitignore` by the codemod |
 
-Next.js Skills (`npx skills add vercel/next.js`): the guide presents them as workflow skills (dev loop, Cache Components,
-Partial Prefetching) for Next.js 16, and says framework knowledge comes from the bundled docs, not Skills.
-**Open for the Arm B gate:** include them (all official aids) or not (version mismatch). Not installed yet.
+**Next.js Skills: included in Arm B (user decision 6, 2026-12-10), pinned.**
+
+- Source: the official AI-agents guide (`docs/01-app/02-guides/ai-agents/index.mdx`) installs each one with
+  `npx skills add vercel/next.js --skill <name>`. Their source is `skills/` in vercel/next.js.
+- Pinned commit: `0abe585e39e339337811fd1197c9f1c9069238b8` (canary, 2026-12-10).
+- Included: all seven user-facing skills.
+  - next-dev-loop
+  - next-performance
+  - next-bundle-optimizer
+  - next-cache-components-adoption
+  - next-cache-components-optimizer
+  - next-partial-prefetching-adoption
+  - next-partial-prefetching-optimizer
+- Excluded: the 24 skills in `.agents/skills/`. They are for contributors to the Next.js repository (create-pr,
+  backport-pr, run-tests, …), not for Next.js users.
+- Files: 19 files, 264 KB (including `.claude-plugin/plugin.json`). Per-file SHA-256 values are in
+  `environment/nextjs-skills-0abe585e.sha256`; the SHA-256 of all files concatenated in sorted order is `a8190ad5…bf5d`.
+  The copy is stored root-only in `/opt/bench/aids/nextjs-skills-0abe585e…`.
+- Known mismatch (a confound, kept on purpose):
+  - The guide says framework knowledge comes from the bundled docs, not from Skills.
+  - Three skills state they require Next.js 16.3+: cache-components adoption and optimizer, partial-prefetching
+    optimizer.
+  - `next-dev-loop` relies on the Next.js 16 MCP server.
+  - The baseline is 15.6.0-canary.59, so much of this aid may be inapplicable or misleading for it. It is included
+    because the decision is "all official aids". Its effect is reported, not assumed.
+- Install procedure for Arm B: not fixed yet. The plan is to put the seven skill directories where `npx skills add`
+  puts them for Claude Code; that location has not been verified. The procedure must be fixed and recorded before any
+  Arm B trial; no Arm B trial is authorized yet.
 
 ## Recording in trials
 
