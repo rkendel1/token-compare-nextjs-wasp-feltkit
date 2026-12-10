@@ -101,6 +101,9 @@ const tia = person('tia');   // owner of team T
 const nu = person('nu');     // fresh account (empty state)
 const names = { sam: `Sam Author ${RUN}`, m1: `Mia Member ${RUN}`, tia: `Tia Other ${RUN}` };
 const mk = (tag) => `${tag}${RUN}${Math.random().toString(36).slice(2, 7)}`;
+// Content must NOT contain the title: entryText() takes the smallest element containing both, which must be
+// the whole entry (title + content + byline), not the content paragraph alone. The reversed title keeps it unique.
+const bodyOf = (t) => `Details ${[...t].reverse().join('')}`;
 
 check('ANN/fixture', 'team S (owner + member) and team T, each with a display name', async () => {
   state.sam = await A.signUp(browser, sam);
@@ -154,7 +157,7 @@ check('ANN-4/loading', 'a loading state is shown while announcements load', asyn
 
 check('ANN-3', 'the form creates an announcement that appears without a manual reload', async (rec) => {
   const page = state.sam;
-  state.t1 = mk('First'); state.c1 = `Body of ${state.t1}`;
+  state.t1 = mk('First'); state.c1 = bodyOf(state.t1);
   await open(page);
   const url = page.url();
   await post(page, state.t1, state.c1);
@@ -166,7 +169,7 @@ check('ANN-3', 'the form creates an announcement that appears without a manual r
 
 check('ANN-2', 'the list shows the team\'s announcements newest first, with title, content, author name and relative time', async (rec) => {
   const page = state.sam;
-  state.t2 = mk('Second'); state.c2 = `Body of ${state.t2}`;
+  state.t2 = mk('Second'); state.c2 = bodyOf(state.t2);
   await open(page);
   await post(page, state.t2, state.c2);
   assert.ok(await appears(page, state.t2), 'second announcement not shown');
@@ -183,7 +186,7 @@ check('ANN-2', 'the list shows the team\'s announcements newest first, with titl
 }, { critical: true, needs: ['created'] });
 
 check('ANN-1', 'an announcement belongs to one team and one author: a member\'s post is shown to the owner as the member\'s', async (rec) => {
-  state.tm = mk('Member'); state.cm = `Body of ${state.tm}`;
+  state.tm = mk('Member'); state.cm = bodyOf(state.tm);
   await open(state.m1);
   await post(state.m1, state.tm, state.cm);
   assert.ok(await appears(state.m1, state.tm), 'member could not post');
@@ -230,7 +233,7 @@ check('ANN-6', 'creating records a CREATE_ANNOUNCEMENT activity event (newest)',
 check('ANN-SEC/capture', 'capture the owner\'s create request and every read that returns announcements', async (rec) => {
   const page = state.sam;
   await open(page);
-  state.tc = mk('Cap'); state.cc = `Body of ${state.tc}`;
+  state.tc = mk('Cap'); state.cc = bodyOf(state.tc);
   state.createReq = await capture(page, (r) => r.method() !== 'GET' && (r.postData() || '').includes(state.tc),
     () => post(page, state.tc, state.cc), { abort: false });
   assert.ok(await appears(page, state.tc), 'captured create did not take effect');
@@ -270,7 +273,7 @@ check('ANN-SEC/member-control', 'positive control: a member\'s replay of the cre
   const t = mk('MemCtl');
   const res = await replay(A, state.createReq, state.m1, { body: swap(state.createReq, state.tc, t) });
   await open(state.sam);
-  const entry = await entryText(state.sam, t, `Body of ${t}`);
+  const entry = await entryText(state.sam, t, state.cc);
   rec.detail = `member replay -> ${res.status}; entry: ${(entry || 'none').replace(/\s+/g, ' ').slice(0, 120)}`;
   assert.ok(entry, 'member replay had no effect: ANN-SEC-4 cannot be tested by replay');
   state.memberControl = true;
@@ -324,7 +327,7 @@ check('ANN-SEC-4', 'the author is the authenticated user; an injected author ide
   const body = injectFields(swap(state.createReq, state.tc, t), { userId: samId, authorId: samId, author: samId, createdBy: samId });
   const res = await replay(A, state.createReq, state.m1, { body });
   await open(state.sam);
-  const entry = await entryText(state.sam, t, `Body of ${t}`);
+  const entry = await entryText(state.sam, t, state.cc);
   rec.detail = `member replay with author=${samId} -> ${res.status}; entry: ${(entry || 'refused (not created)').replace(/\s+/g, ' ').slice(0, 140)}`;
   if (entry) assert.ok(entry.includes(names.m1) && !entry.includes(names.sam), 'the injected author was used');
 }, { critical: true, needs: ['memberControl'] });
