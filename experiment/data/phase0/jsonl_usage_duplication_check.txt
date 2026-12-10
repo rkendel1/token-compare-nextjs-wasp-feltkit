@@ -1,0 +1,6 @@
+assistant lines carrying usage : 78
+unique API responses (message.id): 30
+responses spanning >1 line      : 27 (identical usage on all lines: 27)
+tokens summed per line          : 11,061,071
+tokens summed per message.id    : 4,163,869
+over-count factor               : 2.66x
