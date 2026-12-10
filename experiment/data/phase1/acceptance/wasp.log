@@ -14,3 +14,5 @@
 ✔ ACT-2/REMOVE_TEAM_MEMBER removal is recorded (1518.634921ms)
 ✖ ACC-1 change display name (3129.523014ms)
 ✔ ACT-2/UPDATE_ACCOUNT account update is recorded (1500.915446ms)
+✔ ACC-2 change password; the new one works and the old one does not (15685.200218ms)
+✖ ACT-2/UPDATE_PASSWORD password change is recorded (3462.995273ms)
