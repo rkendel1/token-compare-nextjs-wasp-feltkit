@@ -40,6 +40,7 @@ async function signupForm(page, who, tamperRole) {
 module.exports = {
   name: 'wasp',
   base: B,
+  origins: [B, 'http://localhost:3001'], // client and API server
   signInPath: /\/login/,
   dashboardPaths: ['/dashboard', '/dashboard/general', '/dashboard/activity', '/dashboard/security'],
   notes: { emailDelivery: 'invitee signs up with the invited address (onAfterSignup); reset e-mail read from the dev server log' },

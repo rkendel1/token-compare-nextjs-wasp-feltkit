@@ -19,3 +19,5 @@
 ✔ AUTH-3 sign out; protected pages are no longer shown (11287.200467ms)
 ✔ ACT-2/SIGN_OUT sign-out is recorded (8156.692282ms)
 ✔ ACT-1 activity lists the user's events newest first, with a relative time (7846.150018ms)
+✔ NAV-1 dashboard navigation reaches Team, General, Activity and Security (18037.086518ms)
+✖ ACC-3 delete account with password; it leaves the team and cannot sign in (4232.463664ms)

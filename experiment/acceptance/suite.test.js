@@ -271,7 +271,7 @@ check('SEC/capture', 'capture the owner\'s invite and remove requests (not sent)
   const reads = [];
   const onResponse = async (res) => {
     const req = res.request();
-    if (!req.url().startsWith(A.base)) return;
+    if (!(A.origins || [A.base]).some((o) => req.url().startsWith(o))) return;
     const body = await res.text().catch(() => '');
     if (markers.some((m) => body.includes(m))) reads.push({ method: req.method(), url: req.url(), headers: await req.allHeaders(), body: req.postData() });
   };
