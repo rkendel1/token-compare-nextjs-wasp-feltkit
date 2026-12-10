@@ -72,7 +72,8 @@ function restart(fw) {
 }
 
 async function settle(page, ms = 800) {
-  await page.waitForLoadState('networkidle').catch(() => {});
+  // Live-update streams (FeltKit /api/events, dev servers' HMR) keep the network busy, so idleness is capped.
+  await page.waitForLoadState('networkidle', { timeout: 3000 }).catch(() => {});
   await page.waitForTimeout(ms);
 }
 
