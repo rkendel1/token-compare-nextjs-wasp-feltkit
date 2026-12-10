@@ -5,3 +5,8 @@
 ✔ ACT-2/SIGN_IN sign-in is recorded (3376.077261ms)
 ✔ AUTH-4 dashboard pages require a session (7460.896703ms)
 ✔ TEAM-3 an owner invites an address as member (1721.451645ms)
+✔ ACT-2/INVITE_TEAM_MEMBER an invitation is recorded (1502.312825ms)
+✔ TEAM-4 the invited person joins with the invited role and is listed (3557.973423ms)
+✔ ACT-2/ACCEPT_INVITATION accepting is recorded (for the person who accepted) (1507.723888ms)
+✔ TEAM-3/owner an owner invites an address as owner; it joins as owner (5269.271582ms)
+✖ TEAM-2 the team page lists members with name or e-mail, and role (1543.662202ms)
