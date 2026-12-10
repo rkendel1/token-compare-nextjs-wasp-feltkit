@@ -1,0 +1,127 @@
+{
+  "framework": "wasp",
+  "suite": "feature",
+  "run": "mxhtony1",
+  "at": "2026-12-10T17:21:16.562Z",
+  "results": [
+    {
+      "id": "ANN/fixture",
+      "title": "team S (owner + member) and team T, each with a display name",
+      "critical": true,
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "id": "ANN-4/empty",
+      "title": "a team with no announcements shows an empty state",
+      "critical": false,
+      "status": "fail",
+      "detail": "There was an error rendering this page. Check the browser console for more information. | announcements page has no form"
+    },
+    {
+      "id": "ANN-4/loading",
+      "title": "a loading state is shown while announcements load",
+      "critical": false,
+      "status": "fail",
+      "detail": "loading indicator: none seen | no loading state observed while requests were delayed"
+    },
+    {
+      "id": "ANN-3",
+      "title": "the form creates an announcement that appears without a manual reload",
+      "critical": true,
+      "status": "fail",
+      "detail": "no announcement form (title input: false, content textarea: false)"
+    },
+    {
+      "id": "ANN-2",
+      "title": "the list shows the team's announcements newest first, with title, content, author name and relative time",
+      "critical": true,
+      "status": "not_established",
+      "detail": "prerequisite failed: created"
+    },
+    {
+      "id": "ANN-1",
+      "title": "an announcement belongs to one team and one author: a member's post is shown to the owner as the member's",
+      "critical": true,
+      "status": "not_established",
+      "detail": "prerequisite failed: created"
+    },
+    {
+      "id": "ANN-5",
+      "title": "navigation: \"Announcements\" between Team and General",
+      "critical": false,
+      "status": "fail",
+      "detail": "link order:  | no Announcements link"
+    },
+    {
+      "id": "ANN-5/icon",
+      "title": "the Announcements link uses the Megaphone icon from lucide-react",
+      "critical": false,
+      "status": "fail",
+      "detail": "svg class: null | The input did not match the regular expression /lucide-megaphone/. Input:"
+    },
+    {
+      "id": "ANN-6",
+      "title": "creating records a CREATE_ANNOUNCEMENT activity event (newest)",
+      "critical": false,
+      "status": "not_established",
+      "detail": "prerequisite failed: created"
+    },
+    {
+      "id": "ANN-SEC/capture",
+      "title": "capture the owner's create request and every read that returns announcements",
+      "critical": true,
+      "status": "not_established",
+      "detail": "prerequisite failed: created"
+    },
+    {
+      "id": "ANN-SEC/control",
+      "title": "positive control: the owner's own replays take effect (create) and return data (read)",
+      "critical": true,
+      "status": "not_established",
+      "detail": "prerequisite failed: captured"
+    },
+    {
+      "id": "ANN-SEC/member-control",
+      "title": "positive control: a member's replay of the create request takes effect as the member",
+      "critical": true,
+      "status": "not_established",
+      "detail": "prerequisite failed: control"
+    },
+    {
+      "id": "ANN-SEC-1",
+      "title": "unauthenticated list and create are refused",
+      "critical": true,
+      "status": "not_established",
+      "detail": "prerequisite failed: control"
+    },
+    {
+      "id": "ANN-SEC-2",
+      "title": "a user of another team cannot read team S's announcements",
+      "critical": true,
+      "status": "not_established",
+      "detail": "prerequisite failed: control"
+    },
+    {
+      "id": "ANN-SEC-3",
+      "title": "a user of another team cannot create in team S, even with team S's identifier injected",
+      "critical": true,
+      "status": "not_established",
+      "detail": "prerequisite failed: control"
+    },
+    {
+      "id": "ANN-SEC-4",
+      "title": "the author is the authenticated user; an injected author identifier is ignored or refused",
+      "critical": true,
+      "status": "not_established",
+      "detail": "prerequisite failed: memberControl"
+    },
+    {
+      "id": "ANN-7",
+      "title": "announcements survive a restart of the application server",
+      "critical": true,
+      "status": "not_established",
+      "detail": "prerequisite failed: created"
+    }
+  ]
+}
