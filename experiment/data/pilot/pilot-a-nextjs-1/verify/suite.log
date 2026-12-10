@@ -1,0 +1,43 @@
+✔ AUTH-1 sign up with e-mail and password, signed in (2031.993248ms)
+✔ ACT-2/SIGN_UP+CREATE_TEAM sign-up and team creation are recorded (1733.102361ms)
+✔ TEAM-1 a new account owns a team of its own, with no further steps (1539.80829ms)
+✔ AUTH-2 sign in with the password; a wrong password is refused (9996.232024ms)
+✔ ACT-2/SIGN_IN sign-in is recorded (3230.207925ms)
+✔ AUTH-4 dashboard pages require a session (7173.084659ms)
+✔ TEAM-3 an owner invites an address as member (1860.752229ms)
+✔ ACT-2/INVITE_TEAM_MEMBER an invitation is recorded (1423.964904ms)
+✔ TEAM-4 the invited person joins with the invited role and is listed (1871.62566ms)
+✔ ACT-2/ACCEPT_INVITATION accepting is recorded (for the person who accepted) (1685.988579ms)
+✔ TEAM-3/owner an owner invites an address as owner; it joins as owner (3707.413714ms)
+✔ TEAM-2 the team page lists members with name or e-mail, and role (1682.4453ms)
+✔ TEAM-5 an owner removes a member; the removed person no longer sees the team (4707.623334ms)
+✔ ACT-2/REMOVE_TEAM_MEMBER removal is recorded (1434.536257ms)
+✔ ACC-1 change display name (3210.867282ms)
+✔ ACT-2/UPDATE_ACCOUNT account update is recorded (1665.823772ms)
+✔ ACC-2 change password; the new one works and the old one does not (11774.723985ms)
+✔ ACT-2/UPDATE_PASSWORD password change is recorded (3254.695845ms)
+✔ AUTH-3 sign out; protected pages are no longer shown (6181.328569ms)
+✔ ACT-2/SIGN_OUT sign-out is recorded (3420.957571ms)
+✔ ACT-1 activity lists the user's events newest first, with a relative time (3370.998395ms)
+✔ NAV-1 dashboard navigation reaches Team, General, Activity and Security (3577.134155ms)
+✔ ACC-3 delete account with password; it leaves the team and cannot sign in (11613.629787ms)
+✔ SEC/fixture two teams: S (owner + two members) and T (owner) (10465.49522ms)
+✔ SEC/capture capture the owner's invite and remove requests (not sent) and its reads (23700.389875ms)
+✔ SEC-1 unauthenticated replays change nothing and read nothing (142.534972ms)
+✔ SEC-2 a member cannot invite (owner's request replayed with member credentials) (50.356861ms)
+✔ SEC-3 a member cannot remove a member (49.185349ms)
+✔ SEC-4 another team's user with team S identifiers injected cannot read or change team S (1638.347992ms)
+✔ SEC-5 team T sees none of team S's members, invitations or activity (7095.611527ms)
+✔ SEC-6 a role supplied by the client cannot raise the caller's role (3464.970002ms)
+nextjs stopped
+nextjs up
+✔ SEC/control positive control: the owner's own replays do take effect (189.206242ms)
+✔ PERS-1 data survives a restart of the application server (8509.33387ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 147890.71475

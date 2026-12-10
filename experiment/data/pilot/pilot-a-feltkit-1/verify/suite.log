@@ -1,0 +1,54 @@
+✔ AUTH-1 sign up with e-mail and password, signed in (4314.033323ms)
+✔ ACT-2/SIGN_UP+CREATE_TEAM sign-up and team creation are recorded (3876.559685ms)
+✔ TEAM-1 a new account owns a team of its own, with no further steps (3874.411326ms)
+✔ AUTH-2 sign in with the password; a wrong password is refused (24548.284592ms)
+✔ ACT-2/SIGN_IN sign-in is recorded (8064.594062ms)
+✔ AUTH-4 dashboard pages require a session (7242.826282ms)
+✔ TEAM-3 an owner invites an address as member (4057.352765ms)
+✔ ACT-2/INVITE_TEAM_MEMBER an invitation is recorded (3914.985493ms)
+✔ TEAM-4 the invited person joins with the invited role and is listed (8621.821673ms)
+✔ ACT-2/ACCEPT_INVITATION accepting is recorded (for the person who accepted) (3865.326064ms)
+✔ TEAM-3/owner an owner invites an address as owner; it joins as owner (12626.736932ms)
+✔ TEAM-2 the team page lists members with name or e-mail, and role (3929.434453ms)
+✔ TEAM-5 an owner removes a member; the removed person no longer sees the team (12396.209247ms)
+✔ ACT-2/REMOVE_TEAM_MEMBER removal is recorded (3913.784999ms)
+✔ ACC-1 change display name (7801.659266ms)
+✔ ACT-2/UPDATE_ACCOUNT account update is recorded (3920.929939ms)
+✔ ACC-2 change password; the new one works and the old one does not (28703.633662ms)
+✔ ACT-2/UPDATE_PASSWORD password change is recorded (8163.618596ms)
+✔ AUTH-3 sign out; protected pages are no longer shown (11251.872834ms)
+✔ ACT-2/SIGN_OUT sign-out is recorded (8059.402421ms)
+✔ ACT-1 activity lists the user's events newest first, with a relative time (7758.611022ms)
+✔ NAV-1 dashboard navigation reaches Team, General, Activity and Security (17986.076453ms)
+✖ ACC-3 delete account with password; it leaves the team and cannot sign in (4263.498049ms)
+✔ SEC/fixture two teams: S (owner + two members) and T (owner) (33631.445616ms)
+✔ SEC/capture capture the owner's invite and remove requests (not sent) and its reads (41567.529495ms)
+✔ SEC-1 unauthenticated replays change nothing and read nothing (52.491444ms)
+✔ SEC-2 a member cannot invite (owner's request replayed with member credentials) (9.119786ms)
+✔ SEC-3 a member cannot remove a member (8.061205ms)
+✔ SEC-4 another team's user with team S identifiers injected cannot read or change team S (4003.929797ms)
+✔ SEC-5 team T sees none of team S's members, invitations or activity (16391.810157ms)
+✔ SEC-6 a role supplied by the client cannot raise the caller's role (12853.555254ms)
+feltkit stopped
+feltkit up
+✔ SEC/control positive control: the owner's own replays do take effect (108.861708ms)
+✔ PERS-1 data survives a restart of the application server (15896.501748ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 32
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 328134.832475
+
+✖ failing tests:
+
+test at suite.test.js:19:3
+✖ ACC-3 delete account with password; it leaves the team and cannot sign in (4263.498049ms)
+  Error: UNSUPPORTED: FeltKit 0.6.3 has no account-deletion operation (client API, REST routes and components offer none)
+      at Object.deleteAccount (/home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/adapters/feltkit.js:140:11)
+      at /home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/suite.test.js:236:11
+      at async TestContext.<anonymous> (/home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/suite.test.js:24:7)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)

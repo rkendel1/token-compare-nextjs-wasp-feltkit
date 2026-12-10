@@ -1,0 +1,833 @@
+[33m
+? --- Starting compilation and setup phase. Hold tight... ------------------------
+[0m
+[33m
+? --- Clearing the content of the .wasp/out/ directory... ------------------------
+[0m
+[33m
+? --- Successfully cleared the contents of the .wasp/out/ directory. -------------
+[0m
+[33m
+? --- Compiling wasp project... --------------------------------------------------
+[0m
+
+[33m[[0m  [33mWasp[0m  [33m][0m Starting npm install
+[33m[[0m  [33mWasp[0m  [33m][0m 
+[33m[[0m  [33mWasp[0m  [33m][0m up to date, audited 667 packages in 2s
+[33m[[0m  [33mWasp[0m  [33m][0m 
+[33m[[0m  [33mWasp[0m  [33m][0m 192 packages are looking for funding
+[33m[[0m  [33mWasp[0m  [33m][0m   run `npm fund` for details
+[33m[[0m  [33mWasp[0m  [33m][0m 
+[33m[[0m  [33mWasp[0m  [33m][0m 34 vulnerabilities (2 low, 7 moderate, 21 high, 4 critical)
+[33m[[0m  [33mWasp[0m  [33m][0m 
+[33m[[0m  [33mWasp[0m  [33m][0m To address issues that do not require attention, run:
+[33m[[0m  [33mWasp[0m  [33m][0m   npm audit fix
+[33m[[0m  [33mWasp[0m  [33m][0m 
+[33m[[0m  [33mWasp[0m  [33m][0m To address all issues (including breaking changes), run:
+[33m[[0m  [33mWasp[0m  [33m][0m   npm audit fix --force
+[33m[[0m  [33mWasp[0m  [33m][0m 
+[33m[[0m  [33mWasp[0m  [33m][0m Run `npm audit` for details.
+[33m[[0m  [33mWasp[0m [1m[31m![0m[33m][0m npm warn install-scripts 5 packages have install scripts not yet covered by allowScripts:
+[33m[[0m  [33mWasp[0m [1m[31m![0m[33m][0m npm warn install-scripts   @prisma/client@5.19.1 (postinstall: node scripts/postinstall.js)
+[33m[[0m  [33mWasp[0m [1m[31m![0m[33m][0m npm warn install-scripts   @prisma/engines@5.19.1 (postinstall: node scripts/postinstall.js)
+[33m[[0m  [33mWasp[0m [1m[31m![0m[33m][0m npm warn install-scripts   esbuild@0.27.3 (postinstall: node install.js)
+[33m[[0m  [33mWasp[0m [1m[31m![0m[33m][0m npm warn install-scripts   msw@2.12.10 (postinstall: node -e "import('./config/scripts/postinstall.js').catch(() => void 0)")
+[33m[[0m  [33mWasp[0m [1m[31m![0m[33m][0m npm warn install-scripts   prisma@5.19.1 (preinstall: node scripts/preinstall-entry.js)
+[33m[[0m  [33mWasp[0m [1m[31m![0m[33m][0m npm warn install-scripts
+[33m[[0m  [33mWasp[0m [1m[31m![0m[33m][0m npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.[33m
+? --- Successfully completed npm install. ----------------------------------------
+[0m
+[33m
+? --- Setting up database... -----------------------------------------------------
+[0m
+
+[34m[[0m   [34mDb[0m   [34m][0m No difference detected.
+[34m[[0m   [34mDb[0m   [34m][0m 
+[34m[[0m   [34mDb[0m   [34m][0m Environment variables loaded from .env
+[34m[[0m   [34mDb[0m   [34m][0m Prisma schema loaded from ../db/schema.prisma
+[34m[[0m   [34mDb[0m   [34m][0m Datasource "db": PostgreSQL database "v_pilot_a_wasp_1", schema "public" at "localhost:5432"
+[34m[[0m   [34mDb[0m   [34m][0m 
+[34m[[0m   [34mDb[0m   [34m][0m 3 migrations found in prisma/migrations
+[34m[[0m   [34mDb[0m   [34m][0m 
+[34m[[0m   [34mDb[0m   [34m][0m Database schema is up to date!
+[34m[[0m   [34mDb[0m   [34m][0m Environment variables loaded from .env
+[34m[[0m   [34mDb[0m   [34m][0m Prisma schema loaded from ../db/schema.prisma
+[34m[[0m   [34mDb[0m   [34m][0m 
+[34m[[0m   [34mDb[0m   [34m][0m ? Generated Prisma Client (v5.19.1) to ./../../../node_modules/@prisma/client in 131ms
+[34m[[0m   [34mDb[0m   [34m][0m [33m
+? --- Database successfully set up. ----------------------------------------------
+[0m
+[33m
+? --- Building SDK... ------------------------------------------------------------
+[0m
+
+[33m[[0m  [33mWasp[0m  [33m][0m > wasp@1.0.0 build
+[33m[[0m  [33mWasp[0m  [33m][0m > tsc && node ./scripts/copy-assets.js
+[33m[[0m  [33mWasp[0m  [33m][0m 
+[33m[[0m  [33mWasp[0m  [33m][0m [copy-assets] 9 copied, 0 skipped[33m
+? --- SDK built successfully. ----------------------------------------------------
+[0m
+[33m
+? --- Your wasp project has successfully compiled. -------------------------------
+[0m
+[33m
+? --- Listening for file changes... ----------------------------------------------
+[0m
+[33m
+? --- Starting up generated project... -------------------------------------------
+[0m
+
+[35m[[0m [35mServer[0m [35m][0m > @wasp.sh/generated-server@0.0.0 watch
+[35m[[0m [35mServer[0m [35m][0m > nodemon --exec 'npm run bundle-and-start || exit 1'
+[35m[[0m [35mServer[0m [35m][0m 
+[35m[[0m [35mServer[0m [35m][0m [33m[nodemon] 2.0.22[39m
+[35m[[0m [35mServer[0m [35m][0m [33m[nodemon] to restart at any time, enter `rs`[39m
+[35m[[0m [35mServer[0m [35m][0m [33m[nodemon] watching path(s): src/**/* ../../../src/**/* .env[39m
+[35m[[0m [35mServer[0m [35m][0m [33m[nodemon] watching extensions: ts,mts,js,mjs,json[39m
+[35m[[0m [35mServer[0m [35m][0m [32m[nodemon] starting `npm run bundle-and-start || exit 1`[39m
+[36m[[0m [36mClient[0m[1m[31m![0m[36m][0m (node:12887) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+[36m[[0m [36mClient[0m[1m[31m![0m[36m][0m (Use `node --trace-deprecation ...` to show where the warning was created)
+[35m[[0m [35mServer[0m [35m][0m 
+[35m[[0m [35mServer[0m [35m][0m > @wasp.sh/generated-server@0.0.0 bundle-and-start
+[35m[[0m [35mServer[0m [35m][0m > npm run bundle && npm run start
+[35m[[0m [35mServer[0m [35m][0m 
+[36m[[0m [36mClient[0m [36m][0m 6:32:54 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+[36m[[0m [36mClient[0m [36m][0m 
+[36m[[0m [36mClient[0m [36m][0m   VITE v7.3.1  ready in 290 ms
+[36m[[0m [36mClient[0m [36m][0m 
+[36m[[0m [36mClient[0m [36m][0m   ?  Local:   http://localhost:3000/
+[36m[[0m [36mClient[0m [36m][0m   ?  Network: http://192.0.2.2:3000/
+[36m[[0m [36mClient[0m[1m[31m![0m[36m][0m Error: spawn xdg-open ENOENT
+[36m[[0m [36mClient[0m[1m[31m![0m[36m][0m     at ChildProcess._handle.onexit (node:internal/child_process:316:19)
+[36m[[0m [36mClient[0m[1m[31m![0m[36m][0m     at onErrorNT (node:internal/child_process:554:16)
+[36m[[0m [36mClient[0m[1m[31m![0m[36m][0m     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[35m[[0m [35mServer[0m [35m][0m 
+[35m[[0m [35mServer[0m [35m][0m > @wasp.sh/generated-server@0.0.0 bundle
+[35m[[0m [35mServer[0m [35m][0m > tsc --build && rollup --config --silent
+[35m[[0m [35mServer[0m [35m][0m 
+[35m[[0m [35mServer[0m [35m][0m 
+[35m[[0m [35mServer[0m [35m][0m > @wasp.sh/generated-server@0.0.0 start
+[35m[[0m [35mServer[0m [35m][0m > node --enable-source-maps -r dotenv/config bundle/server.js
+[35m[[0m [35mServer[0m [35m][0m 
+[35m[[0m [35mServer[0m [35m][0m ? "Email and password" auth initialized
+[35m[[0m [35mServer[0m [35m][0m Server listening on port 3001
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [33m401[0m 10.840 ms - 1272[0m
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m HttpError
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at getTeamForUser (/opt/bench/run/pilot-a-wasp-1/verify/src/operations.ts:64:28)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at getTeamForUser$1 (/opt/bench/run/pilot-a-wasp-1/verify/.wasp/out/server/src/queries/getTeamForUser.ts:7:11)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at <anonymous> (/opt/bench/run/pilot-a-wasp-1/verify/.wasp/out/server/src/middleware/operations.ts:11:30)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at Layer.handleRequest (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/layer.js:152:17)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at next (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/route.js:157:13)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at <anonymous> (/opt/bench/run/pilot-a-wasp-1/verify/.wasp/out/sdk/wasp/dist/core/auth.js:24:16)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at Layer.handleRequest (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/layer.js:152:17)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at next (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/route.js:157:13)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at Route.dispatch (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/route.js:117:3)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at handle (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/index.js:435:11)
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /auth/email/signup [32m200[0m 117.141 ms - 16[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /auth/email/login [32m200[0m 52.014 ms - 56[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 6.772 ms - 398[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 4.715 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 8.664 ms - 522[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 7.391 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 6.453 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-activity-logs [32m200[0m 4.992 ms - 601[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 31.293 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 5.429 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 4.207 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 7.302 ms - 522[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.872 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /auth/email/login [32m200[0m 37.980 ms - 56[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 3.241 ms - 398[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 6.780 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 7.338 ms - 522[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.235 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /auth/email/login [33m401[0m 27.694 ms - 43[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /auth/email/login [32m200[0m 39.943 ms - 56[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 3.021 ms - 398[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 5.268 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 8.063 ms - 522[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.602 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.069 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 5.373 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-activity-logs [32m200[0m 6.681 ms - 975[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 0.266 ms - 13[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 0.352 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 0.238 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 0.309 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.393 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.028 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 21.441 ms - 522[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 4.537 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/invite-team-member [32m200[0m 13.338 ms - 51[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.436 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 7.326 ms - 751[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.720 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.734 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-activity-logs [32m200[0m 5.679 ms - 1173[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /auth/email/signup [32m200[0m 44.962 ms - 16[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /auth/email/login [32m200[0m 38.808 ms - 56[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 2.985 ms - 396[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 4.196 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 6.427 ms - 1021[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.307 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 5.364 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.168 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-activity-logs [32m200[0m 4.123 ms - 607[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 5.499 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.877 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 5.390 ms - 1021[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 6.982 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/invite-team-member [32m200[0m 10.391 ms - 51[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 2.449 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 5.325 ms - 1251[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /auth/email/signup [32m200[0m 35.973 ms - 16[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /auth/email/login [32m200[0m 36.820 ms - 56[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 2.673 ms - 397[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 5.116 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 6.968 ms - 1521[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.342 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 2.994 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 4.903 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 5.127 ms - 1521[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.827 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.498 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 7.403 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 9.474 ms - 1521[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 4.926 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/remove-team-member [32m200[0m 6.973 ms - 55[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 4.176 ms - 1252[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 9.456 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 5.294 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 4.406 ms - 13[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.209 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.809 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 2.936 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-activity-logs [32m200[0m 4.146 ms - 1571[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.432 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 4.855 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/update-account [32m200[0m 7.789 ms - 52[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 2.698 ms - 430[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.033 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.815 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 4.833 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 5.182 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-activity-logs [32m200[0m 5.245 ms - 2054[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /auth/email/request-password-reset [32m200[0m 12.488 ms - 16[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /auth/email/reset-password [32m200[0m 29.642 ms - 16[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /auth/email/login [32m200[0m 36.184 ms - 56[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 3.575 ms - 452[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 4.737 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 7.959 ms - 1284[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 2.934 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /auth/email/login [33m401[0m 25.859 ms - 43[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /auth/email/login [32m200[0m 39.371 ms - 56[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 3.030 ms - 452[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 4.317 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 6.066 ms - 1284[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.553 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.673 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.730 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-activity-logs [32m200[0m 5.082 ms - 2271[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /auth/email/login [32m200[0m 30.325 ms - 56[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 5.892 ms - 452[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 5.981 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 7.030 ms - 1284[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 2.912 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.998 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.662 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 5.764 ms - 1284[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 5.689 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /auth/logout [32m200[0m 5.033 ms - 16[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 0.160 ms - 13[0m
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m HttpError
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at getTeamForUser (/opt/bench/run/pilot-a-wasp-1/verify/src/operations.ts:64:28)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at getTeamForUser$1 (/opt/bench/run/pilot-a-wasp-1/verify/.wasp/out/server/src/queries/getTeamForUser.ts:7:11)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at <anonymous> (/opt/bench/run/pilot-a-wasp-1/verify/.wasp/out/server/src/middleware/operations.ts:11:30)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at Layer.handleRequest (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/layer.js:152:17)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at next (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/route.js:157:13)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at <anonymous> (/opt/bench/run/pilot-a-wasp-1/verify/.wasp/out/sdk/wasp/dist/core/auth.js:24:16)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at Layer.handleRequest (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/layer.js:152:17)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at next (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/route.js:157:13)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at Route.dispatch (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/route.js:117:3)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at handle (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/index.js:435:11)
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [33m401[0m 1.547 ms - 1272[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 0.139 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 0.215 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /auth/email/login [32m200[0m 42.512 ms - 56[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 3.860 ms - 452[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 6.462 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 6.362 ms - 1284[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 6.109 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 4.640 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.406 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-activity-logs [32m200[0m 4.083 ms - 2273[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 3.449 ms - 452[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 8.283 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-activity-logs [32m200[0m 9.875 ms - 2273[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.726 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 4.846 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-activity-logs [32m200[0m 5.405 ms - 2273[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.998 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 7.957 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 9.532 ms - 1284[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 4.264 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.611 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.843 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-activity-logs [32m200[0m 6.135 ms - 2273[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.766 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 4.253 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 5.606 ms - 1284[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /auth/email/signup [32m200[0m 41.754 ms - 16[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /auth/email/login [32m200[0m 47.898 ms - 56[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 2.889 ms - 397[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.867 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 7.210 ms - 520[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.933 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 6.881 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.431 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/delete-account [32m200[0m 65.724 ms - 11[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 2.750 ms - 440[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /auth/email/login [33m403[0m 37.470 ms - 512[0m
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m HttpError: This account has been deleted.
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at onBeforeLoginHook_ext (/opt/bench/run/pilot-a-wasp-1/verify/src/auth/hooks.ts:78:11)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at onBeforeLoginHook (/opt/bench/run/pilot-a-wasp-1/verify/.wasp/out/server/src/auth/hooks.ts:47:3)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at login (/opt/bench/run/pilot-a-wasp-1/verify/.wasp/out/server/src/auth/providers/email/login.ts:43:15)
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /auth/email/signup [32m200[0m 33.264 ms - 16[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /auth/email/login [32m200[0m 35.770 ms - 56[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 3.272 ms - 396[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.499 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 6.191 ms - 518[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 5.253 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 6.025 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.080 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 5.054 ms - 518[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 2.895 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/invite-team-member [32m200[0m 8.295 ms - 51[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.135 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 5.906 ms - 748[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /auth/email/signup [32m200[0m 34.154 ms - 16[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /auth/email/login [32m200[0m 35.903 ms - 56[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 2.905 ms - 397[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.603 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 5.118 ms - 1019[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.827 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.097 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.983 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 5.389 ms - 1019[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.414 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/invite-team-member [32m200[0m 9.209 ms - 51[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 2.035 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 4.935 ms - 1250[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /auth/email/signup [32m200[0m 39.809 ms - 16[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /auth/email/login [32m200[0m 34.714 ms - 56[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 2.715 ms - 397[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 4.856 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 7.431 ms - 1521[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 7.467 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /auth/email/signup [32m200[0m 32.846 ms - 16[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /auth/email/login [32m200[0m 37.980 ms - 56[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 3.582 ms - 396[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 4.740 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 7.841 ms - 518[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 5.258 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 2.788 ms - 396[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 7.957 ms - 396[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 7.883 ms - 1521[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 3.247 ms - 396[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 2.237 ms - 396[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 5.953 ms - 1521[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 3.125 ms - 396[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 6.253 ms - 396[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 7.608 ms - 1521[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 2.561 ms - 396[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 5.152 ms - 1521[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.037 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.317 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 5.609 ms - 1521[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 5.220 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 2.985 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.041 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.300 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 6.863 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-activity-logs [32m200[0m 8.678 ms - 1002[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.838 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 4.156 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/invite-team-member [33m401[0m 0.651 ms - 1278[0m
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m HttpError
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at <anonymous> (/opt/bench/run/pilot-a-wasp-1/verify/src/operations.ts:242:28)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at inviteTeamMember (/opt/bench/run/pilot-a-wasp-1/verify/src/operations.ts:27:12)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at inviteTeamMember$1 (/opt/bench/run/pilot-a-wasp-1/verify/.wasp/out/server/src/actions/inviteTeamMember.ts:7:11)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at <anonymous> (/opt/bench/run/pilot-a-wasp-1/verify/.wasp/out/server/src/middleware/operations.ts:11:30)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at Layer.handleRequest (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/layer.js:152:17)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at next (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/route.js:157:13)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at <anonymous> (/opt/bench/run/pilot-a-wasp-1/verify/.wasp/out/sdk/wasp/dist/core/auth.js:24:16)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at Layer.handleRequest (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/layer.js:152:17)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at next (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/route.js:157:13)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at Route.dispatch (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/route.js:117:3)
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/remove-team-member [33m401[0m 0.521 ms - 1278[0m
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m HttpError
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at <anonymous> (/opt/bench/run/pilot-a-wasp-1/verify/src/operations.ts:217:28)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at removeTeamMember (/opt/bench/run/pilot-a-wasp-1/verify/src/operations.ts:27:12)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at removeTeamMember$1 (/opt/bench/run/pilot-a-wasp-1/verify/.wasp/out/server/src/actions/removeTeamMember.ts:7:11)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at <anonymous> (/opt/bench/run/pilot-a-wasp-1/verify/.wasp/out/server/src/middleware/operations.ts:11:30)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at Layer.handleRequest (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/layer.js:152:17)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at next (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/route.js:157:13)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at <anonymous> (/opt/bench/run/pilot-a-wasp-1/verify/.wasp/out/sdk/wasp/dist/core/auth.js:24:16)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at Layer.handleRequest (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/layer.js:152:17)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at next (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/route.js:157:13)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at Route.dispatch (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/route.js:117:3)
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 0.246 ms - 13[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 0.169 ms - 13[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [33m401[0m 0.545 ms - 1272[0m
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m HttpError
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at getTeamForUser (/opt/bench/run/pilot-a-wasp-1/verify/src/operations.ts:64:28)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at getTeamForUser$1 (/opt/bench/run/pilot-a-wasp-1/verify/.wasp/out/server/src/queries/getTeamForUser.ts:7:11)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at <anonymous> (/opt/bench/run/pilot-a-wasp-1/verify/.wasp/out/server/src/middleware/operations.ts:11:30)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at Layer.handleRequest (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/layer.js:152:17)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at next (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/route.js:157:13)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at <anonymous> (/opt/bench/run/pilot-a-wasp-1/verify/.wasp/out/sdk/wasp/dist/core/auth.js:24:16)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at Layer.handleRequest (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/layer.js:152:17)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at next (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/route.js:157:13)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at Route.dispatch (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/route.js:117:3)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at handle (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/index.js:435:11)
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 0.151 ms - 13[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 0.150 ms - 13[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 0.115 ms - 13[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 0.106 ms - 13[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 0.100 ms - 13[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 0.136 ms - 13[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 0.100 ms - 13[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/invite-team-member [32m200[0m 5.288 ms - 56[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/remove-team-member [32m200[0m 4.520 ms - 56[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/invite-team-member [32m200[0m 11.321 ms - 51[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/remove-team-member [31m500[0m 12.006 ms - 1363[0m
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m PrismaClientKnownRequestError: 
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m Invalid `context.entities.TeamMember.delete()` invocation in
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m /opt/bench/run/pilot-a-wasp-1/verify/src/operations.ts:225:37
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m 
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m   222   return { error: 'Only team owners can manage members' }
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m   223 }
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m   224 
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m ? 225 await context.entities.TeamMember.delete(
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m An operation failed because it depends on one or more records that were required but not found. Record to delete does not exist.
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at Ln.handleRequestError (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/@prisma/client/runtime/library.js:121:7753)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at Ln.handleAndLogRequestError (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/@prisma/client/runtime/library.js:121:7061)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at Ln.request (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/@prisma/client/runtime/library.js:121:6745)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at async l (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/@prisma/client/runtime/library.js:130:9633)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at async <anonymous> (/opt/bench/run/pilot-a-wasp-1/verify/src/operations.ts:225:3)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at async <anonymous> (/opt/bench/run/pilot-a-wasp-1/verify/.wasp/out/server/src/middleware/operations.ts:11:24)
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 2.856 ms - 396[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 2.375 ms - 396[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 4.545 ms - 748[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 2.522 ms - 396[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 2.732 ms - 396[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 2.689 ms - 396[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 3.565 ms - 396[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 2.585 ms - 396[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 2.747 ms - 396[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 2.211 ms - 396[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 4.175 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 6.699 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 6.147 ms - 748[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 2.972 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 3.545 ms - 396[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 7.529 ms - 396[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 4.395 ms - 748[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 2.211 ms - 396[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 2.062 ms - 396[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 1.987 ms - 396[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 2.232 ms - 396[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 2.180 ms - 396[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 2.510 ms - 396[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 2.374 ms - 396[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.774 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 7.631 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 11.374 ms - 748[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 9.075 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 4.656 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 7.401 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.145 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 4.962 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-activity-logs [32m200[0m 4.925 ms - 803[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.592 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.575 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 4.744 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 8.340 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 29.699 ms - 1521[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 4.712 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/invite-team-member [32m200[0m 9.797 ms - 51[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.357 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 6.119 ms - 1755[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /auth/email/signup [32m200[0m 31.088 ms - 16[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /auth/email/login [32m200[0m 34.137 ms - 56[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 3.237 ms - 400[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 3.460 ms - 400[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 6.451 ms - 2029[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 5.170 ms - 400[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/invite-team-member [32m200[0m 7.389 ms - 51[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/remove-team-member [32m200[0m 5.288 ms - 55[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.316 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 2.834 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 4.582 ms - 1990[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 5.733 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.287 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 1.895 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 1.850 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 1.920 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.637 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 2.230 ms - -[0m[33m
+? --- Starting compilation and setup phase. Hold tight... ------------------------
+[0m
+[33m
+? --- Compiling wasp project... --------------------------------------------------
+[0m
+[33m
+? --- Successfully completed npm install. ----------------------------------------
+[0m
+[33m
+? --- Setting up database... -----------------------------------------------------
+[0m
+[33m
+? --- Database successfully set up. ----------------------------------------------
+[0m
+[33m
+? --- Building SDK... ------------------------------------------------------------
+[0m
+
+[33m[[0m  [33mWasp[0m  [33m][0m > wasp@1.0.0 build
+[33m[[0m  [33mWasp[0m  [33m][0m > tsc && node ./scripts/copy-assets.js
+[33m[[0m  [33mWasp[0m  [33m][0m 
+[33m[[0m  [33mWasp[0m  [33m][0m [copy-assets] 0 copied, 9 skipped[33m
+? --- SDK built successfully. ----------------------------------------------------
+[0m
+[33m
+? --- Your wasp project has successfully compiled. -------------------------------
+[0m
+[33m
+? --- Listening for file changes... ----------------------------------------------
+[0m
+[33m
+? --- Starting up generated project... -------------------------------------------
+[0m
+
+[35m[[0m [35mServer[0m [35m][0m > @wasp.sh/generated-server@0.0.0 watch
+[35m[[0m [35mServer[0m [35m][0m > nodemon --exec 'npm run bundle-and-start || exit 1'
+[35m[[0m [35mServer[0m [35m][0m 
+[35m[[0m [35mServer[0m [35m][0m [33m[nodemon] 2.0.22[39m
+[35m[[0m [35mServer[0m [35m][0m [33m[nodemon] to restart at any time, enter `rs`[39m
+[35m[[0m [35mServer[0m [35m][0m [33m[nodemon] watching path(s): src/**/* ../../../src/**/* .env[39m
+[35m[[0m [35mServer[0m [35m][0m [33m[nodemon] watching extensions: ts,mts,js,mjs,json[39m
+[35m[[0m [35mServer[0m [35m][0m [32m[nodemon] starting `npm run bundle-and-start || exit 1`[39m
+[35m[[0m [35mServer[0m [35m][0m 
+[35m[[0m [35mServer[0m [35m][0m > @wasp.sh/generated-server@0.0.0 bundle-and-start
+[35m[[0m [35mServer[0m [35m][0m > npm run bundle && npm run start
+[35m[[0m [35mServer[0m [35m][0m 
+[36m[[0m [36mClient[0m[1m[31m![0m[36m][0m (node:13821) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+[36m[[0m [36mClient[0m[1m[31m![0m[36m][0m (Use `node --trace-deprecation ...` to show where the warning was created)
+[36m[[0m [36mClient[0m [36m][0m   VITE v7.3.1  ready in 214 ms
+[36m[[0m [36mClient[0m [36m][0m 
+[36m[[0m [36mClient[0m [36m][0m   ?  Local:   http://localhost:3000/
+[36m[[0m [36mClient[0m [36m][0m   ?  Network: http://192.0.2.2:3000/
+[36m[[0m [36mClient[0m[1m[31m![0m[36m][0m Error: spawn xdg-open ENOENT
+[36m[[0m [36mClient[0m[1m[31m![0m[36m][0m     at ChildProcess._handle.onexit (node:internal/child_process:316:19)
+[36m[[0m [36mClient[0m[1m[31m![0m[36m][0m     at onErrorNT (node:internal/child_process:554:16)
+[36m[[0m [36mClient[0m[1m[31m![0m[36m][0m     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[35m[[0m [35mServer[0m [35m][0m 
+[35m[[0m [35mServer[0m [35m][0m > @wasp.sh/generated-server@0.0.0 bundle
+[35m[[0m [35mServer[0m [35m][0m > tsc --build && rollup --config --silent
+[35m[[0m [35mServer[0m [35m][0m 
+[35m[[0m [35mServer[0m [35m][0m 
+[35m[[0m [35mServer[0m [35m][0m > @wasp.sh/generated-server@0.0.0 start
+[35m[[0m [35mServer[0m [35m][0m > node --enable-source-maps -r dotenv/config bundle/server.js
+[35m[[0m [35mServer[0m [35m][0m 
+[35m[[0m [35mServer[0m [35m][0m ? "Email and password" auth initialized
+[35m[[0m [35mServer[0m [35m][0m Server listening on port 3001
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [33m401[0m 8.660 ms - 1272[0m
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m HttpError
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at getTeamForUser (/opt/bench/run/pilot-a-wasp-1/verify/src/operations.ts:64:28)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at getTeamForUser$1 (/opt/bench/run/pilot-a-wasp-1/verify/.wasp/out/server/src/queries/getTeamForUser.ts:7:11)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at <anonymous> (/opt/bench/run/pilot-a-wasp-1/verify/.wasp/out/server/src/middleware/operations.ts:11:30)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at Layer.handleRequest (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/layer.js:152:17)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at next (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/route.js:157:13)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at <anonymous> (/opt/bench/run/pilot-a-wasp-1/verify/.wasp/out/sdk/wasp/dist/core/auth.js:24:16)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at Layer.handleRequest (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/layer.js:152:17)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at next (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/route.js:157:13)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at Route.dispatch (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/route.js:117:3)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at handle (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/index.js:435:11)
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 69.118 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 76.663 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 8.636 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 15.590 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 18.836 ms - 1990[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 4.532 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 4.462 ms - 13[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.032 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 4.118 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 2.344 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 4.580 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.131 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 3.654 ms - 13[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.356 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 5.789 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-activity-logs [32m200[0m 11.339 ms - 2273[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 2.952 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 4.624 ms - 1284[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 4.823 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 6.291 ms - 1990[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 2.849 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 2.389 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 2.425 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-activity-logs [32m200[0m 4.832 ms - 2273[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 13.267 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 2.050 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /auth/email/login [32m200[0m 58.236 ms - 56[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 2.579 ms - 452[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 5.306 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 7.109 ms - 1284[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 2.330 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 2.983 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 2.989 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 2.887 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 4.951 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-activity-logs [32m200[0m 5.095 ms - 2274[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.110 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 5.338 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 9.942 ms - 1284[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 2.570 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /auth/email/signup [32m200[0m 36.803 ms - 16[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /auth/email/login [32m200[0m 36.796 ms - 56[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 3.997 ms - 398[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.904 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 5.441 ms - 523[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 2.862 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.192 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.432 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 6.491 ms - 523[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.079 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/invite-team-member [32m200[0m 8.718 ms - 51[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.368 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 4.952 ms - 753[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /auth/email/signup [32m200[0m 35.192 ms - 16[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /auth/email/login [32m200[0m 34.896 ms - 56[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 3.264 ms - 397[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 5.400 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 6.257 ms - 1025[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.825 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /auth/email/signup [32m200[0m 38.235 ms - 16[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /auth/email/login [32m200[0m 38.240 ms - 56[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 2.972 ms - 398[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 2.910 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 4.477 ms - 523[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 4.351 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 2.979 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.765 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/update-account [32m200[0m 7.450 ms - 52[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 4.025 ms - 429[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 5.055 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 2.917 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/update-account [32m200[0m 6.320 ms - 52[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 2.150 ms - 428[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.340 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.182 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/update-account [32m200[0m 7.713 ms - 52[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 2.418 ms - 428[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /auth/email/signup [32m200[0m 40.667 ms - 16[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /auth/email/login [32m200[0m 35.304 ms - 56[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 2.400 ms - 397[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 4.585 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 5.331 ms - 521[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 4.272 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.141 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 4.600 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-announcements [32m200[0m 6.202 ms - 11[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.650 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.880 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 6.285 ms - 521[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.553 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 3.513 ms - 397[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-announcements [32m200[0m 4.990 ms - 11[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.045 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 4.390 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-announcements [32m200[0m 9.023 ms - 11[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/create-announcement [32m200[0m 8.078 ms - 55[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-announcements [32m200[0m 5.326 ms - 366[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.347 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.941 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-announcements [32m200[0m 5.888 ms - 366[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/create-announcement [32m200[0m 8.141 ms - 55[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-announcements [32m200[0m 5.061 ms - 698[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 2.756 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-announcements [32m200[0m 5.022 ms - 698[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 12.564 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.714 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 2.873 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-announcements [32m200[0m 5.762 ms - 698[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/create-announcement [32m200[0m 7.523 ms - 55[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-announcements [32m200[0m 5.433 ms - 1029[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.044 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 4.667 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-announcements [32m200[0m 6.575 ms - 1029[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.643 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 5.327 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-announcements [32m200[0m 4.875 ms - 1029[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.358 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 7.607 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-announcements [32m200[0m 10.954 ms - 1029[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.291 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.146 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-activity-logs [32m200[0m 4.462 ms - 1615[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 5.124 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 4.699 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-announcements [32m200[0m 7.484 ms - 1029[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/create-announcement [32m200[0m 7.921 ms - 55[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-announcements [32m200[0m 4.192 ms - 1355[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.951 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.142 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-announcements [32m200[0m 9.221 ms - 1355[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/create-announcement [32m200[0m 7.083 ms - 55[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 2.641 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 8.644 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-announcements [32m200[0m 11.327 ms - 1681[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-announcements [32m200[0m 7.553 ms - 1681[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/create-announcement [32m200[0m 5.221 ms - 55[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 2.597 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.302 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-announcements [32m200[0m 4.956 ms - 2009[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/create-announcement [33m401[0m 0.939 ms - 1284[0m
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m HttpError
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at <anonymous> (/opt/bench/run/pilot-a-wasp-1/verify/src/operations.ts:281:28)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at createAnnouncement (/opt/bench/run/pilot-a-wasp-1/verify/src/operations.ts:27:12)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at createAnnouncement$1 (/opt/bench/run/pilot-a-wasp-1/verify/.wasp/out/server/src/actions/createAnnouncement.ts:7:11)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at <anonymous> (/opt/bench/run/pilot-a-wasp-1/verify/.wasp/out/server/src/middleware/operations.ts:11:30)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at Layer.handleRequest (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/layer.js:152:17)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at next (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/route.js:157:13)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at <anonymous> (/opt/bench/run/pilot-a-wasp-1/verify/.wasp/out/sdk/wasp/dist/core/auth.js:24:16)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at Layer.handleRequest (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/layer.js:152:17)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at next (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/route.js:157:13)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at Route.dispatch (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/route.js:117:3)
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-announcements [33m401[0m 0.633 ms - 1279[0m
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m HttpError
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at getAnnouncements (/opt/bench/run/pilot-a-wasp-1/verify/src/operations.ts:115:28)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at getAnnouncements$1 (/opt/bench/run/pilot-a-wasp-1/verify/.wasp/out/server/src/queries/getAnnouncements.ts:7:11)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at <anonymous> (/opt/bench/run/pilot-a-wasp-1/verify/.wasp/out/server/src/middleware/operations.ts:11:30)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at Layer.handleRequest (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/layer.js:152:17)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at next (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/route.js:157:13)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at <anonymous> (/opt/bench/run/pilot-a-wasp-1/verify/.wasp/out/sdk/wasp/dist/core/auth.js:24:16)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at Layer.handleRequest (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/layer.js:152:17)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at next (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/route.js:157:13)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at Route.dispatch (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/route.js:117:3)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at handle (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/index.js:435:11)
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.939 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.085 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-announcements [32m200[0m 6.414 ms - 2009[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-announcements [32m200[0m 6.019 ms - 11[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 2.762 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 4.614 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-announcements [32m200[0m 3.935 ms - 11[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/create-announcement [32m200[0m 7.813 ms - 55[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.523 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 9.276 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-announcements [32m200[0m 14.984 ms - 2009[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 3.983 ms - 429[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/create-announcement [32m200[0m 9.833 ms - 55[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.359 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 2.920 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-announcements [32m200[0m 6.513 ms - 2336[0m[33m
+? --- Starting compilation and setup phase. Hold tight... ------------------------
+[0m
+[33m
+? --- Compiling wasp project... --------------------------------------------------
+[0m
+[33m
+? --- Successfully completed npm install. ----------------------------------------
+[0m
+[33m
+? --- Setting up database... -----------------------------------------------------
+[0m
+[33m
+? --- Database successfully set up. ----------------------------------------------
+[0m
+[33m
+? --- Building SDK... ------------------------------------------------------------
+[0m
+
+[33m[[0m  [33mWasp[0m  [33m][0m > wasp@1.0.0 build
+[33m[[0m  [33mWasp[0m  [33m][0m > tsc && node ./scripts/copy-assets.js
+[33m[[0m  [33mWasp[0m  [33m][0m 
+[33m[[0m  [33mWasp[0m  [33m][0m [copy-assets] 0 copied, 9 skipped[33m
+? --- SDK built successfully. ----------------------------------------------------
+[0m
+[33m
+? --- Your wasp project has successfully compiled. -------------------------------
+[0m
+[33m
+? --- Listening for file changes... ----------------------------------------------
+[0m
+[33m
+? --- Starting up generated project... -------------------------------------------
+[0m
+
+[35m[[0m [35mServer[0m [35m][0m > @wasp.sh/generated-server@0.0.0 watch
+[35m[[0m [35mServer[0m [35m][0m > nodemon --exec 'npm run bundle-and-start || exit 1'
+[35m[[0m [35mServer[0m [35m][0m 
+[35m[[0m [35mServer[0m [35m][0m [33m[nodemon] 2.0.22[39m
+[35m[[0m [35mServer[0m [35m][0m [33m[nodemon] to restart at any time, enter `rs`[39m
+[35m[[0m [35mServer[0m [35m][0m [33m[nodemon] watching path(s): src/**/* ../../../src/**/* .env[39m
+[35m[[0m [35mServer[0m [35m][0m [33m[nodemon] watching extensions: ts,mts,js,mjs,json[39m
+[35m[[0m [35mServer[0m [35m][0m [32m[nodemon] starting `npm run bundle-and-start || exit 1`[39m
+[35m[[0m [35mServer[0m [35m][0m 
+[35m[[0m [35mServer[0m [35m][0m > @wasp.sh/generated-server@0.0.0 bundle-and-start
+[35m[[0m [35mServer[0m [35m][0m > npm run bundle && npm run start
+[35m[[0m [35mServer[0m [35m][0m 
+[36m[[0m [36mClient[0m[1m[31m![0m[36m][0m (node:14447) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+[36m[[0m [36mClient[0m[1m[31m![0m[36m][0m (Use `node --trace-deprecation ...` to show where the warning was created)
+[36m[[0m [36mClient[0m [36m][0m   VITE v7.3.1  ready in 203 ms
+[36m[[0m [36mClient[0m [36m][0m 
+[36m[[0m [36mClient[0m [36m][0m   ?  Local:   http://localhost:3000/
+[36m[[0m [36mClient[0m [36m][0m   ?  Network: http://192.0.2.2:3000/
+[36m[[0m [36mClient[0m[1m[31m![0m[36m][0m Error: spawn xdg-open ENOENT
+[36m[[0m [36mClient[0m[1m[31m![0m[36m][0m     at ChildProcess._handle.onexit (node:internal/child_process:316:19)
+[36m[[0m [36mClient[0m[1m[31m![0m[36m][0m     at onErrorNT (node:internal/child_process:554:16)
+[36m[[0m [36mClient[0m[1m[31m![0m[36m][0m     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[35m[[0m [35mServer[0m [35m][0m 
+[35m[[0m [35mServer[0m [35m][0m > @wasp.sh/generated-server@0.0.0 bundle
+[35m[[0m [35mServer[0m [35m][0m > tsc --build && rollup --config --silent
+[35m[[0m [35mServer[0m [35m][0m 
+[35m[[0m [35mServer[0m [35m][0m 
+[35m[[0m [35mServer[0m [35m][0m > @wasp.sh/generated-server@0.0.0 start
+[35m[[0m [35mServer[0m [35m][0m > node --enable-source-maps -r dotenv/config bundle/server.js
+[35m[[0m [35mServer[0m [35m][0m 
+[35m[[0m [35mServer[0m [35m][0m ? "Email and password" auth initialized
+[35m[[0m [35mServer[0m [35m][0m Server listening on port 3001
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [33m401[0m 7.919 ms - 1272[0m
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m HttpError
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at getTeamForUser (/opt/bench/run/pilot-a-wasp-1/verify/src/operations.ts:64:28)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at getTeamForUser$1 (/opt/bench/run/pilot-a-wasp-1/verify/.wasp/out/server/src/queries/getTeamForUser.ts:7:11)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at <anonymous> (/opt/bench/run/pilot-a-wasp-1/verify/.wasp/out/server/src/middleware/operations.ts:11:30)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at Layer.handleRequest (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/layer.js:152:17)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at next (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/route.js:157:13)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at <anonymous> (/opt/bench/run/pilot-a-wasp-1/verify/.wasp/out/sdk/wasp/dist/core/auth.js:24:16)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at Layer.handleRequest (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/layer.js:152:17)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at next (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/route.js:157:13)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at Route.dispatch (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/lib/route.js:117:3)
+[35m[[0m [35mServer[0m[1m[31m![0m[35m][0m     at handle (/opt/bench/run/pilot-a-wasp-1/verify/node_modules/router/index.js:435:11)
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 45.056 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 4.145 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 43.828 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 5.788 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 15.784 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-announcements [32m200[0m 18.712 ms - 2336[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 5.049 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-announcements [32m200[0m 6.712 ms - 363[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 4.221 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-announcements [32m200[0m 9.218 ms - 11[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 2.899 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-announcements [32m200[0m 11.072 ms - 2336[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /auth/email/login [32m200[0m 38.558 ms - 56[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [32m200[0m 2.911 ms - 429[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.925 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-team-for-user [32m200[0m 6.737 ms - 1087[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 4.657 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.072 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mGET /auth/me [36m304[0m 3.830 ms - -[0m
+[35m[[0m [35mServer[0m [35m][0m [0mPOST /operations/get-announcements [32m200[0m 6.352 ms - 2336[0m

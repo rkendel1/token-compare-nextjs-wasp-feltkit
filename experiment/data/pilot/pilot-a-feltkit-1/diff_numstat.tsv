@@ -1,0 +1,10 @@
+3	0	README.md
+2	1	feltkit/_generated/api.ts
+3	0	feltkit/activity.ts
+79	0	feltkit/announcements.ts
+22	3	feltkit/app.ts
+18	2	package-lock.json
+1	0	package.json
+69	4	src/App.tsx
+5	2	src/styles.css
+69	0	tests/announcements.test.ts

@@ -1,0 +1,24 @@
+npm warn config ignoring workspace config at /opt/bench/run/pilot-a-wasp-1/verify/.wasp/out/server/.npmrc
+
+> @wasp.sh/generated-server@0.0.0 start-production
+> npm run db-migrate-prod && NODE_ENV=production npm run start
+
+npm warn config ignoring workspace config at /opt/bench/run/pilot-a-wasp-1/verify/.wasp/out/server/.npmrc
+
+> @wasp.sh/generated-server@0.0.0 db-migrate-prod
+> prisma migrate deploy --schema=../db/schema.prisma
+
+Prisma schema loaded from ../db/schema.prisma
+Datasource "db": PostgreSQL database "v_pilot_a_wasp_1", schema "public" at "localhost:5432"
+
+3 migrations found in prisma/migrations
+
+
+No pending migrations to apply.
+npm warn config ignoring workspace config at /opt/bench/run/pilot-a-wasp-1/verify/.wasp/out/server/.npmrc
+
+> @wasp.sh/generated-server@0.0.0 start
+> node --enable-source-maps -r dotenv/config bundle/server.js
+
+🚀 "Email and password" auth initialized
+Server listening on port 3251

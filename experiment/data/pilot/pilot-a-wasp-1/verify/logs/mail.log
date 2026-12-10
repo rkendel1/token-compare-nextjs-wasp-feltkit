@@ -1,0 +1,24 @@
+=== 2026-12-10T18:33:55.766178Z to=alicepilot-a-wasp-1-suite1@example.test
+From: SaaS App <hello@example.com>
+To: alicepilot-a-wasp-1-suite1@example.test
+Subject: Reset your password
+Message-ID: <7e767fb3-b910-7d50-0ef5-060512e7e1d7@example.com>
+Date: Thu, 10 Dec 2026 18:33:55 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="--_NmP-1317fb77730c420f-Part_1"
+
+----_NmP-1317fb77730c420f-Part_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Click the link below to reset your password: http://localhost:3000/password-reset?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFsaWNlcGlsb3QtYS13YXNwLTEtc3VpdGUxQGV4YW1wbGUudGVzdCIsImV4cCI6MTc5NjkyOTQzNX0.Ysvm3fvLXHxnnwNiLQM8P42yPEvi8jYi29GFvmS8g9E
+----_NmP-1317fb77730c420f-Part_1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+
+        <p>Click the link below to reset your password</p>
+        <a href="http://localhost:3000/password-reset?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFsaWNlcGlsb3QtYS13YXNwLTEtc3VpdGUxQGV4YW1wbGUudGVzdCIsImV4cCI6MTc5NjkyOTQzNX0.Ysvm3fvLXHxnnwNiLQM8P42yPEvi8jYi29GFvmS8g9E">Reset password</a>
+    
+----_NmP-1317fb77730c420f-Part_1--

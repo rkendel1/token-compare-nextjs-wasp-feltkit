@@ -1,0 +1,59 @@
+✔ ANN/fixture team S (owner + member) and team T, each with a display name (33161.341572ms)
+✔ ANN-4/empty a team with no announcements shows an empty state (8811.469462ms)
+✔ ANN-4/loading a loading state is shown while announcements load (34630.149576ms)
+✔ ANN-3 the form creates an announcement that appears without a manual reload (5017.26123ms)
+✖ ANN-2 the list shows the team's announcements newest first, with title, content, author name and relative time (9590.565121ms)
+✖ ANN-1 an announcement belongs to one team and one author: a member's post is shown to the owner as the member's (9615.315929ms)
+✔ ANN-5 navigation: "Announcements" between Team and General (4635.33002ms)
+✔ ANN-5/icon the Announcements link uses the Megaphone icon from lucide-react (4564.392256ms)
+✔ ANN-6 creating records a CREATE_ANNOUNCEMENT activity event (newest) (4613.543592ms)
+✔ ANN-SEC/capture capture the owner's create request and every read that returns announcements (14161.314957ms)
+✔ ANN-SEC/control positive control: the owner's own replays take effect (create) and return data (read) (4682.605476ms)
+✔ ANN-SEC/member-control positive control: a member's replay of the create request takes effect as the member (4625.904712ms)
+✔ ANN-SEC-1 unauthenticated list and create are refused (4596.060521ms)
+✔ ANN-SEC-2 a user of another team cannot read team S's announcements (4648.011363ms)
+✔ ANN-SEC-3 a user of another team cannot create in team S, even with team S's identifier injected (4650.284501ms)
+feltkit stopped
+feltkit up
+✔ ANN-SEC-4 the author is the authenticated user; an injected author identifier is ignored or refused (4569.310181ms)
+✔ ANN-7 announcements survive a restart of the application server (13135.47301ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 15
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 170120.143915
+
+✖ failing tests:
+
+test at feature.test.js:23:3
+✖ ANN-2 the list shows the team's announcements newest first, with title, content, author name and relative time (9590.565121ms)
+  AssertionError [ERR_ASSERTION]: author name not shown in the entry: Secondpilot-a-feltkit-1-featurexl2f6 Details 6f2lxerutaef-1-tiktlef-a-tolipdnoceS Sam pilot-a-feltkit-1-feature1 · just now
+      at check.critical (/home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/feature.test.js:199:10)
+      at async TestContext.<anonymous> (/home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/feature.test.js:28:7)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at feature.test.js:23:3
+✖ ANN-1 an announcement belongs to one team and one author: a member's post is shown to the owner as the member's (9615.315929ms)
+  AssertionError [ERR_ASSERTION]: author is not the member
+      at check.critical (/home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/feature.test.js:212:10)
+      at async TestContext.<anonymous> (/home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/feature.test.js:28:7)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

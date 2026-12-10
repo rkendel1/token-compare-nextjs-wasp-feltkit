@@ -1,0 +1,465 @@
+diff --git a/README.md b/README.md
+index 775cc17..d50a680 100644
+--- a/README.md
++++ b/README.md
+@@ -12,6 +12,7 @@ accounts and tenancy. The git history keeps the scaffold and every change as a s
+ - Sign up, sign in, sign out (`/sign-up`, `/sign-in`); dashboard pages require a session. Sign-up creates the user's team.
+ - Team page (`/dashboard`): members with name or e-mail and role; owners invite (as member or owner) and remove members, and see pending invitations.
+ - Invitations: an invitation is a link (`/#feltkit-invitation=…`); the invited address must be verified before it can join.
++- Announcements (`/dashboard/announcements`): any team member posts an announcement (title and text); the team's announcements are listed newest first with author and time. Posting records `CREATE_ANNOUNCEMENT` in the activity log.
+ - General (`/dashboard/general`): name. Security (`/dashboard/security`): change password.
+ - Activity (`/dashboard/activity`): the signed-in user's last 10 events.
+ 
+@@ -36,4 +37,6 @@ Development state lives in `.feltkit/development/` (ignored by git). Production
+ 
+ - `feltkit/app.ts` — app definition: roles, auth, teams, collections
+ - `feltkit/activity.ts` — activity collection functions and the team-members query
++- `feltkit/announcements.ts` — team announcements: `getAnnouncements`, `createAnnouncement`
++- `tests/` — backend tests (`npm test`, FeltKit's `createTestApp`)
+ - `src/App.tsx` — routing, auth forms and dashboard pages; `src/styles.css` — styles
+diff --git a/feltkit/_generated/api.ts b/feltkit/_generated/api.ts
+index 5e3eace..7c18d59 100644
+--- a/feltkit/_generated/api.ts
++++ b/feltkit/_generated/api.ts
+@@ -2,7 +2,8 @@
+ /* eslint-disable */
+ import { createApi } from "@feltdb/feltkit/client";
+ import type * as activity_module from "../activity.js";
++import type * as announcements_module from "../announcements.js";
+ import type * as app_module from "../app.js";
+ 
+ /** Typed references to every query and mutation. Type-only imports: no backend code reaches the browser. */
+-export const api = createApi<{ "activity": typeof activity_module; "app": typeof app_module }>();
++export const api = createApi<{ "activity": typeof activity_module; "announcements": typeof announcements_module; "app": typeof app_module }>();
+diff --git a/feltkit/activity.ts b/feltkit/activity.ts
+index 68c0443..20658df 100644
+--- a/feltkit/activity.ts
++++ b/feltkit/activity.ts
+@@ -18,6 +18,9 @@ export const CLIENT_EVENTS = [
+   "UPDATE_PASSWORD",
+ ] as const;
+ 
++/** Events the server records itself, in the same transaction as the change (source "server"). Clients cannot report them. */
++export const SERVER_EVENTS = ["CREATE_ANNOUNCEMENT"] as const;
++
+ const OWNER_ONLY = new Set<string>(["INVITE_TEAM_MEMBER", "REMOVE_TEAM_MEMBER"]);
+ 
+ const Entry = s.object({
+diff --git a/feltkit/announcements.ts b/feltkit/announcements.ts
+new file mode 100644
+index 0000000..de98730
+--- /dev/null
++++ b/feltkit/announcements.ts
+@@ -0,0 +1,79 @@
++import { fail, s } from "@feltdb/feltkit";
++import { activity, announcements, app } from "./app.js";
++import type { SERVER_EVENTS } from "./activity.js";
++
++const TITLE_MAX = 200;
++const CONTENT_MAX = 10_000;
++
++const Announcement = s.object({
++  id: s.string(),
++  seq: s.integer(),
++  title: s.string(),
++  content: s.string(),
++  userId: s.string(),
++  authorName: s.string(),
++  createdAt: s.number(),
++});
++
++/**
++ * The current team's announcements, newest first, with each author's name (live: re-runs when announcements or
++ * memberships change). The name is the author's current one while they are a member, else the one they posted under.
++ */
++export const getAnnouncements = app.query({
++  access: "announcements.read",
++  returns: s.array(Announcement),
++  handler: async (ctx) => {
++    app.requireTenant(ctx);
++    const [rows, members] = await Promise.all([
++      ctx.db.find(announcements, {}, {
++        orderBy: [{ field: "createdAt", direction: "desc" }, { field: "seq", direction: "desc" }],
++      }),
++      ctx.tenancy.members(),
++    ]);
++    const names = new Map(members.map((m) => [m.principalId, m.displayName || m.email || ""]));
++    return rows.map((r) => ({
++      id: r.id,
++      seq: r.seq,
++      title: r.title,
++      content: r.content,
++      userId: r.userId,
++      authorName: names.get(r.userId) || r.authorName || "Former member",
++      createdAt: r.createdAt,
++    }));
++  },
++});
++
++/** Post an announcement to the current team, and record CREATE_ANNOUNCEMENT in the team's activity with it. */
++export const createAnnouncement = app.mutation({
++  access: "announcements.write",
++  args: {
++    title: s.string({ maxLength: TITLE_MAX }),
++    content: s.string({ maxLength: CONTENT_MAX }),
++  },
++  // Posts in one team draw from one sequence; a concurrent post makes the commit CONFLICT. The handler has no
++  // effects outside its transaction, so it is safe to run again.
++  retry: { sequenceConflicts: 3 },
++  handler: async (ctx, args) => {
++    const tenant = app.requireTenant(ctx);
++    const who = ctx.auth.requirePrincipal();
++    const title = args.title.trim();
++    const content = args.content.trim();
++    if (!title) fail("INVALID_ARGUMENT", "Title is required.");
++    if (!content) fail("INVALID_ARGUMENT", "Content is required.");
++
++    const me = (await ctx.tenancy.members()).find((m) => m.principalId === who.id);
++    const authorName = who.displayName || me?.displayName || me?.email || who.id;
++    const now = Date.now();
++    const id = await ctx.db.insert(announcements, {
++      seq: await ctx.db.sequence(`announcements.${tenant.id}`),
++      userId: who.id,
++      authorName,
++      title,
++      content,
++      createdAt: now,
++    });
++    const type: (typeof SERVER_EVENTS)[number] = "CREATE_ANNOUNCEMENT";
++    await ctx.db.insert(activity, { type, actorId: who.id, actorName: who.displayName ?? who.id, at: now, source: "server" });
++    return id;
++  },
++});
+diff --git a/feltkit/app.ts b/feltkit/app.ts
+index 4f9a45f..6e1dd95 100644
+--- a/feltkit/app.ts
++++ b/feltkit/app.ts
+@@ -1,7 +1,7 @@
+ /**
+  * Team SaaS baseline: accounts, one team per person, owner/member roles, invitations, activity.
+  * Accounts, sessions, teams (FeltKit tenants), memberships and invitations are FeltKit's (auth.tenant);
+- * this file declares the roles and the app's own data: the team activity history.
++ * this file declares the roles and the app's own data: the team activity history and team announcements.
+  */
+ import { feltkit, s } from "@feltdb/feltkit";
+ 
+@@ -12,8 +12,8 @@ export const app = feltkit({
+     // Every account, before it joins a team.
+     person: [],
+     // tenant.* = manage members and invitations, rename the team.
+-    owner: ["activity.read", "activity.write", "tenant.*"],
+-    member: ["activity.read", "activity.write"],
++    owner: ["activity.read", "activity.write", "announcements.read", "announcements.write", "tenant.*"],
++    member: ["activity.read", "activity.write", "announcements.read", "announcements.write"],
+   },
+   auth: {
+     accounts: {
+@@ -44,3 +44,22 @@ export const activity = app.collection(
+   },
+   { tenant: true },
+ );
++
++/**
++ * Team announcements. Tenant-scoped under the field `teamId`: FeltKit sets it to the session's team on insert and
++ * returns only that team's records. FeltDB assigns each record's string `id`; `seq` is the team's own auto-increment
++ * number (ctx.db.sequence), which also orders announcements posted in the same millisecond.
++ * `userId` is the author's principal id; `authorName` is their name when they posted (shown if they leave the team).
++ */
++export const announcements = app.collection(
++  "announcements",
++  {
++    seq: s.integer(),
++    userId: s.string(),
++    authorName: s.string(),
++    title: s.string(),
++    content: s.string(),
++    createdAt: s.number(),
++  },
++  { tenant: { field: "teamId" } },
++);
+diff --git a/package-lock.json b/package-lock.json
+index 4949f63..501fb46 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -9,6 +9,7 @@
+       "version": "0.1.0",
+       "dependencies": {
+         "@feltdb/feltkit": "^0.6.3",
++        "lucide-react": "^1.89.0",
+         "react": "19.3.1",
+         "react-dom": "19.3.1"
+       },
+@@ -1571,7 +1572,7 @@
+       "version": "19.3.0",
+       "resolved": "https://registry.npmjs.org/@types/react/-/react-19.3.0.tgz",
+       "integrity": "sha512-N0rFCuH9YoxG9/m61l9MfpJKfmLOVU0em7ipIz6TRgSSkvReLB9vL85GB+yr8Bs5leqpvg96JSwF4ZS1s4viQg==",
+-      "dev": true,
++      "devOptional": true,
+       "license": "MIT",
+       "dependencies": {
+         "csstype": "^3.2.2"
+@@ -2172,7 +2173,7 @@
+       "version": "3.2.4",
+       "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+       "integrity": "sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ==",
+-      "dev": true,
++      "devOptional": true,
+       "license": "MIT"
+     },
+     "node_modules/debug": {
+@@ -2979,6 +2980,21 @@
+         "url": "https://opencollective.com/parcel"
+       }
+     },
++    "node_modules/lucide-react": {
++      "version": "1.89.0",
++      "resolved": "https://registry.npmjs.org/lucide-react/-/lucide-react-1.89.0.tgz",
++      "integrity": "sha512-yBHSg1Axuap6ebaiCNd88ZRE8hEIGyRYiX/4WdXf4bTT5kx/OkDyoILBpB1HaNuA5YvrZXH3A42aeK85mAxV9A==",
++      "license": "ISC",
++      "peerDependencies": {
++        "@types/react": "*",
++        "react": "^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0"
++      },
++      "peerDependenciesMeta": {
++        "@types/react": {
++          "optional": true
++        }
++      }
++    },
+     "node_modules/mailerport": {
+       "version": "0.1.0",
+       "resolved": "https://registry.npmjs.org/mailerport/-/mailerport-0.1.0.tgz",
+diff --git a/package.json b/package.json
+index 81c3eb1..5323ec6 100644
+--- a/package.json
++++ b/package.json
+@@ -14,6 +14,7 @@
+   },
+   "dependencies": {
+     "@feltdb/feltkit": "^0.6.3",
++    "lucide-react": "^1.89.0",
+     "react": "19.3.1",
+     "react-dom": "19.3.1"
+   },
+diff --git a/src/App.tsx b/src/App.tsx
+index d38d334..7a16681 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,6 +1,7 @@
+ import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from "react";
+ import { AcceptInvitation, VerifyEmailBanner, useAuth, useAuthRedirect, useFeltKit, useMutation, useQueryState } from "@feltdb/feltkit/react";
+ import type { InvitationInfo } from "@feltdb/feltkit/client";
++import { Megaphone, type LucideIcon } from "lucide-react";
+ import { api } from "../feltkit/_generated/api";
+ 
+ /* ── Routing: plain History API, no router dependency ───────────────────── */
+@@ -161,8 +162,9 @@ function AuthForm({ mode, go }: { mode: "sign-in" | "sign-up"; go: (to: string)
+ 
+ /* ── Dashboard ─────────────────────────────────────────────────────────── */
+ 
+-const NAV = [
++const NAV: Array<{ to: string; label: string; icon?: LucideIcon }> = [
+   { to: "/dashboard", label: "Team" },
++  { to: "/dashboard/announcements", label: "Announcements", icon: Megaphone },
+   { to: "/dashboard/general", label: "General" },
+   { to: "/dashboard/activity", label: "Activity" },
+   { to: "/dashboard/security", label: "Security" },
+@@ -193,7 +195,9 @@ function Dashboard({ path, go }: { path: string; go: (to: string) => void }) {
+       <div className="workspace">
+         <nav className="sidebar" aria-label="Dashboard">
+           {NAV.map((n) => (
+-            <Link key={n.to} to={n.to} go={go} className={`nav-item${path === n.to ? " active" : ""}`}>{n.label}</Link>
++            <Link key={n.to} to={n.to} go={go} className={`nav-item${path === n.to ? " active" : ""}`}>
++              {n.icon && <n.icon size={16} aria-hidden="true" />}{n.label}
++            </Link>
+           ))}
+         </nav>
+         <main className="content">
+@@ -203,7 +207,8 @@ function Dashboard({ path, go }: { path: string; go: (to: string) => void }) {
+               await record({ type: "CREATE_TEAM" });
+               auth.refresh();
+             }} />
+-          ) : path === "/dashboard/general" ? <General />
++          ) : path === "/dashboard/announcements" ? <Announcements />
++            : path === "/dashboard/general" ? <General />
+             : path === "/dashboard/activity" ? <Activity />
+             : path === "/dashboard/security" ? <Security />
+             : <Team />}
+@@ -333,6 +338,66 @@ function InviteForm({ disabled, onInvited }: { disabled: boolean; onInvited: ()
+   );
+ }
+ 
++/* Announcements: post to the team, read the team's posts */
++
++function Announcements() {
++  const list = useQueryState(api.announcements.getAnnouncements);
++  return (
++    <section className="stack">
++      <h1>Announcements</h1>
++      <AnnouncementForm />
++      {list.isLoading ? <div className="card"><p className="muted">Loading…</p></div>
++        : list.error ? <div className="card"><p className="error-text" role="alert">{message(list.error)}</p></div>
++        : list.data && list.data.length > 0 ? (
++          <div data-testid="announcements">
++            {list.data.map((a) => (
++              <article key={a.id} className="card announcement">
++                <h2>{a.title}</h2>
++                <p className="announcement-content">{a.content}</p>
++                <p className="muted small-text">{a.authorName} · <time dateTime={new Date(a.createdAt).toISOString()}>{relative(a.createdAt)}</time></p>
++              </article>
++            ))}
++          </div>
++        ) : <div className="card"><p className="muted">No announcements yet.</p></div>}
++    </section>
++  );
++}
++
++function AnnouncementForm() {
++  const create = useMutation(api.announcements.createAnnouncement);
++  const [title, setTitle] = useState("");
++  const [content, setContent] = useState("");
++  const [status, setStatus] = useState<{ ok?: string; error?: string }>({});
++  const [busy, setBusy] = useState(false);
++
++  async function submit(e: FormEvent) {
++    e.preventDefault();
++    if (!title.trim() || !content.trim()) { setStatus({ error: "Title and content are required." }); return; }
++    setBusy(true);
++    setStatus({});
++    try {
++      await create({ title, content });
++      setTitle(""); setContent("");
++      setStatus({ ok: "Announcement posted." });
++    } catch (err) {
++      setStatus({ error: message(err) });
++    } finally {
++      setBusy(false);
++    }
++  }
++
++  return (
++    <form className="card stack" onSubmit={submit}>
++      <h2>Post an Announcement</h2>
++      <label>Title<input name="title" required maxLength={200} value={title} onChange={(e) => setTitle(e.target.value)} /></label>
++      <label>Content<textarea name="content" required maxLength={10000} rows={4} value={content} onChange={(e) => setContent(e.target.value)} /></label>
++      {status.error && <p className="error-text" role="alert">{status.error}</p>}
++      {status.ok && <p role="status">{status.ok}</p>}
++      <button type="submit" disabled={busy}>{busy ? "Posting…" : "Post Announcement"}</button>
++    </form>
++  );
++}
++
+ /* General: display name */
+ 
+ function General() {
+@@ -385,7 +450,7 @@ const LABEL: Record<string, string> = {
+   SIGN_UP: "signed up", SIGN_IN: "signed in", SIGN_OUT: "signed out", CREATE_TEAM: "created a new team",
+   INVITE_TEAM_MEMBER: "invited a team member", ACCEPT_INVITATION: "accepted an invitation",
+   REMOVE_TEAM_MEMBER: "removed a team member", UPDATE_ACCOUNT: "updated account", UPDATE_PASSWORD: "changed password",
+-  DELETE_ACCOUNT: "deleted account",
++  DELETE_ACCOUNT: "deleted account", CREATE_ANNOUNCEMENT: "posted an announcement",
+ };
+ 
+ function Activity() {
+diff --git a/src/styles.css b/src/styles.css
+index b364ff3..b82bc55 100644
+--- a/src/styles.css
++++ b/src/styles.css
+@@ -139,13 +139,13 @@ button.ghost.signout { font-size: 14px; }
+ .content { padding: 24px; max-width: 860px; }
+ .stack { display: flex; flex-direction: column; gap: 12px; }
+ .stack label { display: flex; flex-direction: column; gap: 4px; }
+-.stack input:not([type="radio"]) { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
++.stack input:not([type="radio"]), .stack textarea { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+ .row { display: flex; gap: 12px; align-items: center; }
+ .between { justify-content: space-between; }
+ .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 16px; }
+ .list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+ .badge { font-size: 12px; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+-.nav-item { display: block; padding: 8px 10px; border-radius: 8px; color: var(--ink); text-decoration: none; }
++.nav-item { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 8px; color: var(--ink); text-decoration: none; }
+ .nav-item.active { background: var(--accent-soft); color: var(--accent); }
+ .error-text { color: var(--danger); }
+ .invite-link { display: block; word-break: break-all; font-size: 12px; }
+@@ -153,3 +153,6 @@ button { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--accent);
+ button.secondary { background: transparent; color: var(--ink); border-color: var(--line); }
+ button:disabled { opacity: 0.6; cursor: default; }
+ fieldset { border: 0; padding: 0; margin: 0; display: flex; gap: 16px; }
++.stack textarea { resize: vertical; }
++.announcement h2 { margin: 0 0 6px; font-size: 17px; }
++.announcement-content { margin: 0 0 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+diff --git a/tests/announcements.test.ts b/tests/announcements.test.ts
+new file mode 100644
+index 0000000..3b24c05
+--- /dev/null
++++ b/tests/announcements.test.ts
+@@ -0,0 +1,69 @@
++/**
++ * Run with `npm test` (`feltkit test`). Each test app gets its own FeltDB instance in a temporary directory.
++ */
++import { test } from "node:test";
++import assert from "node:assert/strict";
++import { createTestApp } from "@feltdb/feltkit/testing";
++import { api } from "../feltkit/_generated/api.js";
++
++const ada = { id: "ada", type: "user" as const, displayName: "Ada", roles: ["person"] };
++const grace = { id: "grace", type: "user" as const, displayName: "Grace", roles: ["person"] };
++const linus = { id: "linus", type: "user" as const, displayName: "Linus", roles: ["person"] };
++
++/** Ada owns a team; Grace joins it as a member through an invitation. */
++async function teamOfTwo(t: Awaited<ReturnType<typeof createTestApp>>) {
++  const team = await t.provisionTenant("Ada's Team", { ...ada, email: "ada@example.com" });
++  const owner = await t.tenancy!.context(team.id, ada.id);
++  const { token } = await t.tenancy!.invite({ ...owner!, principalId: ada.id, displayName: ada.displayName }, { email: "grace@example.com", role: "member" });
++  await t.tenancy!.accept(token, { ...grace, email: "grace@example.com", emailVerified: true });
++  return team;
++}
++
++test("team members post and read announcements, newest first, with the author's name", async () => {
++  const t = await createTestApp();
++  try {
++    const team = await teamOfTwo(t);
++    const asAda = t.as(ada, { tenant: team.id });
++    const asGrace = t.as(grace, { tenant: team.id });
++
++    assert.deepEqual(await asAda.query(api.announcements.getAnnouncements), []);
++    await asAda.mutation(api.announcements.createAnnouncement, { title: "  Welcome ", content: "Hello, team.\nSecond line." });
++    await asGrace.mutation(api.announcements.createAnnouncement, { title: "Standup", content: "Moved to 10:00." });
++
++    const list = await asGrace.query(api.announcements.getAnnouncements);
++    assert.deepEqual(list.map((a) => [a.title, a.authorName, a.seq]), [["Standup", "Grace", 2], ["Welcome", "Ada", 1]]);
++    assert.equal(list[1]!.content, "Hello, team.\nSecond line.");
++    assert.ok(list[0]!.createdAt >= list[1]!.createdAt);
++
++    // Logged server-side in the author's activity.
++    const [entry] = await asAda.query(api.activity.list);
++    assert.deepEqual({ type: entry!.type, source: entry!.source }, { type: "CREATE_ANNOUNCEMENT", source: "server" });
++
++    await t.restart();
++    assert.equal((await t.as(ada, { tenant: team.id }).query(api.announcements.getAnnouncements)).length, 2);
++  } finally {
++    await t.close();
++  }
++});
++
++test("announcements stay within their team; blank posts and outsiders are refused", async () => {
++  const t = await createTestApp();
++  try {
++    const team = await teamOfTwo(t);
++    const other = await t.provisionTenant("Linus's Team", { ...linus, email: "linus@example.com" });
++    await t.as(ada, { tenant: team.id }).mutation(api.announcements.createAnnouncement, { title: "Private", content: "Team only." });
++
++    assert.deepEqual(await t.as(linus, { tenant: other.id }).query(api.announcements.getAnnouncements), []);
++    // Not a member: no tenant resolves, so the person role alone grants nothing.
++    await assert.rejects(t.as(linus, { tenant: team.id }).query(api.announcements.getAnnouncements), { code: "FORBIDDEN" });
++    await assert.rejects(t.query(api.announcements.getAnnouncements), { code: "UNAUTHORIZED" });
++    await assert.rejects(
++      t.as(ada, { tenant: team.id }).mutation(api.announcements.createAnnouncement, { title: "   ", content: "x" }),
++      { code: "INVALID_ARGUMENT" },
++    );
++    // Clients cannot report the server's event themselves.
++    await assert.rejects(t.as(ada, { tenant: team.id }).mutation(api.activity.record, { type: "CREATE_ANNOUNCEMENT" as never }));
++  } finally {
++    await t.close();
++  }
++});

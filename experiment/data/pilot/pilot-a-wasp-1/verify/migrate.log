@@ -1,0 +1,114 @@
+[33m
+? --- Compiling wasp project... --------------------------------------------------
+[0m
+
+[33m[[0m  [33mWasp[0m  [33m][0m Starting npm install
+[33m[[0m  [33mWasp[0m  [33m][0m 
+[33m[[0m  [33mWasp[0m  [33m][0m up to date, audited 667 packages in 2s
+[33m[[0m  [33mWasp[0m  [33m][0m 
+[33m[[0m  [33mWasp[0m  [33m][0m 192 packages are looking for funding
+[33m[[0m  [33mWasp[0m  [33m][0m   run `npm fund` for details
+[33m[[0m  [33mWasp[0m  [33m][0m 
+[33m[[0m  [33mWasp[0m  [33m][0m 34 vulnerabilities (2 low, 7 moderate, 21 high, 4 critical)
+[33m[[0m  [33mWasp[0m  [33m][0m 
+[33m[[0m  [33mWasp[0m  [33m][0m To address issues that do not require attention, run:
+[33m[[0m  [33mWasp[0m  [33m][0m   npm audit fix
+[33m[[0m  [33mWasp[0m  [33m][0m 
+[33m[[0m  [33mWasp[0m  [33m][0m To address all issues (including breaking changes), run:
+[33m[[0m  [33mWasp[0m  [33m][0m   npm audit fix --force
+[33m[[0m  [33mWasp[0m  [33m][0m 
+[33m[[0m  [33mWasp[0m  [33m][0m Run `npm audit` for details.
+[33m[[0m  [33mWasp[0m [1m[31m![0m[33m][0m npm warn install-scripts 5 packages have install scripts not yet covered by allowScripts:
+[33m[[0m  [33mWasp[0m [1m[31m![0m[33m][0m npm warn install-scripts   @prisma/client@5.19.1 (postinstall: node scripts/postinstall.js)
+[33m[[0m  [33mWasp[0m [1m[31m![0m[33m][0m npm warn install-scripts   @prisma/engines@5.19.1 (postinstall: node scripts/postinstall.js)
+[33m[[0m  [33mWasp[0m [1m[31m![0m[33m][0m npm warn install-scripts   esbuild@0.27.3 (postinstall: node install.js)
+[33m[[0m  [33mWasp[0m [1m[31m![0m[33m][0m npm warn install-scripts   msw@2.12.10 (postinstall: node -e "import('./config/scripts/postinstall.js').catch(() => void 0)")
+[33m[[0m  [33mWasp[0m [1m[31m![0m[33m][0m npm warn install-scripts   prisma@5.19.1 (preinstall: node scripts/preinstall-entry.js)
+[33m[[0m  [33mWasp[0m [1m[31m![0m[33m][0m npm warn install-scripts
+[33m[[0m  [33mWasp[0m [1m[31m![0m[33m][0m npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.[33m
+? --- Successfully completed npm install. ----------------------------------------
+[0m
+[33m
+? --- Setting up database... -----------------------------------------------------
+[0m
+
+[34m[[0m   [34mDb[0m   [34m][0m [-] Removed tables
+[34m[[0m   [34mDb[0m   [34m][0m   - User
+[34m[[0m   [34mDb[0m   [34m][0m   - Team
+[34m[[0m   [34mDb[0m   [34m][0m   - TeamMember
+[34m[[0m   [34mDb[0m   [34m][0m   - ActivityLog
+[34m[[0m   [34mDb[0m   [34m][0m   - Invitation
+[34m[[0m   [34mDb[0m   [34m][0m   - Announcement
+[34m[[0m   [34mDb[0m   [34m][0m   - Auth
+[34m[[0m   [34mDb[0m   [34m][0m   - AuthIdentity
+[34m[[0m   [34mDb[0m   [34m][0m   - Session
+[34m[[0m   [34mDb[0m   [34m][0m 
+[34m[[0m   [34mDb[0m   [34m][0m [*] Changed the `ActivityLog` table
+[34m[[0m   [34mDb[0m   [34m][0m   [-] Removed foreign key on columns (teamId)
+[34m[[0m   [34mDb[0m   [34m][0m   [-] Removed foreign key on columns (userId)
+[34m[[0m   [34mDb[0m   [34m][0m 
+[34m[[0m   [34mDb[0m   [34m][0m [*] Changed the `Announcement` table
+[34m[[0m   [34mDb[0m   [34m][0m   [-] Removed foreign key on columns (teamId)
+[34m[[0m   [34mDb[0m   [34m][0m   [-] Removed foreign key on columns (userId)
+[34m[[0m   [34mDb[0m   [34m][0m 
+[34m[[0m   [34mDb[0m   [34m][0m [*] Changed the `Auth` table
+[34m[[0m   [34mDb[0m   [34m][0m   [-] Removed foreign key on columns (userId)
+[34m[[0m   [34mDb[0m   [34m][0m 
+[34m[[0m   [34mDb[0m   [34m][0m [*] Changed the `AuthIdentity` table
+[34m[[0m   [34mDb[0m   [34m][0m   [-] Removed foreign key on columns (authId)
+[34m[[0m   [34mDb[0m   [34m][0m 
+[34m[[0m   [34mDb[0m   [34m][0m [*] Changed the `Invitation` table
+[34m[[0m   [34mDb[0m   [34m][0m   [-] Removed foreign key on columns (teamId)
+[34m[[0m   [34mDb[0m   [34m][0m   [-] Removed foreign key on columns (invitedById)
+[34m[[0m   [34mDb[0m   [34m][0m 
+[34m[[0m   [34mDb[0m   [34m][0m [*] Changed the `Session` table
+[34m[[0m   [34mDb[0m   [34m][0m   [-] Removed foreign key on columns (userId)
+[34m[[0m   [34mDb[0m   [34m][0m 
+[34m[[0m   [34mDb[0m   [34m][0m [*] Changed the `TeamMember` table
+[34m[[0m   [34mDb[0m   [34m][0m   [-] Removed foreign key on columns (userId)
+[34m[[0m   [34mDb[0m   [34m][0m   [-] Removed foreign key on columns (teamId)
+[34m[[0m   [34mDb[0m   [34m][0m Environment variables loaded from .env
+[34m[[0m   [34mDb[0m   [34m][0m Prisma schema loaded from ../db/schema.prisma
+[34m[[0m   [34mDb[0m   [34m][0m 
+[34m[[0m   [34mDb[0m   [34m][0m ? Generated Prisma Client (v5.19.1) to ./../../../node_modules/@prisma/client in 104ms
+[34m[[0m   [34mDb[0m   [34m][0m [33m
+? --- Database successfully set up. ----------------------------------------------
+[0m
+[33m
+? --- Building SDK... ------------------------------------------------------------
+[0m
+
+[33m[[0m  [33mWasp[0m  [33m][0m > wasp@1.0.0 build
+[33m[[0m  [33mWasp[0m  [33m][0m > tsc && node ./scripts/copy-assets.js
+[33m[[0m  [33mWasp[0m  [33m][0m 
+[33m[[0m  [33mWasp[0m  [33m][0m [copy-assets] 9 copied, 0 skipped[33m
+? --- SDK built successfully. ----------------------------------------------------
+[0m
+[33m
+? --- Your wasp project has successfully compiled. -------------------------------
+[0m
+[35m
+
+? --- [Warning] Your wasp project reported following warnings during compilation: ---
+
+- Your Prisma schema does not match your database, please run `wasp db migrate-dev`.[0m
+Prisma schema loaded from .wasp/out/db/schema.prisma
+Datasource "db": PostgreSQL database "v_pilot_a_wasp_1", schema "public" at "localhost:5432"
+
+3 migrations found in prisma/migrations
+
+Applying migration `20260224172705_initial_schema`
+Applying migration `20261210150236_normalize_remove_stripe`
+Applying migration `20261210183007_add_announcements`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20260224172705_initial_schema/
+    └─ migration.sql
+  └─ 20261210150236_normalize_remove_stripe/
+    └─ migration.sql
+  └─ 20261210183007_add_announcements/
+    └─ migration.sql
+      
+All migrations have been successfully applied.

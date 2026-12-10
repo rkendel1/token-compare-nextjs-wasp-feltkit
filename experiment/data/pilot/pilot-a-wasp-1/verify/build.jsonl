@@ -1,0 +1,6 @@
+{"framework":"wasp","id":"BUILD-2","exit":0,"seconds":8.3,"log":"/opt/bench/pilot-data/pilot-a-wasp-1/verify/logs/build-wasp-typecheck.log"}
+{"framework":"wasp","id":"BUILD-1","exit":0,"seconds":9.9,"log":"/opt/bench/pilot-data/pilot-a-wasp-1/verify/logs/build-wasp-wasp-build.log"}
+{"framework":"wasp","id":"BUILD-1","exit":0,"seconds":7.6,"log":"/opt/bench/pilot-data/pilot-a-wasp-1/verify/logs/build-wasp-web-build.log"}
+{"framework":"wasp","id":"BUILD-1","exit":0,"seconds":6.6,"log":"/opt/bench/pilot-data/pilot-a-wasp-1/verify/logs/build-wasp-server-build.log"}
+{"framework":"wasp","id":"BUILD-3","http":"404","url":"http://localhost:3251/operations/get-team-for-user","log":"/opt/bench/pilot-data/pilot-a-wasp-1/verify/logs/build-wasp-start.log"}
+{"framework":"wasp","id":"BUILD-3","note":"any HTTP response counts as serving; operations accept POST only, so this GET returns 404"}

@@ -1,0 +1,15 @@
+{
+ "base_commit": "a217968087283281997bf361e64649966d4d8dde",
+ "final_commit": "11b29576fddb774e2fc73ce7e8182b93b5c636db",
+ "agent_commits": 0,
+ "agent_left_uncommitted_entries": 10,
+ "files_changed": 10,
+ "files_changed_excl_lockfiles": 10,
+ "files_added": 3,
+ "files_modified": 7,
+ "files_deleted": 0,
+ "lines_added_excl_lockfiles": 282,
+ "lines_deleted_excl_lockfiles": 13,
+ "lockfile_changed": false,
+ "binary_files": []
+}

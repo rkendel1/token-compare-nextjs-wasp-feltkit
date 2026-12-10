@@ -1,0 +1,8 @@
+[feltkit] Schema none → v1 applied (FeltDB now enforces it) 
+[feltkit] startup: storage 1ms, schema 91ms, markers 10ms, services 3ms, agent 13ms, reconcile 1ms 
+✓ teams serving http://localhost:3260  (--port)  environment: production
+  State local /opt/bench/run/pilot-a-feltkit-1/verify/.feltkit/production/state
+  Dashboard not served in production.
+
+SIGTERM received — shutting down…
+✓ Stopped cleanly. State is in place for next time.

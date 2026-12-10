@@ -1,0 +1,10 @@
+M	README.md
+M	main.wasp
+A	migrations/20261210183007_add_announcements/migration.sql
+M	schema.prisma
+A	src/components/ui/textarea.tsx
+M	src/dashboard/ActivityPage.tsx
+A	src/dashboard/AnnouncementsPage.tsx
+M	src/dashboard/DashboardLayout.tsx
+M	src/lib/utils.ts
+M	src/operations.ts

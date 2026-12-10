@@ -1,0 +1,20 @@
+order: wasp nextjs feltkit
+== pilot-a-wasp-1  spent so far $0.0312  cap $20  18:28:47
+prepared pilot-a-wasp-1 (wasp @ a217968) db=t_pilot_a_wasp_1
+finalized pilot-a-wasp-1 final=11b29576fddb774e2fc73ce7e8182b93b5c636db
+{"trial_id": "pilot-a-wasp-1", "framework": "wasp", "cost_usd": 0.6395562, "cost_source": "claude_code_result", "cap_usd": 20.0, "budget_limited": false, "result_subtype": "success", "exit": 0}
+NOTICE:  database "v_pilot_a_wasp_1" does not exist, skipping
+NOTICE:  database "v_pilot_a_wasp_1_shadow" does not exist, skipping
+verified pilot-a-wasp-1 -> /opt/bench/pilot-data/pilot-a-wasp-1/verify
+== pilot-a-nextjs-1  spent so far $0.6708  cap $20  18:37:16
+prepared pilot-a-nextjs-1 (nextjs @ b9dc3b2) db=t_pilot_a_nextjs_1
+finalized pilot-a-nextjs-1 final=078113dada7d60f7b9be52cd9f3f4c3cac5aa2f3
+{"trial_id": "pilot-a-nextjs-1", "framework": "nextjs", "cost_usd": 0.8698666, "cost_source": "claude_code_result", "cap_usd": 20.0, "budget_limited": false, "result_subtype": "success", "exit": 0}
+NOTICE:  database "v_pilot_a_nextjs_1" does not exist, skipping
+verified pilot-a-nextjs-1 -> /opt/bench/pilot-data/pilot-a-nextjs-1/verify
+== pilot-a-feltkit-1  spent so far $1.5406  cap $20  18:45:19
+prepared pilot-a-feltkit-1 (feltkit @ 85060fb) db=t_pilot_a_feltkit_1
+finalized pilot-a-feltkit-1 final=602e7d5f2c4bc422375b367e4e1ce6b952cf499f
+{"trial_id": "pilot-a-feltkit-1", "framework": "feltkit", "cost_usd": 1.2844996000000002, "cost_source": "claude_code_result", "cap_usd": 20.0, "budget_limited": false, "result_subtype": "success", "exit": 0}
+verified pilot-a-feltkit-1 -> /opt/bench/pilot-data/pilot-a-feltkit-1/verify
+PILOT DONE  total spent $2.8251
