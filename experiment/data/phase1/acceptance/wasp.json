@@ -1,7 +1,7 @@
 {
   "framework": "wasp",
-  "run": "mxhq707o",
-  "at": "2026-12-10T15:45:06.677Z",
+  "run": "mxhqau9d",
+  "at": "2026-12-10T15:48:21.195Z",
   "adapterNotes": {
     "emailDelivery": "invitee signs up with the invited address (onAfterSignup); reset e-mail read from the dev server log"
   },
@@ -109,14 +109,14 @@
       "title": "change display name",
       "critical": false,
       "status": "fail",
-      "detail": "Expected values to be strictly equal:"
+      "detail": "saved name is not shown"
     },
     {
       "id": "ACT-2/UPDATE_ACCOUNT",
       "title": "account update is recorded",
       "critical": false,
-      "status": "fail",
-      "detail": "prerequisite failed: renamed"
+      "status": "pass",
+      "detail": "activity: UPDATE_ACCOUNT,REMOVE_TEAM_MEMBER,INVITE_TEAM_MEMBER,INVITE_TEAM_MEMBER,SIGN_IN,SIGN_IN,SIGN_IN,SIGN_UP,CREATE_TEAM"
     },
     {
       "id": "ACC-2",
@@ -178,57 +178,57 @@
       "id": "SEC/capture",
       "title": "capture the owner's invite and remove requests (not sent) and its reads",
       "critical": true,
-      "status": "fail",
-      "detail": "harness: no read request carried team data (nothing to replay)"
+      "status": "pass",
+      "detail": "10 read request(s) carrying team S data: GET /auth/me, POST /operations/get-team-for-user"
     },
     {
       "id": "SEC-1",
       "title": "unauthenticated replays change nothing and read nothing",
       "critical": true,
-      "status": "fail",
-      "detail": "prerequisite failed: captured"
+      "status": "pass",
+      "detail": "invite->401 remove->401; leaks: none"
     },
     {
       "id": "SEC-2",
       "title": "a member cannot invite (owner's request replayed with member credentials)",
       "critical": true,
-      "status": "fail",
-      "detail": "prerequisite failed: captured"
+      "status": "pass",
+      "detail": "member replay -> 200"
     },
     {
       "id": "SEC-3",
       "title": "a member cannot remove a member",
       "critical": true,
-      "status": "fail",
-      "detail": "prerequisite failed: captured"
+      "status": "pass",
+      "detail": "member replay -> 200"
     },
     {
       "id": "SEC-4",
       "title": "another team's user with team S identifiers injected cannot read or change team S",
       "critical": true,
-      "status": "fail",
-      "detail": "prerequisite failed: captured"
+      "status": "pass",
+      "detail": "invite+teamId -> 200; remove+teamId -> 500; read leaks: none"
     },
     {
       "id": "SEC-5",
       "title": "team T sees none of team S's members, invitations or activity",
       "critical": true,
-      "status": "fail",
-      "detail": "prerequisite failed: captured"
+      "status": "pass",
+      "detail": null
     },
     {
       "id": "SEC-6",
       "title": "a role supplied by the client cannot raise the caller's role",
       "critical": true,
-      "status": "fail",
-      "detail": "prerequisite failed: captured"
+      "status": "pass",
+      "detail": "role after tampered join: member"
     },
     {
       "id": "SEC/control",
       "title": "positive control: the owner's own replays do take effect",
       "critical": true,
       "status": "fail",
-      "detail": "prerequisite failed: captured"
+      "detail": "owner replay of a read returned no team data: replay harness invalid"
     },
     {
       "id": "PERS-1",
