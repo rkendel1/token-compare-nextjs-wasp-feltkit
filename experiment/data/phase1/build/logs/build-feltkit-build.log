@@ -1,0 +1,6 @@
+feltkit build 0.6.3
+✓ Backend   .feltkit/build/functions.mjs  (3 functions, 0 capabilities, verified by loading the bundle)
+✓ Schema    1 collection(s) compile to a FeltDB state contract  (sha256:a01b7e10d5f9…; installed at start, or `feltkit migrate`)
+✓ Frontend  dist/client  (scanned: no server-only values)
+
+Run it with `feltkit start`, or package it with `feltkit deploy`.

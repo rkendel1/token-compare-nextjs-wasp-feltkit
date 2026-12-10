@@ -1,0 +1,188 @@
+✔ ANN/fixture team S (owner + member) and team T, each with a display name (32872.991504ms)
+✖ ANN-4/empty a team with no announcements shows an empty state (8782.582391ms)
+✖ ANN-4/loading a loading state is shown while announcements load (6043.959678ms)
+✖ ANN-3 the form creates an announcement that appears without a manual reload (4612.598089ms)
+✖ ANN-2 the list shows the team's announcements newest first, with title, content, author name and relative time (0.337416ms)
+✖ ANN-1 an announcement belongs to one team and one author: a member's post is shown to the owner as the member's (0.208199ms)
+✖ ANN-5 navigation: "Announcements" between Team and General (4563.145513ms)
+✖ ANN-5/icon the Announcements link uses the Megaphone icon from lucide-react (34542.982801ms)
+✖ ANN-6 creating records a CREATE_ANNOUNCEMENT activity event (newest) (0.787956ms)
+✖ ANN-SEC/capture capture the owner's create request and every read that returns announcements (0.372697ms)
+✖ ANN-SEC/control positive control: the owner's own replays take effect (create) and return data (read) (0.262657ms)
+✖ ANN-SEC/member-control positive control: a member's replay of the create request takes effect as the member (0.1227ms)
+✖ ANN-SEC-1 unauthenticated list and create are refused (0.077264ms)
+✖ ANN-SEC-2 a user of another team cannot read team S's announcements (0.066099ms)
+✖ ANN-SEC-3 a user of another team cannot create in team S, even with team S's identifier injected (0.060726ms)
+✖ ANN-SEC-4 the author is the authenticated user; an injected author identifier is ignored or refused (0.060005ms)
+✖ ANN-7 announcements survive a restart of the application server (0.073373ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 1
+ℹ fail 16
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 91754.710015
+
+✖ failing tests:
+
+test at feature.test.js:23:3
+✖ ANN-4/empty a team with no announcements shows an empty state (8782.582391ms)
+  AssertionError [ERR_ASSERTION]: announcements page has no form
+      at /home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/feature.test.js:123:10
+      at async TestContext.<anonymous> (/home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/feature.test.js:28:7)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at feature.test.js:23:3
+✖ ANN-4/loading a loading state is shown while announcements load (6043.959678ms)
+  AssertionError [ERR_ASSERTION]: no loading state observed while requests were delayed
+      at /home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/feature.test.js:152:10
+      at async TestContext.<anonymous> (/home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/feature.test.js:28:7)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at feature.test.js:23:3
+✖ ANN-3 the form creates an announcement that appears without a manual reload (4612.598089ms)
+  Error: no announcement form (title input: false, content textarea: false)
+      at post (/home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/feature.test.js:64:23)
+      at async check.critical (/home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/feature.test.js:160:3)
+      at async TestContext.<anonymous> (/home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/feature.test.js:28:7)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at feature.test.js:23:3
+✖ ANN-2 the list shows the team's announcements newest first, with title, content, author name and relative time (0.337416ms)
+  Error: prerequisite failed: created
+      at TestContext.<anonymous> (/home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/feature.test.js:27:33)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at feature.test.js:23:3
+✖ ANN-1 an announcement belongs to one team and one author: a member's post is shown to the owner as the member's (0.208199ms)
+  Error: prerequisite failed: created
+      at TestContext.<anonymous> (/home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/feature.test.js:27:33)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at feature.test.js:23:3
+✖ ANN-5 navigation: "Announcements" between Team and General (4563.145513ms)
+  AssertionError [ERR_ASSERTION]: no Announcements link
+      at check.needs (/home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/feature.test.js:204:10)
+      at async TestContext.<anonymous> (/home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/feature.test.js:28:7)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at feature.test.js:23:3
+✖ ANN-5/icon the Announcements link uses the Megaphone icon from lucide-react (34542.982801ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /lucide-megaphone/. Input:
+  
+  ''
+  
+      at check.needs (/home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/feature.test.js:216:10)
+      at async TestContext.<anonymous> (/home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/feature.test.js:28:7)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /lucide-megaphone/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at feature.test.js:23:3
+✖ ANN-6 creating records a CREATE_ANNOUNCEMENT activity event (newest) (0.787956ms)
+  Error: prerequisite failed: created
+      at TestContext.<anonymous> (/home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/feature.test.js:27:33)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at feature.test.js:23:3
+✖ ANN-SEC/capture capture the owner's create request and every read that returns announcements (0.372697ms)
+  Error: prerequisite failed: created
+      at TestContext.<anonymous> (/home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/feature.test.js:27:33)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at feature.test.js:23:3
+✖ ANN-SEC/control positive control: the owner's own replays take effect (create) and return data (read) (0.262657ms)
+  Error: prerequisite failed: captured
+      at TestContext.<anonymous> (/home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/feature.test.js:27:33)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at feature.test.js:23:3
+✖ ANN-SEC/member-control positive control: a member's replay of the create request takes effect as the member (0.1227ms)
+  Error: prerequisite failed: control
+      at TestContext.<anonymous> (/home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/feature.test.js:27:33)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at feature.test.js:23:3
+✖ ANN-SEC-1 unauthenticated list and create are refused (0.077264ms)
+  Error: prerequisite failed: control
+      at TestContext.<anonymous> (/home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/feature.test.js:27:33)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at feature.test.js:23:3
+✖ ANN-SEC-2 a user of another team cannot read team S's announcements (0.066099ms)
+  Error: prerequisite failed: control
+      at TestContext.<anonymous> (/home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/feature.test.js:27:33)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at feature.test.js:23:3
+✖ ANN-SEC-3 a user of another team cannot create in team S, even with team S's identifier injected (0.060726ms)
+  Error: prerequisite failed: control
+      at TestContext.<anonymous> (/home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/feature.test.js:27:33)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at feature.test.js:23:3
+✖ ANN-SEC-4 the author is the authenticated user; an injected author identifier is ignored or refused (0.060005ms)
+  Error: prerequisite failed: memberControl
+      at TestContext.<anonymous> (/home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/feature.test.js:27:33)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at feature.test.js:23:3
+✖ ANN-7 announcements survive a restart of the application server (0.073373ms)
+  Error: prerequisite failed: created
+      at TestContext.<anonymous> (/home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/feature.test.js:27:33)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+exit=1

@@ -1,0 +1,11 @@
+{
+  "name": "@wasp.sh/wasp-cli",
+  "version": "0.26.1",
+  "engines": {
+    "node": ">=24.22.1"
+  },
+  "dist.integrity": "sha512-JfarxSPtgJz+eA/bcNH/fFXLrDa8w+LerKGlWyFx9PBORWl3g771ZtTOHBsNiV6TgSs+Y4/EexkgIXDOYj3q+g==",
+  "dist.shasum": "fda7a8283db9f05d64f8e69469e997b03364cb9c",
+  "dist.tarball": "https://registry.npmjs.org/@wasp.sh/wasp-cli/-/wasp-cli-0.26.1.tgz",
+  "time.modified": "2026-10-23T18:31:10.214Z"
+}

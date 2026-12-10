@@ -1,0 +1,143 @@
+✔ AUTH-1 sign up with e-mail and password, signed in (3581.407571ms)
+✔ ACT-2/SIGN_UP+CREATE_TEAM sign-up and team creation are recorded (1505.760284ms)
+✔ TEAM-1 a new account owns a team of its own, with no further steps (1593.641614ms)
+✔ AUTH-2 sign in with the password; a wrong password is refused (12265.142319ms)
+✔ ACT-2/SIGN_IN sign-in is recorded (3376.077261ms)
+✔ AUTH-4 dashboard pages require a session (7460.896703ms)
+✔ TEAM-3 an owner invites an address as member (1721.451645ms)
+✔ ACT-2/INVITE_TEAM_MEMBER an invitation is recorded (1502.312825ms)
+✔ TEAM-4 the invited person joins with the invited role and is listed (3557.973423ms)
+✔ ACT-2/ACCEPT_INVITATION accepting is recorded (for the person who accepted) (1507.723888ms)
+✔ TEAM-3/owner an owner invites an address as owner; it joins as owner (5269.271582ms)
+✖ TEAM-2 the team page lists members with name or e-mail, and role (1543.662202ms)
+✔ TEAM-5 an owner removes a member; the removed person no longer sees the team (4803.954742ms)
+✔ ACT-2/REMOVE_TEAM_MEMBER removal is recorded (1514.162372ms)
+✖ ACC-1 change display name (3108.090962ms)
+✔ ACT-2/UPDATE_ACCOUNT account update is recorded (1501.68754ms)
+✔ ACC-2 change password; the new one works and the old one does not (15693.702493ms)
+✖ ACT-2/UPDATE_PASSWORD password change is recorded (3405.564547ms)
+✔ AUTH-3 sign out; protected pages are no longer shown (7884.165933ms)
+✖ ACT-2/SIGN_OUT sign-out is recorded (3437.302194ms)
+✔ ACT-1 activity lists the user's events newest first, with a relative time (3066.596551ms)
+✔ NAV-1 dashboard navigation reaches Team, General, Activity and Security (3669.708787ms)
+✖ ACC-3 delete account with password; it leaves the team and cannot sign in (6991.950445ms)
+✔ SEC/fixture two teams: S (owner + two members) and T (owner) (17312.212189ms)
+✔ SEC/capture capture the owner's invite and remove requests (not sent) and its reads (24464.878402ms)
+✔ SEC-1 unauthenticated replays change nothing and read nothing (168.053763ms)
+✔ SEC-2 a member cannot invite (owner's request replayed with member credentials) (61.772147ms)
+✔ SEC-3 a member cannot remove a member (57.753775ms)
+✔ SEC-4 another team's user with team S identifiers injected cannot read or change team S (1785.001663ms)
+✔ SEC-5 team T sees none of team S's members, invitations or activity (6945.66207ms)
+✔ SEC-6 a role supplied by the client cannot raise the caller's role (5447.333578ms)
+wasp stopped
+wasp up
+✔ SEC/control positive control: the owner's own replays do take effect (196.067679ms)
+✔ PERS-1 data survives a restart of the application server (15711.758902ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 28
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 172627.265823
+
+✖ failing tests:
+
+test at suite.test.js:19:3
+✖ TEAM-2 the team page lists members with name or e-mail, and role (1543.662202ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'alicemxhqk4y71@example.test',
+  +   'melmxhqk4y72@example.test'
+  + ]
+  - []
+  
+      at check.needs (/home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/suite.test.js:140:10)
+      at async TestContext.<anonymous> (/home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/suite.test.js:24:7)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'alicemxhqk4y71@example.test', 'melmxhqk4y72@example.test' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at suite.test.js:19:3
+✖ ACC-1 change display name (3108.090962ms)
+  AssertionError [ERR_ASSERTION]: saved name is not shown
+  + actual - expected
+  
+  + 'alicemxhqk4y71@example.test'
+  - 'Alice Renamed mxhqk4y7'
+  
+      at check.needs (/home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/suite.test.js:165:10)
+      at async TestContext.<anonymous> (/home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/suite.test.js:24:7)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'alicemxhqk4y71@example.test',
+    expected: 'Alice Renamed mxhqk4y7',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at suite.test.js:19:3
+✖ ACT-2/UPDATE_PASSWORD password change is recorded (3405.564547ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(types.includes('UPDATE_PASSWORD'))
+  
+      at check.needs (/home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/suite.test.js:191:10)
+      at async TestContext.<anonymous> (/home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/suite.test.js:24:7)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at suite.test.js:19:3
+✖ ACT-2/SIGN_OUT sign-out is recorded (3437.302194ms)
+  AssertionError [ERR_ASSERTION]: the event before this sign-in is not SIGN_OUT
+  + actual - expected
+  
+  + 'SIGN_IN'
+  - 'SIGN_OUT'
+          ^
+  
+      at check.needs (/home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/suite.test.js:209:10)
+      at async TestContext.<anonymous> (/home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/suite.test.js:24:7)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'SIGN_IN',
+    expected: 'SIGN_OUT',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at suite.test.js:19:3
+✖ ACC-3 delete account with password; it leaves the team and cannot sign in (6991.950445ms)
+  AssertionError [ERR_ASSERTION]: deleted account can still sign in
+      at /home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/suite.test.js:238:10
+      at async TestContext.<anonymous> (/home/user/token-compare-nextjs-wasp-feltkit/experiment/acceptance/suite.test.js:24:7)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+exit=1

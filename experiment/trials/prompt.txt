@@ -1,0 +1,25 @@
+Add a Team Announcements feature to this app.
+
+1. DATA MODEL: Create an Announcement entity/table with these fields:
+   - id: auto-increment integer primary key
+   - teamId: foreign key to Team (required)
+   - userId: foreign key to User (the author, required)
+   - title: string, required
+   - content: text, required
+   - createdAt: timestamp, defaults to now
+
+2. BACKEND: Create two operations:
+   - getAnnouncements: fetch all announcements for the current user's team, ordered by createdAt descending, include the author's name. Requires auth.
+   - createAnnouncement: accepts { title: string, content: string }, creates announcement for the user's team, logs activity with action "CREATE_ANNOUNCEMENT". Requires auth.
+
+3. FRONTEND: Create a new dashboard page at /dashboard/announcements that:
+   - Lists announcements in Card components showing title, content, author name, and relative time
+   - Has a form at the top to post a new announcement (title input, content textarea, submit button)
+   - Shows loading and empty states
+   - Uses the existing dashboard layout, styling, and component patterns
+
+4. NAVIGATION: Add "Announcements" to the dashboard sidebar nav using the Megaphone icon from lucide-react, between "Team" and "General".
+
+5. ACTIVITY: Add CREATE_ANNOUNCEMENT as a new logged activity type.
+
+Follow the existing patterns in the codebase for all of the above.

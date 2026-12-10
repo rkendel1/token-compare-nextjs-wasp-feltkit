@@ -1,0 +1,25 @@
+[33m
+? --- Compiling wasp project... --------------------------------------------------
+[0m
+[33m
+? --- Successfully completed npm install. ----------------------------------------
+[0m
+[33m
+? --- Setting up database... -----------------------------------------------------
+[0m
+[33m
+? --- Database successfully set up. ----------------------------------------------
+[0m
+[33m
+? --- Building SDK... ------------------------------------------------------------
+[0m
+
+[33m[[0m  [33mWasp[0m  [33m][0m > wasp@1.0.0 build
+[33m[[0m  [33mWasp[0m  [33m][0m > tsc && node ./scripts/copy-assets.js
+[33m[[0m  [33mWasp[0m  [33m][0m 
+[33m[[0m  [33mWasp[0m  [33m][0m [copy-assets] 0 copied, 9 skipped[33m
+? --- SDK built successfully. ----------------------------------------------------
+[0m
+[33m
+? --- Your wasp project has successfully compiled. -------------------------------
+[0m

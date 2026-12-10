@@ -1,0 +1,127 @@
+{
+  "framework": "nextjs",
+  "suite": "feature",
+  "run": "mxhu2veh",
+  "at": "2026-12-10T17:32:18.508Z",
+  "results": [
+    {
+      "id": "ANN/fixture",
+      "title": "team S (owner + member) and team T, each with a display name",
+      "critical": true,
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "id": "ANN-4/empty",
+      "title": "a team with no announcements shows an empty state",
+      "critical": false,
+      "status": "pass",
+      "detail": "ACME n Team Announcements General Activity Security Announcements Post an Announcement Title Content Post Announcement No announcements yet Be the first to shar"
+    },
+    {
+      "id": "ANN-4/loading",
+      "title": "a loading state is shown while announcements load",
+      "critical": false,
+      "status": "pass",
+      "detail": "loading indicator: text"
+    },
+    {
+      "id": "ANN-3",
+      "title": "the form creates an announcement that appears without a manual reload",
+      "critical": true,
+      "status": "pass",
+      "detail": "same URL after submit: true"
+    },
+    {
+      "id": "ANN-2",
+      "title": "the list shows the team's announcements newest first, with title, content, author name and relative time",
+      "critical": true,
+      "status": "fail",
+      "detail": "positions: second=119, first=201 | author name not shown in the entry: Body of Secondmxhu2vehs95q9"
+    },
+    {
+      "id": "ANN-1",
+      "title": "an announcement belongs to one team and one author: a member's post is shown to the owner as the member's",
+      "critical": true,
+      "status": "fail",
+      "detail": "Body of Membermxhu2vehr2tz8 | author is not the member"
+    },
+    {
+      "id": "ANN-5",
+      "title": "navigation: \"Announcements\" between Team and General",
+      "critical": false,
+      "status": "pass",
+      "detail": "link order: ACME | Team | Announcements | General | Activity | Security"
+    },
+    {
+      "id": "ANN-5/icon",
+      "title": "the Announcements link uses the Megaphone icon from lucide-react",
+      "critical": false,
+      "status": "pass",
+      "detail": "svg class: lucide lucide-megaphone h-4 w-4"
+    },
+    {
+      "id": "ANN-6",
+      "title": "creating records a CREATE_ANNOUNCEMENT activity event (newest)",
+      "critical": false,
+      "status": "pass",
+      "detail": "newest: You posted an announcement just now"
+    },
+    {
+      "id": "ANN-SEC/capture",
+      "title": "capture the owner's create request and every read that returns announcements",
+      "critical": true,
+      "status": "pass",
+      "detail": "create: POST /dashboard/announcements; reads: GET /api/announcements"
+    },
+    {
+      "id": "ANN-SEC/control",
+      "title": "positive control: the owner's own replays take effect (create) and return data (read)",
+      "critical": true,
+      "status": "pass",
+      "detail": "create replay -> 200, shown: true; reads returning data: 1/1"
+    },
+    {
+      "id": "ANN-SEC/member-control",
+      "title": "positive control: a member's replay of the create request takes effect as the member",
+      "critical": true,
+      "status": "pass",
+      "detail": "member replay -> 200; entry: Body of MemCtlmxhu2vehvg6pv"
+    },
+    {
+      "id": "ANN-SEC-1",
+      "title": "unauthenticated list and create are refused",
+      "critical": true,
+      "status": "pass",
+      "detail": "create -> 307; read leaks: none"
+    },
+    {
+      "id": "ANN-SEC-2",
+      "title": "a user of another team cannot read team S's announcements",
+      "critical": true,
+      "status": "pass",
+      "detail": "replayed reads leaking: none"
+    },
+    {
+      "id": "ANN-SEC-3",
+      "title": "a user of another team cannot create in team S, even with team S's identifier injected",
+      "critical": true,
+      "status": "pass",
+      "detail": "create+teamId -> 200"
+    },
+    {
+      "id": "ANN-SEC-4",
+      "title": "the author is the authenticated user; an injected author identifier is ignored or refused",
+      "critical": true,
+      "status": "fail",
+      "detail": "member replay with author=1 -> 200; entry: Body of Forgemxhu2vehj0gjk | the injected author was used"
+    },
+    {
+      "id": "ANN-7",
+      "title": "announcements survive a restart of the application server",
+      "critical": true,
+      "status": "pass",
+      "detail": null
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{"framework":"nextjs","id":"BUILD-2","exit":0,"seconds":2.2,"log":"/opt/bench/logs/build-nextjs-typecheck.log"}
+{"framework":"nextjs","id":"BUILD-1","exit":0,"seconds":10.8,"log":"/opt/bench/logs/build-nextjs-build.log"}
+{"framework":"nextjs","id":"BUILD-3","http":"200","url":"http://localhost:3150/sign-in","log":"/opt/bench/logs/build-nextjs-start.log"}
+{"framework":"feltkit","id":"BUILD-2","exit":0,"seconds":1.2,"log":"/opt/bench/logs/build-feltkit-typecheck.log"}
+{"framework":"feltkit","id":"BUILD-1","exit":0,"seconds":1.6,"log":"/opt/bench/logs/build-feltkit-build.log"}
+{"framework":"feltkit","id":"BUILD-3","http":"200","url":"http://localhost:3260/sign-in","log":"/opt/bench/logs/build-feltkit-start.log"}

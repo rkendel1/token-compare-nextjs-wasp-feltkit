@@ -1,0 +1,11 @@
+{
+  "name": "create-next-app",
+  "version": "16.5.1",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "dist.integrity": "sha512-szSqw0Rif899eTfO3Et5y2ghHyGhJ/cmFeYNaAAh4lvzRBeNjTgeQg+zZTXrOvuh/dlP5HpM6trz9A8T9opaUg==",
+  "dist.shasum": "436dae5f33e144f9279654eaa12b7b2c69b66773",
+  "dist.tarball": "https://registry.npmjs.org/create-next-app/-/create-next-app-16.5.1.tgz",
+  "time.modified": "2026-12-09T23:44:21.734Z"
+}

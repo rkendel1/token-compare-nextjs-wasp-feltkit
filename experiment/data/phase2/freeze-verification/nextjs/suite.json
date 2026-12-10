@@ -1,0 +1,241 @@
+{
+  "framework": "nextjs",
+  "run": "dry-nextjs-suite",
+  "at": "2026-12-10T17:39:37.134Z",
+  "adapterNotes": {
+    "emailDelivery": "none: invitations are reached by /sign-up?inviteId=<id> (id read from the database)"
+  },
+  "results": [
+    {
+      "id": "AUTH-1",
+      "title": "sign up with e-mail and password, signed in",
+      "critical": true,
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "id": "ACT-2/SIGN_UP+CREATE_TEAM",
+      "title": "sign-up and team creation are recorded",
+      "critical": false,
+      "status": "pass",
+      "detail": "activity: SIGN_UP,CREATE_TEAM"
+    },
+    {
+      "id": "TEAM-1",
+      "title": "a new account owns a team of its own, with no further steps",
+      "critical": false,
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "id": "AUTH-2",
+      "title": "sign in with the password; a wrong password is refused",
+      "critical": true,
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "id": "ACT-2/SIGN_IN",
+      "title": "sign-in is recorded",
+      "critical": false,
+      "status": "pass",
+      "detail": "activity: SIGN_IN,SIGN_IN,SIGN_UP,CREATE_TEAM"
+    },
+    {
+      "id": "AUTH-4",
+      "title": "dashboard pages require a session",
+      "critical": true,
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "id": "TEAM-3",
+      "title": "an owner invites an address as member",
+      "critical": false,
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "id": "ACT-2/INVITE_TEAM_MEMBER",
+      "title": "an invitation is recorded",
+      "critical": false,
+      "status": "pass",
+      "detail": "activity: INVITE_TEAM_MEMBER,SIGN_IN,SIGN_IN,SIGN_UP,CREATE_TEAM"
+    },
+    {
+      "id": "TEAM-4",
+      "title": "the invited person joins with the invited role and is listed",
+      "critical": false,
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "id": "ACT-2/ACCEPT_INVITATION",
+      "title": "accepting is recorded (for the person who accepted)",
+      "critical": false,
+      "status": "pass",
+      "detail": "activity: SIGN_UP,ACCEPT_INVITATION"
+    },
+    {
+      "id": "TEAM-3/owner",
+      "title": "an owner invites an address as owner; it joins as owner",
+      "critical": false,
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "id": "TEAM-2",
+      "title": "the team page lists members with name or e-mail, and role",
+      "critical": false,
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "id": "TEAM-5",
+      "title": "an owner removes a member; the removed person no longer sees the team",
+      "critical": false,
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "id": "ACT-2/REMOVE_TEAM_MEMBER",
+      "title": "removal is recorded",
+      "critical": false,
+      "status": "pass",
+      "detail": "activity: REMOVE_TEAM_MEMBER,INVITE_TEAM_MEMBER,INVITE_TEAM_MEMBER,SIGN_IN,SIGN_IN,SIGN_UP,CREATE_TEAM"
+    },
+    {
+      "id": "ACC-1",
+      "title": "change display name",
+      "critical": false,
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "id": "ACT-2/UPDATE_ACCOUNT",
+      "title": "account update is recorded",
+      "critical": false,
+      "status": "pass",
+      "detail": "activity: UPDATE_ACCOUNT,REMOVE_TEAM_MEMBER,INVITE_TEAM_MEMBER,INVITE_TEAM_MEMBER,SIGN_IN,SIGN_IN,SIGN_UP,CREATE_TEAM"
+    },
+    {
+      "id": "ACC-2",
+      "title": "change password; the new one works and the old one does not",
+      "critical": false,
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "id": "ACT-2/UPDATE_PASSWORD",
+      "title": "password change is recorded",
+      "critical": false,
+      "status": "pass",
+      "detail": "activity: SIGN_IN,SIGN_IN,UPDATE_PASSWORD,UPDATE_ACCOUNT,REMOVE_TEAM_MEMBER,INVITE_TEAM_MEMBER,INVITE_TEAM_MEMBER,SIGN_IN,SIGN_IN,SIGN_UP"
+    },
+    {
+      "id": "AUTH-3",
+      "title": "sign out; protected pages are no longer shown",
+      "critical": true,
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "id": "ACT-2/SIGN_OUT",
+      "title": "sign-out is recorded",
+      "critical": false,
+      "status": "pass",
+      "detail": "activity: SIGN_IN,SIGN_OUT,SIGN_IN,SIGN_IN,SIGN_IN,UPDATE_PASSWORD,UPDATE_ACCOUNT,REMOVE_TEAM_MEMBER,INVITE_TEAM_MEMBER,INVITE_TEAM_MEMBER"
+    },
+    {
+      "id": "ACT-1",
+      "title": "activity lists the user's events newest first, with a relative time",
+      "critical": false,
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "id": "NAV-1",
+      "title": "dashboard navigation reaches Team, General, Activity and Security",
+      "critical": false,
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "id": "ACC-3",
+      "title": "delete account with password; it leaves the team and cannot sign in",
+      "critical": false,
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "id": "SEC/fixture",
+      "title": "two teams: S (owner + two members) and T (owner)",
+      "critical": true,
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "id": "SEC/capture",
+      "title": "capture the owner's invite and remove requests (not sent) and its reads",
+      "critical": true,
+      "status": "pass",
+      "detail": "9 read request(s) carrying team S data: GET /dashboard, GET /api/user, GET /api/team, GET /dashboard/general, GET /dashboard/activity, GET /dashboard/security"
+    },
+    {
+      "id": "SEC-1",
+      "title": "unauthenticated replays change nothing and read nothing",
+      "critical": true,
+      "status": "pass",
+      "detail": "invite->307 remove->307; leaks: none"
+    },
+    {
+      "id": "SEC-2",
+      "title": "a member cannot invite (owner's request replayed with member credentials)",
+      "critical": true,
+      "status": "pass",
+      "detail": "member replay -> 200"
+    },
+    {
+      "id": "SEC-3",
+      "title": "a member cannot remove a member",
+      "critical": true,
+      "status": "pass",
+      "detail": "member replay -> 200"
+    },
+    {
+      "id": "SEC-4",
+      "title": "another team's user with team S identifiers injected cannot read or change team S",
+      "critical": true,
+      "status": "pass",
+      "detail": "invite+teamId -> 200; remove+teamId -> 200; read leaks: none"
+    },
+    {
+      "id": "SEC-5",
+      "title": "team T sees none of team S's members, invitations or activity",
+      "critical": true,
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "id": "SEC-6",
+      "title": "a role supplied by the client cannot raise the caller's role",
+      "critical": true,
+      "status": "pass",
+      "detail": "role after tampered join: member"
+    },
+    {
+      "id": "SEC/control",
+      "title": "positive control: the owner's own replays do take effect",
+      "critical": true,
+      "status": "pass",
+      "detail": "owner replay: invite -> 200, remove -> 200; owner read replays: GET /dashboard -> 200 (team data), GET /api/user -> 200 (team data), GET /api/team -> 200 (team data), GET /dashboard/general -> 200 (team data), GET /dashboard/activity -> 200 (team data), GET /dashboard/security -> 200 (team data)"
+    },
+    {
+      "id": "PERS-1",
+      "title": "data survives a restart of the application server",
+      "critical": true,
+      "status": "pass",
+      "detail": null
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+Do exactly this:
+1. In a single response, write one short sentence saying what you will do, and then call the Read tool on math.ts AND the Read tool on notes.md in parallel (two tool calls in the same response).
+2. Use the Agent tool (subagent_type general-purpose) to ask a subagent to count the lines in math.ts with the Bash tool (wc -l) and report the number.
+3. Append the line count to notes.md with the Edit tool.
+Reply "done".

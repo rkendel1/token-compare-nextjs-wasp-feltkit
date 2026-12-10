@@ -1,0 +1,120 @@
+{
+  "schema": "bench.trial-telemetry/1",
+  "run": {
+    "trial_id": "smoke-001",
+    "start": "2026-12-10T14:49:24.707Z",
+    "end": "2026-12-10T14:49:32.594Z",
+    "exit_status": 0,
+    "model": "claude-haiku-5-5",
+    "subagent_model": "claude-haiku-5-5",
+    "effort": "low",
+    "claude_code": "2.1.341 (Claude Code)",
+    "aid_dir": "",
+    "app_dir": "/opt/bench/run/smoke-001/app",
+    "prompt_sha256": "6641f1471aa0d498499378628f316624ea2f2f7a69bca6c1a6c83ac0ada81008"
+  },
+  "api_requests": {
+    "main": 4,
+    "subagents": 0
+  },
+  "transcript_lines_with_usage": 4,
+  "tokens": {
+    "main": {
+      "input": 8,
+      "output": 312,
+      "cache_read": 68587,
+      "cache_write_5m": 7229,
+      "cache_write_1h": 0
+    },
+    "subagents": {
+      "input": 0,
+      "output": 0,
+      "cache_read": 0,
+      "cache_write_5m": 0,
+      "cache_write_1h": 0
+    },
+    "combined": {
+      "input": 8,
+      "output": 312,
+      "cache_read": 68587,
+      "cache_write_5m": 7229,
+      "cache_write_1h": 0
+    },
+    "combined_total": 76136,
+    "generated_output": 312,
+    "context_reread_cache_read": 68587,
+    "new_context_written_to_cache": 7229,
+    "uncached_input": 8
+  },
+  "tokens_by_model": {
+    "claude-haiku-5-5": {
+      "input": 8,
+      "output": 312,
+      "cache_read": 68587,
+      "cache_write_5m": 7229,
+      "cache_write_1h": 0
+    }
+  },
+  "models_seen": [
+    "claude-haiku-5-5"
+  ],
+  "cost_usd": {
+    "computed_from_price_table": 0.001746,
+    "unpriced_models": [],
+    "claude_code_reported": 0.001746295
+  },
+  "tool_calls": {
+    "main": {
+      "Bash": 1,
+      "Edit": 1,
+      "Read": 1
+    },
+    "main_total": 3,
+    "subagents": {},
+    "subagents_total": 0
+  },
+  "files": {
+    "read": [
+      "/opt/bench/run/smoke-001/app/math.ts"
+    ],
+    "edited": [
+      "/opt/bench/run/smoke-001/app/math.ts"
+    ],
+    "written": [],
+    "counts": {
+      "read": 1,
+      "edited": 1,
+      "written": 0
+    }
+  },
+  "subagents": [],
+  "usage_conflicts": 0,
+  "validation": {
+    "available": true,
+    "claude_code_reported_tokens": {
+      "input": 8,
+      "output": 312,
+      "cache_read": 68587,
+      "cache_write_5m": 7229,
+      "cache_write_1h": 0
+    },
+    "claude_code_reported_cost_usd": 0.001746295,
+    "claude_code_reported_models": [
+      "claude-haiku-5-5"
+    ],
+    "parsed_minus_reported": {
+      "input": 0,
+      "output": 0,
+      "cache_read": 0,
+      "cache_write_5m": 0,
+      "cache_write_1h": 0
+    },
+    "match": true,
+    "num_turns": 4,
+    "duration_ms": 3691,
+    "duration_api_ms": 3314,
+    "subtype": "success",
+    "is_error": false,
+    "subagents_spawned": 0
+  }
+}

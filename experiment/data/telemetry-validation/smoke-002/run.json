@@ -1,0 +1,4 @@
+{"trial_id": "smoke-002", "start": "2026-12-10T14:49:55.377Z", "end": "2026-12-10T14:50:02.659Z", "exit_status": 0,
+ "model": "claude-haiku-5-5", "subagent_model": "claude-haiku-5-5", "effort": "low",
+ "claude_code": "2.1.341 (Claude Code)", "aid_dir": "",
+ "app_dir": "/opt/bench/run/smoke-002/app", "prompt_sha256": "2b00ed3c235c052f9dbab74f2d8e11ce7c9e10cf1d98defa94d55909112d67b7"}

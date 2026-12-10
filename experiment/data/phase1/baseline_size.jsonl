@@ -1,0 +1,3 @@
+{"app": "/opt/bench/apps/nextjs", "commit": "7c6bbc3", "files": 45, "nonblank_lines": 3150, "cl100k_tokens": 27289, "excluded_files": 7}
+{"app": "/opt/bench/apps/wasp", "commit": "390cd4d", "files": 36, "nonblank_lines": 1941, "cl100k_tokens": 17401, "excluded_files": 6}
+{"app": "/opt/bench/apps/feltkit", "commit": "695784c", "files": 13, "nonblank_lines": 1092, "cl100k_tokens": 15922, "excluded_files": 4}

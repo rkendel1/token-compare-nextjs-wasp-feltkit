@@ -1,0 +1,14 @@
+{
+  "name": "create-feltkit",
+  "version": "0.6.3",
+  "engines": {
+    "node": ">=26"
+  },
+  "dependencies": {
+    "@feltdb/feltkit": "0.6.3"
+  },
+  "dist.integrity": "sha512-oVJYs2gK0CYqhJImM6+/QOjJ3vnAfVsyUlV7aFvpbRpzrhkE8e2bIpo6G8EtGciP4C0gUdjuAB6IXQ5mcXh5Kw==",
+  "dist.shasum": "693dbcc628c50d4eb151c7845fe316c79896bbeb",
+  "dist.tarball": "https://registry.npmjs.org/create-feltkit/-/create-feltkit-0.6.3.tgz",
+  "time.modified": "2026-12-09T19:59:53.593Z"
+}

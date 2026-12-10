@@ -1,0 +1,7 @@
+   ▲ Next.js 15.6.0-canary.59
+   - Local:        http://localhost:3150
+   - Network:      http://192.0.2.2:3150
+
+ ✓ Starting...
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ ✓ Ready in 460ms

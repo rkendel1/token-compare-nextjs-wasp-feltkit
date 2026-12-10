@@ -1,0 +1,36 @@
+
+=================================================================
+  Session 1: d852efc8-ac7f-4095-ba98-baf2de619d75.jsonl
+  Model: claude-haiku-5-5  |  API turns: 8  |  Duration: 6s (0.1m)
+=================================================================
+  Category                        Tokens         Cost
+  ------------------------- ------------   ----------
+  Input (non-cache)                   16   $   0.0001
+  Output                           1,000   $   0.0250
+  Cache read                     132,252   $   0.0661
+  Cache creation                  21,835   $   0.1365
+  Main agent subtotal                      $   0.2277
+
+  Subagents (1):
+    #1: claude-haiku-5-5  21,227 tokens, 1 tool uses, 2s  $0.0760
+    Subagent total cost: $0.0760
+
+  Tool uses (4 total): {'Agent': 1, 'Edit': 1, 'Read': 2}
+  Unique files read: 2
+  Unique files edited: 1
+  Files created: 0
+
+=================================================================
+  GRAND TOTAL (1 session)
+=================================================================
+  Total tokens:                176,330
+  Total API turns:                   8
+  Total tool uses:                   4
+  Subagents spawned:                 1
+  Unique files read:                 2
+  Unique files edited:               1
+  Files created:                     0
+  Wall-clock time:                0.1m
+  Main agent cost:        $     0.2277
+  Subagent cost:          $     0.0760
+  TOTAL COST:             $     0.3037

@@ -1,0 +1,1 @@
+{"seed": 2991377185, "order": "wasp nextjs feltkit", "method": "python random.Random(seed).shuffle([feltkit, wasp, nextjs])", "seed_source": "/dev/urandom", "committed_before_pilot": true}
