@@ -1,0 +1,10 @@
+captured_at: 2026-12-10T14:48:40Z
+os: Ubuntu 24.04.5 LTS kernel 6.18.44-fc-v1478 x86_64
+node: v26.15.0 (nodejs.org tarball, SHASUMS256 verified: 8cca2e7a67e8e7d21ba7929638b18c5ad1c77a3229c1105b687dd1522b7c3fc6)
+npm: 11.21.3
+postgres: PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit
+postgres_package: postgresql-16 16.15-0ubuntu0.24.04.1 (apt, native cluster; no Docker daemon available)
+postgres_cluster: /opt/bench/pgdata port 5432 auth trust (local only), user postgres/postgres
+claude_code: 2.1.341 (Claude Code) (npm @anthropic-ai/claude-code@2.1.341, exact)
+python: Python 3.13.18
+tiktoken: 0.14.0
