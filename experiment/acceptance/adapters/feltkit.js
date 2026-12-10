@@ -73,11 +73,11 @@ module.exports = {
       });
     }
     await page.goto(invite.link);
-    await page.getByRole('button', { name: /Create account/i }).first().click();
-    const name = page.locator('input[type=text]');
-    if (await name.count()) await name.first().fill(who.name);
+    // AcceptInvitation's SignIn offers "Sign in" / "Create account" as tabs, then a submit button.
+    await page.getByRole('tab', { name: /Create account/i }).click();
+    await page.getByLabel('Name').fill(who.name);
     await page.locator('input[type=password]').fill(who.password);
-    await page.getByRole('button', { name: /Create account/i }).last().click();
+    await page.getByRole('button', { name: /^Create account$/i }).click();
     await page.getByRole('button', { name: /^Join/ }).waitFor({ timeout: 15000 });
     // Accepting needs a verified address: open the verification link from the development mailbox.
     const verify = await fromLog(LOG, new RegExp(`✉ ${escapeRe(who.email)}: Verify[\\s\\S]*?(http://\\S*feltkit-verify=\\S+)`));
