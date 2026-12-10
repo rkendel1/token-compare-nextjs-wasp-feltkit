@@ -12,3 +12,5 @@
 ✔ TEAM-2 the team page lists members with name or e-mail, and role (3884.127123ms)
 ✔ TEAM-5 an owner removes a member; the removed person no longer sees the team (12285.198246ms)
 ✔ ACT-2/REMOVE_TEAM_MEMBER removal is recorded (3891.411546ms)
+✔ ACC-1 change display name (7833.440455ms)
+✔ ACT-2/UPDATE_ACCOUNT account update is recorded (3858.320286ms)

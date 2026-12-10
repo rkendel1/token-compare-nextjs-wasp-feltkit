@@ -371,8 +371,17 @@ check('SEC/control', 'positive control: the owner\'s own replays do take effect'
   rec.detail = `owner replay: invite -> ${inv.status}, remove -> ${rem.status}`;
   assert.ok(await A.invitationOpen(S(), x1.email), 'owner replay of the invite did nothing: replay harness invalid');
   assert.ok(!(await A.memberEmails(S())).includes(m2.email), 'owner replay of the remove did nothing: replay harness invalid');
-  const reads = state.reads.length ? await replay(A, state.reads[0], state.samPage) : { text: '' };
-  assert.ok(markerIn(reads.text).length > 0, 'owner replay of a read returned no team data: replay harness invalid');
+  // Every captured read is replayed: the first one may be the owner's own identity (e.g. /auth/me), not team data.
+  const seen = [];
+  let withData = 0;
+  for (const r of state.reads) {
+    const res = await replay(A, r, state.samPage);
+    const hit = markerIn(res.text).length > 0;
+    if (hit) withData += 1;
+    seen.push(`${r.method} ${new URL(r.url).pathname} -> ${res.status}${hit ? ' (team data)' : ''}`);
+  }
+  rec.detail += `; owner read replays: ${[...new Set(seen)].join(', ')}`;
+  assert.ok(withData > 0, 'owner replay of every captured read returned no team data: replay harness invalid');
 }, { critical: true, needs: ['captured'] });
 
 // ── 6. Persistence ────────────────────────────────────────────────────────────
