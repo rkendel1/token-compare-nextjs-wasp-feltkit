@@ -1,0 +1,19 @@
+[33m
+? --- Clearing the content of the .wasp/out/ directory... ------------------------
+[0m
+[33m
+? --- Successfully cleared the contents of the .wasp/out/ directory. -------------
+[0m
+[33m
+? --- Building wasp project... ---------------------------------------------------
+[0m
+[31m
+
+? --- [Error] Your wasp project failed to compile: -------------------------------
+
+- app.emailSender must not be set to Dummy when building for production.[0m
+[31m
+
+? --- [Error] Building of wasp project failed: -----------------------------------
+
+1 errors found.[0m

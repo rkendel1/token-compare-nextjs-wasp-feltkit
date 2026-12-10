@@ -1,0 +1,8 @@
+[feltkit] Schema v1 → v2 applied: added collections.ConfigurationAuditEvents, added collections.ConfigurationSecrets, added collections.ConfigurationVariables, added collections.SecretAuditEvents, added collections.SecretVersions, added collections.Secrets, added collections.notification_audit_events, added collections.notification_deliveries, added collections.notifications, added collections.service_effect_evidence 
+[feltkit] startup: storage 5ms, schema 65ms, markers 1ms, services 4ms, agent 4ms, reconcile 1ms 
+✓ teams serving http://localhost:3260  (--port)  environment: production
+  State local /opt/bench/apps/feltkit/.feltkit/production/state
+  Dashboard not served in production.
+
+SIGTERM received — shutting down…
+✓ Stopped cleanly. State is in place for next time.

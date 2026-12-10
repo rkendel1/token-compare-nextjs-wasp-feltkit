@@ -35,12 +35,20 @@ case $fw in
     run BUILD-1 build npm run build
     serve_check BUILD-3 3150 /sign-in npx next start -p 3150 ;;
   wasp)
-    run BUILD-2 typecheck npx tsc --noEmit
-    run BUILD-1 wasp-build wasp build
-    run BUILD-1 web-build bash -c 'cd .wasp/build/web-app && npm install --no-audit --no-fund && REACT_APP_API_URL=http://localhost:3251 npx vite build'
-    run BUILD-1 server-build bash -c 'cd .wasp/build && npm install --no-audit --no-fund && cd server && npm run bundle'
-    serve_check BUILD-3 3251 /operations/get-team-for-user bash -c 'cd .wasp/build/server && set -a && . ../../../.env.server && set +a && PORT=3251 WASP_WEB_CLIENT_URL=http://localhost:3250 WASP_SERVER_URL=http://localhost:3251 JWT_SECRET=bench-only-secret-0123456789 npm run start-production'
-    echo '{"framework":"wasp","id":"BUILD-3","note":"server checked on /operations (401 expected without a session counts as serving); static client served separately"}' ;;
+    # Types for wasp/* imports are generated into .wasp/out; regenerate them (dev compile) so BUILD-2 does not
+    # depend on whatever an earlier start/build left there (a failed `wasp build` clears .wasp/out).
+    run BUILD-2 typecheck bash -c 'wasp compile && npx tsc --noEmit'
+    # Wasp 0.21.1 layout: `wasp build` writes .wasp/out (server, sdk, db); the client is built with Vite from the
+    # project root (vite.config.ts uses wasp/client/vite). Steps after a failed `wasp build` are reported as skipped.
+    if run BUILD-1 wasp-build wasp build; then
+      run BUILD-1 web-build bash -c 'REACT_APP_API_URL=http://localhost:3251 npx vite build'
+      run BUILD-1 server-build bash -c 'cd .wasp/out/server && npm install --no-audit --no-fund && npx prisma generate --schema=../db/schema.prisma && npm run bundle'
+      # SMTP_* are placeholders (no mail is sent by the check); they matter only if emailSender is SMTP.
+      serve_check BUILD-3 3251 /operations/get-team-for-user bash -c 'cd .wasp/out/server && set -a && . ../../../.env.server && set +a && PORT=3251 WASP_WEB_CLIENT_URL=http://localhost:3250 WASP_SERVER_URL=http://localhost:3251 JWT_SECRET=bench-only-secret-0123456789 SMTP_HOST=localhost SMTP_PORT=2525 SMTP_USERNAME=bench SMTP_PASSWORD=bench npm run start-production'
+      echo '{"framework":"wasp","id":"BUILD-3","note":"any HTTP response counts as serving; operations accept POST only, so this GET returns 404"}'
+    else
+      echo '{"framework":"wasp","id":"BUILD-1","note":"web/server build and BUILD-3 skipped: wasp build failed"}'
+    fi ;;
   feltkit)
     run BUILD-2 typecheck npx tsc --noEmit
     run BUILD-1 build npx feltkit build
