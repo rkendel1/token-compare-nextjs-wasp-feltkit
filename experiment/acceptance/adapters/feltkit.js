@@ -33,8 +33,15 @@ module.exports = {
     await page.fill('input[name=name]', who.name);
     await page.fill('input[name=email]', who.email);
     await page.fill('input[name=password]', who.password);
+    const answer = page.waitForResponse((r) => r.url().endsWith('/api/auth/signup'), { timeout: 20000 }).catch(() => null);
     await page.click('button[type=submit]');
-    await toDashboard(page);
+    try {
+      await toDashboard(page);
+    } catch (e) {
+      const r = await answer;
+      const shown = await page.locator('[role=alert]').allInnerTexts().catch(() => []);
+      throw new Error(`sign-up did not reach the dashboard: signup HTTP ${r ? r.status() : 'none'} ${r ? (await r.text().catch(() => '')).slice(0, 200) : ''}; shown: ${shown.join(' | ')}`);
+    }
     return page;
   },
   async signIn(browser, email, password, page) {
