@@ -18,3 +18,20 @@ replayed entry is located by its new title and the captured content.
 | Next.js scratch, conventional card | before fix | 14/17 (ANN-2, ANN-1, ANN-SEC-4 fail) |
 | Next.js scratch, markup bent around the defect | before fix | 17/17 (variant discarded) |
 | Next.js scratch, conventional card | after fix | 17/17 |
+
+## Defects 2–4 (found by the Wasp scratch implementation) and the corrected suite
+
+2. **ANN-4/loading penalized dev-mode servers.** Every non-document request was delayed 2.5 s. Under `wasp start` the
+   UI is ~127 chained Vite module requests, so the page's loading text first rendered after ~23 s, outside the 6 s
+   window; a production Next.js bundle is not affected. Now only data requests (fetch/XHR) are delayed and the page is
+   reached through the nav link (direct load if there is none).
+3. **Wasp adapter `selfId` did not unwrap superjson** (`{json: {...}}`), so ANN-SEC-4 injected `author=undefined` and
+   passed vacuously on Wasp. Fixed; ANN-SEC-3/4 now assert the injected id was resolved.
+4. Team/author injection handles URL-encoded bodies; adapters leave non-JSON bodies to the generic injector.
+
+| Run | Suite | Result |
+|---|---|---|
+| Wasp scratch, conventional card | after fix 1 only | 16/17 (ANN-4/loading: none seen); ANN-SEC-4 vacuous (author=undefined) |
+| Wasp scratch, conventional card | after fixes 1–4 | 17/17; loading seen via nav link; ANN-SEC-4 injected the owner's real id and it was ignored |
+| Next.js scratch, conventional card | after fixes 1–4 | 17/17; loading seen via nav link |
+| **Negative control:** Next.js scratch with its loading UI disabled | after fixes 1–4 | ANN-4/loading **fails** ("none seen") |

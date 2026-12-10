@@ -94,7 +94,11 @@ function injectFields(body, fields) {
     return body.replace(`${b}--`, `${parts}${b}--`);
   }
   let j;
-  try { j = JSON.parse(body); } catch { return body; }
+  try { j = JSON.parse(body); } catch {
+    // application/x-www-form-urlencoded: append the fields
+    if (/^[^\s{[]*=[^\s]*$/.test(body)) return body + Object.entries(fields).map(([k, v]) => `&${encodeURIComponent(k)}=${encodeURIComponent(v)}`).join('');
+    return body;
+  }
   const targets = [];
   if (Array.isArray(j)) { const o = j.find((x) => x && typeof x === 'object' && !Array.isArray(x)); if (o) targets.push(o); }
   else if (j && typeof j === 'object') {

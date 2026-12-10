@@ -1,0 +1,29 @@
+{
+  "framework": "nextjs",
+  "suite": "feature",
+  "run": "mxhuhayv",
+  "at": "2026-12-10T17:42:51.638Z",
+  "results": [
+    {
+      "id": "ANN/fixture",
+      "title": "team S (owner + member) and team T, each with a display name",
+      "critical": true,
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "id": "ANN-4/empty",
+      "title": "a team with no announcements shows an empty state",
+      "critical": false,
+      "status": "pass",
+      "detail": "ACME n Team Announcements General Activity Security Announcements Post an Announcement Title Content Post Announcement No announcements yet Be the first to shar"
+    },
+    {
+      "id": "ANN-4/loading",
+      "title": "a loading state is shown while announcements load",
+      "critical": false,
+      "status": "fail",
+      "detail": "via nav link; loading indicator: none seen | no loading state observed while data requests were delayed"
+    }
+  ]
+}

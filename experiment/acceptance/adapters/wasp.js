@@ -155,7 +155,8 @@ module.exports = {
   matchInvite: (req, email) => req.method() === 'POST' && req.url().includes('/operations/invite-team-member') && (req.postData() || '').includes(email),
   matchRemove: (req) => req.method() === 'POST' && req.url().includes('/operations/remove-team-member'),
   injectTeam(body, teamId) {
-    const b = JSON.parse(body);
+    let b; try { b = JSON.parse(body); } catch { return body; } // non-JSON: lib.injectFields covers forms
+    if (!b || typeof b !== 'object') return body;
     const target = b.json && typeof b.json === 'object' ? b.json : b;
     target.teamId = teamId;
     return JSON.stringify(b);
@@ -166,7 +167,10 @@ module.exports = {
   /** The signed-in user's id (Wasp's /auth/me). */
   async selfId(page) {
     const r = await page.request.get('http://localhost:3001/auth/me', { headers: await module.exports.authHeaders(page) });
-    return (await r.json()).id;
+    const j = await r.json();          // Wasp serializes with superjson: {json: {...}, meta}
+    const id = (j && j.json !== undefined ? j.json : j)?.id;
+    if (id === undefined || id === null) throw new Error(`selfId: no id in /auth/me response`);
+    return id;
   },
   async teamId(page) {
     void page;

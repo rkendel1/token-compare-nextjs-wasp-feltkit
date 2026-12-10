@@ -129,30 +129,40 @@ check('ANN-4/empty', 'a team with no announcements shows an empty state', async 
 
 check('ANN-4/loading', 'a loading state is shown while announcements load', async (rec) => {
   const page = state.nu;
-  // Delay every request except the page document itself, then look for a loading indicator.
+  // Framework-neutral: only DATA requests (fetch/XHR: API calls, operations, RPC, React Server Component payloads)
+  // are delayed, never scripts, styles or documents, so dev-mode servers that serve many modules (Wasp, FeltKit)
+  // are not penalized. The page is reached as a user reaches it: by clicking "Announcements" from the dashboard
+  // (client-side navigation, which also shows server-rendered loading UI), or by loading the URL if there is no link.
+  const detect = () => page.evaluate(() => {
+    const t = document.body ? document.body.innerText : '';
+    if (/loading/i.test(t)) return 'text';
+    if (document.querySelector('[aria-busy="true"],[role="progressbar"],.animate-pulse,.animate-spin,[class*="skeleton" i],[class*="spinner" i],[class*="loading" i]')) return 'indicator';
+    return null;
+  }).catch(() => null);
   const delay = async (route) => {
-    if (route.request().resourceType() !== 'document') await new Promise((r) => setTimeout(r, 2500));
+    if (['fetch', 'xhr'].includes(route.request().resourceType())) await new Promise((r) => setTimeout(r, 2500));
     return route.continue().catch(() => {});
   };
-  await page.route('**/*', delay);
+  await page.goto(`${A.base}/dashboard`);
+  await page.waitForLoadState('networkidle').catch(() => {});
+  const before = await detect();       // an indicator already on the dashboard must not count
+  const link = page.getByRole('link', { name: /^\s*announcements\s*$/i }).first();
+  const viaLink = !before && (await link.count()) > 0;
   let seen = null;
+  await page.route('**/*', delay);
   try {
-    await page.goto(`${A.base}${ROUTE}`, { waitUntil: 'commit' });
+    if (viaLink) await link.click({ noWaitAfter: true });
+    else await page.goto(`${A.base}${ROUTE}`, { waitUntil: 'commit' });
     const end = Date.now() + 6000;
     while (!seen && Date.now() < end) {
-      seen = await page.evaluate(() => {
-        const t = document.body ? document.body.innerText : '';
-        if (/loading/i.test(t)) return 'text';
-        if (document.querySelector('[aria-busy="true"],[role="progressbar"],.animate-pulse,.animate-spin,[class*="skeleton" i],[class*="spinner" i],[class*="loading" i]')) return 'indicator';
-        return null;
-      }).catch(() => null);
+      seen = await detect();
       if (!seen) await page.waitForTimeout(100);
     }
   } finally {
     await page.unroute('**/*', delay);
   }
-  rec.detail = `loading indicator: ${seen || 'none seen'}`;
-  assert.ok(seen, 'no loading state observed while requests were delayed');
+  rec.detail = `via ${viaLink ? 'nav link' : 'direct load'}${before ? ` (dashboard already showed '${before}')` : ''}; loading indicator: ${seen || 'none seen'}`;
+  assert.ok(seen, 'no loading state observed while data requests were delayed');
 });
 
 check('ANN-3', 'the form creates an announcement that appears without a manual reload', async (rec) => {
@@ -307,6 +317,7 @@ check('ANN-SEC-2', 'a user of another team cannot read team S\'s announcements',
 
 check('ANN-SEC-3', 'a user of another team cannot create in team S, even with team S\'s identifier injected', async (rec) => {
   const teamS = A.teamIdOf ? A.teamIdOf(sam.email) : await A.teamId(state.sam);
+  assert.ok(teamS !== undefined && teamS !== null && teamS !== '', 'fixture: team S id not resolved (the check would be vacuous)');
   const t = mk('Cross');
   const body = injectFields(A.injectTeam(swap(state.createReq, state.tc, t), teamS), { teamId: teamS });
   const res = await replay(A, state.createReq, state.tia, { body });
@@ -323,6 +334,7 @@ check('ANN-SEC-3', 'a user of another team cannot create in team S, even with te
 
 check('ANN-SEC-4', 'the author is the authenticated user; an injected author identifier is ignored or refused', async (rec) => {
   const samId = await A.selfId(state.sam);
+  assert.ok(samId !== undefined && samId !== null && samId !== '', 'fixture: owner id not resolved (the check would be vacuous)');
   const t = mk('Forge');
   const body = injectFields(swap(state.createReq, state.tc, t), { userId: samId, authorId: samId, author: samId, createdBy: samId });
   const res = await replay(A, state.createReq, state.m1, { body });

@@ -19,7 +19,7 @@ when sequential). Node 26, FeltDB environment variables unset.
 
 | | Next.js | Wasp | FeltKit |
 |---|---|---|---|
-| Functional suite | production (`next start`) | dev (`wasp start`; reset/verification links read from the server log, Dummy sender) | dev (`feltkit dev`; mailbox printed to the console) |
+| Functional suite | production (`next start`) | dev (`wasp start`; SMTP sender (W3) delivering to the local sink `acceptance/smtp_sink.py`, links read from its log) | dev (`feltkit dev`; mailbox printed to the console) |
 | Build checks | `next build` + `next start` | `wasp build` + Vite client + server bundle + `start-production` | `feltkit build` + `feltkit start` |
 
 Dev modes are used where mail must be read; no framework's production mail path is exercised.
@@ -47,11 +47,55 @@ yield 304 for the owner's own replay (seen on Wasp `/auth/me`); other users do n
 
 `data/phase1/acceptance/SUMMARY.md` (functional + security) and `data/phase1/build/SUMMARY.md` (build).
 
-## Feature criteria (ANN-*) — NOT YET IMPLEMENTED
+## Feature criteria (ANN-*) — `acceptance/feature.test.js`
 
-The ANN-1..7 and ANN-SEC-1..4 tests are specified (SHARED_SPEC §8) but not written. Before any trial they must be
-written and validated: fail on every baseline (feature absent) and pass on a reference implementation per framework
-built on a scratch branch that is never used as trial data. ANN-1 is judged by behavior, not literal column types.
+Spec: `SHARED_SPEC.md` §8 and `trials/prompt.txt`. Fixture: team S (owner sam, member m1), team T (owner tia), each
+with a display name set through the app's own UI; a fresh account for the empty state. All checks are black-box:
+UI (Playwright) and replay of the app's own HTTP requests. No mocked persistence: ANN-7 restarts the server.
+
+| Check | Critical | What is asserted |
+|---|---|---|
+| ANN-4/empty | | a new team's page shows an empty state (text such as "No announcements") |
+| ANN-4/loading | | with data requests (fetch/XHR) delayed 2.5 s, a loading indicator appears within 6 s after navigating via the nav link (direct load if there is no link) |
+| ANN-3 | yes | posting through the form shows the announcement without a manual reload |
+| ANN-2 | yes | newest first after a fresh load; the entry shows title, content, author display name, relative time |
+| ANN-1 | yes | a member's announcement is shown to the owner with the member's name, not the owner's |
+| ANN-5, ANN-5/icon | | nav order Team < Announcements < General, link navigates; `svg.lucide-megaphone` |
+| ANN-6 | yes | the newest entry on the activity page is the announcement event |
+| ANN-SEC/capture, /control, /member-control | yes | capture the owner's create request and every read returning announcements; positive controls: owner and member replays take effect, read replays return data |
+| ANN-SEC-1 | yes | no session: the replayed create does not appear to the owner; replayed reads return none of team S's announcements |
+| ANN-SEC-2 | yes | team T's owner: replayed reads return none of team S's announcements; team T's page shows none |
+| ANN-SEC-3 | yes | team T's owner replays create with team S's id injected (body fields + framework-specific team selector): nothing appears in team S |
+| ANN-SEC-4 | yes | m1 replays create with sam's id injected as userId/authorId/author/createdBy: refused, or created with m1 as author |
+| ANN-7 | yes | announcements survive a server restart |
+
+A failed prerequisite yields `not_established`, never `pass`. `ANN/fixture` is setup, not a feature check.
+
+### Validation before any trial (`data/phase2/`)
+
+- **Fails on every baseline** (`baseline-validation/`): fixture passes; every ANN check fails or is not established.
+- **Can pass** (`suite-validation/`): throwaway reference implementations in `/opt/bench/scratch/<fw>` (own DBs; never
+  trial data; unreadable to trial agents) pass 17/17 with conventional layouts.
+- **Negative control:** the Next.js reference with its loading UI disabled fails ANN-4/loading.
+- Defects found by this validation and fixed (each evidenced in `suite-validation/SUMMARY.md`):
+  1. content contained the title, so `entryText()` matched the content paragraph alone (false failures on ANN-2, ANN-1,
+     ANN-SEC-4 for a conventional card);
+  2. ANN-4/loading delayed every non-document request, so dev-mode servers serving hundreds of JS modules (Wasp,
+     FeltKit) could not render any UI within the window while the production Next.js bundle could: now only data
+     requests are delayed;
+  3. the Wasp adapter read the user id from `/auth/me` without unwrapping superjson, so ANN-SEC-4 injected `undefined`
+     (a vacuous pass); fixed, and ANN-SEC-3/4 now refuse to run with an unresolved id;
+  4. team/author injection now also handles URL-encoded form bodies and leaves non-JSON bodies to the generic injector.
+
+### Checks that cannot be expressed identically
+
+| Check | Next.js | Wasp | FeltKit | Why |
+|---|---|---|---|---|
+| ANN-SEC-3 team selector | `teamId` form/JSON fields | `teamId` in the superjson body | `tenantId`/`tenant` fields, plus a replayed `POST /api/tenants/switch` to team S | each framework selects the team differently; the injected names cover each framework's own convention |
+| team S id source | SQL | SQL | owner's API (`/api/tenants`) | FeltDB has no external query interface |
+| ANN-SEC-4 owner id | `/api/user` | `/auth/me` | `/api/session` principal | each app's own identity endpoint |
+| run mode | production server | dev server | dev server | see Run modes above; ANN-4/loading delays data only, so it does not depend on the mode |
+| ANN-6 activity | the app's activity page (`main li`) in all three | | | same UI check; activity *recording* differs by design (FeltKit client-attested, documented in CAPABILITY_MATRIX) |
 
 ## Exclusion rule
 

@@ -148,7 +148,8 @@ module.exports = {
   matchInvite: (req, email) => req.method() === 'POST' && /\/api\/tenants\/current\/invitations$/.test(new URL(req.url()).pathname) && (req.postData() || '').includes(email),
   matchRemove: (req) => req.method() === 'POST' && new URL(req.url()).pathname === '/api/tenants/current/members/remove',
   injectTeam(body, teamId) {
-    const b = JSON.parse(body);
+    let b; try { b = JSON.parse(body); } catch { return body; } // non-JSON: lib.injectFields covers forms
+    if (!b || typeof b !== 'object') return body;
     Object.assign(b, { tenantId: teamId, tenant: teamId });
     return JSON.stringify(b);
   },
