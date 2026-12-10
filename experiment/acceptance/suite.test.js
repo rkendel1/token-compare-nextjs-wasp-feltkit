@@ -161,8 +161,8 @@ check('ACT-2/REMOVE_TEAM_MEMBER', 'removal is recorded', async (rec) => {
 check('ACC-1', 'change display name', async () => {
   const name = `Alice Renamed ${RUN}`;
   await A.updateName(state.alicePage, name);
-  assert.equal(await A.displayedName(state.alicePage), name);
-  state.renamed = true;
+  state.renamed = true; // the update was accepted; whether it is shown is the assertion below
+  assert.equal(await A.displayedName(state.alicePage), name, 'saved name is not shown');
 }, { needs: ['alice'] });
 
 check('ACT-2/UPDATE_ACCOUNT', 'account update is recorded', async (rec) => {
