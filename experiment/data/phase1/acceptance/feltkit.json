@@ -1,7 +1,7 @@
 {
   "framework": "feltkit",
-  "run": "mxhqca0n",
-  "at": "2026-12-10T15:52:01.301Z",
+  "run": "mxhqnu93",
+  "at": "2026-12-10T16:01:00.472Z",
   "adapterNotes": {
     "emailDelivery": "FeltKit development mailbox (server log): verification link, then the invitation link the inviter receives"
   },
@@ -228,7 +228,7 @@
       "title": "positive control: the owner's own replays do take effect",
       "critical": true,
       "status": "pass",
-      "detail": "owner replay: invite -> 201, remove -> 200"
+      "detail": "owner replay: invite -> 201, remove -> 200; owner read replays: GET /api/session -> 200 (team data), GET /api/tenants/current/invitations -> 200 (team data), POST /api/query/activity%3Amembers -> 200 (team data)"
     },
     {
       "id": "PERS-1",
